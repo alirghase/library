@@ -260,6 +260,124 @@ function gapsPage() {
 <section class="gap-sec"><div class="sec-head"><h2>Fields</h2><span class="small">what about</span></div><ul class="tiles">${by('field').map(tile).join('')}</ul></section>`;
 }
 
+// ---------- what changed me ----------
+// Only the `changed:` lines, newest first: the running record of how the reading has changed what I do.
+
+const changes = sources.filter(s => s.changed).map(s => ({ line: s.changed, src: s, when: s.finished || s.started || null }))
+  .sort((a, b) => (b.when || '').localeCompare(a.when || ''));
+
+function changedPage() {
+  const intro = `<div class="intro col-wide"><p class="eyebrow">Library</p><h1>What changed me</h1>
+  <p class="lede">A book has done its job when I act differently. This is the record: one line for each book, film or album that changed what I do.</p></div>`;
+  if (!changes.length) return `${intro}<p class="small empty-line">Nothing yet. A line appears here when a published note has <span class="mono">changed:</span> filled in, usually when I finish it.</p>`;
+  return `${intro}<ol class="wall">${changes.map(c => `<li><p class="wall-line">${inline(c.line)}</p><p class="meta"><a href="${c.src.href}"><em>${esc(c.src.title)}</em></a>${c.src.by ? `<span>${esc(c.src.by)}</span>` : ''}${c.when ? `<span>${date(c.when)}</span>` : ''}</p></li>`).join('')}</ol>`;
+}
+
+// ---------- the year in review ----------
+// A page for every year with something finished or written in it. The current year's page says "so far" until
+// December, when the home page starts pointing to it.
+
+const yearOfDate = d => d ? +d.slice(0, 4) : null;
+const NOW = new Date();
+const reviewYears = [...new Set([...sources.map(s => yearOfDate(s.finished)), ...map.nodes.filter(n => n.kind === 'essay').map(n => yearOfDate(n.date))].filter(Boolean))].sort((a, b) => b - a);
+
+function yearPage(y) {
+  const finished = sources.filter(s => yearOfDate(s.finished) === y && s.status === 'done');
+  const started = sources.filter(s => yearOfDate(s.started) === y && !finished.includes(s));
+  const touched = [...finished, ...started];
+  const essays = map.nodes.filter(n => n.kind === 'essay' && yearOfDate(n.date) === y);
+  const degree = id => map.edges.filter(e => e.source === id || e.target === id).length;
+  const hub = touched.map(s => ({ s, d: degree(`${s.kind}:${s.slug}`) })).sort((a, b) => b.d - a.d)[0];
+  const kept = passages.filter(p => touched.includes(p.src));
+  const fav = kept.find(p => p.fav) || kept[0];
+  const changedThisYear = changes.filter(c => touched.includes(c.src));
+  // Parts of the canon first visited this year.
+  const firstYear = g => Math.min(...g.books.filter(b => b.mine).map(b => { const bk = bookBySlug.get(b.mine); return yearOfDate(bk?.finished) || yearOfDate(bk?.started) || 9999; }));
+  const newParts = canonAll.filter(g => g.books.some(b => b.mine) && firstYear(g) === y);
+  const soFar = y === NOW.getFullYear() && NOW.getMonth() < 11;
+  const books_ = finished.filter(s => s.kind === 'book'), seen = finished.filter(s => s.kind !== 'book');
+  const stat = (n, w) => `<div class="stat"><span class="n">${n}</span><span class="w">${w}</span></div>`;
+  return `
+<div class="intro col-wide"><p class="eyebrow">Library · year in review</p><h1>${y}${soFar ? ', so far' : ''}</h1>
+<p class="lede">What I read, watched, wrote and kept in ${y}.</p></div>
+<div class="stats">${stat(books_.length, books_.length === 1 ? 'book finished' : 'books finished')}${stat(seen.length, 'films and music')}${stat(essays.length, essays.length === 1 ? 'essay' : 'essays')}${stat(kept.length, kept.length === 1 ? 'passage kept' : 'passages kept')}</div>
+${fav ? `<section><div class="sec-head"><h2>Favourite passage</h2></div><a class="quote-link" href="${passageHref(fav)}"><blockquote class="big-quote">${inline(fav.quote)}</blockquote></a><p class="attribution">— <em>${esc(fav.src.title)}</em></p></section>` : ''}
+${changedThisYear.length ? `<section><div class="sec-head"><h2>What changed</h2></div><ol class="wall">${changedThisYear.map(c => `<li><p class="wall-line">${inline(c.line)}</p><p class="meta"><a href="${c.src.href}"><em>${esc(c.src.title)}</em></a></p></li>`).join('')}</ol></section>` : ''}
+${books_.length ? `<section><div class="sec-head"><h2>Finished</h2><span class="small">${plural(books_.length, 'book')}</span></div><ul class="shelf">${books_.map(b => card(b, { href: b.href, note: date(b.finished) })).join('')}</ul></section>` : ''}
+${seen.length ? `<section><div class="sec-head"><h2>Watched and heard</h2></div><ul class="shelf">${seen.map(w => card(w, { href: w.href, note: date(w.finished) })).join('')}</ul></section>` : ''}
+${hub?.d ? `<section><div class="sec-head"><h2>Most connected</h2></div><p class="hub"><a href="${hub.s.href}"><em>${esc(hub.s.title)}</em></a> linked to ${plural(hub.d, 'other thing')} on <a href="${BASE}/map/">the map</a>${linksOf(`${hub.s.kind}:${hub.s.slug}`).length ? `: ${linksOf(`${hub.s.kind}:${hub.s.slug}`).map(l => `<em>${esc(l.other.title)}</em>`).join(', ')}` : ''}.</p></section>` : ''}
+${essays.length ? `<section><div class="sec-head"><h2>Essays</h2></div><ul class="links">${essays.map(e => `<li><a href="${hrefOf(e)}"><strong>${esc(e.title)}</strong></a>${e.summary ? `<p class="small">${inline(e.summary)}</p>` : ''}</li>`).join('')}</ul></section>` : ''}
+${newParts.length ? `<section><div class="sec-head"><h2>New ground</h2><a href="${BASE}/gaps/">Gap map →</a></div><p class="small" style="margin-top:14px">First books in: ${newParts.map(g => esc(g.name)).join(', ')}.</p></section>` : ''}
+${started.length ? `<section><div class="sec-head"><h2>Started, still going</h2></div><ul class="links">${started.filter(s => s.status !== 'done').map(s => `<li><a href="${s.href}"><em>${esc(s.title)}</em></a>${s.by ? ` <span class="by">${esc(s.by)}</span>` : ''}</li>`).join('')}</ul></section>` : ''}
+${reviewYears.length > 1 ? `<p class="small" style="margin-top:56px">Other years: ${reviewYears.filter(o => o !== y).map(o => `<a href="${BASE}/year/${o}/">${o}</a>`).join(' · ')}</p>` : ''}`;
+}
+
+// ---------- recall ----------
+// Old passages and ideas come back so they stick. Spaced repetition in the browser: each card sits in a box, and
+// remembering it moves it to a box that comes round less often (1, 3, 7, 16, 35, 90, 180 days). Forgetting sends it
+// back to tomorrow. Progress is kept in this browser only (localStorage); nothing is sent anywhere.
+
+function recallItems() {
+  return [
+    ...passages.map(p => ({ id: `p:${p.id}`, kind: 'Passage', prompt: `A passage you kept from <em>${esc(p.src.title)}</em>. What did it say, and why did it stop you?`, answer: `<blockquote>${inline(p.quote)}</blockquote>${p.why ? `<p class="small">${inline(p.why)}</p>` : ''}`, href: passageHref(p) })),
+    ...changes.map(c => ({ id: `c:${c.src.kind}:${c.src.slug}`, kind: 'Changed', prompt: `What did <em>${esc(c.src.title)}</em> change in how you act? Are you still doing it?`, answer: `<p class="wall-line">${inline(c.line)}</p>`, href: c.src.href })),
+    ...map.edges.flatMap(e => e.notes.map((t, i) => { const a = nodeById.get(e.source), b = nodeById.get(e.target);
+      return { id: `e:${e.source}|${e.target}|${i}`, kind: 'Connection', prompt: `How does <em>${esc(a.title)}</em> connect to <em>${esc(b.title)}</em>?`, answer: `<p>${inline(t)}</p>`, href: hrefOf(a) || hrefOf(b) || `${BASE}/map/` }; })),
+    ...map.nodes.filter(n => n.kind === 'essay' && n.summary).map(n => ({ id: `s:${n.slug}`, kind: 'Essay', prompt: `Your essay <em>${esc(n.title)}</em>: what was its argument?`, answer: `<p>${inline(n.summary)}</p>`, href: hrefOf(n) })),
+  ];
+}
+
+function recallPage() {
+  const items = recallItems();
+  const intro = `<div class="intro col-wide"><p class="eyebrow">Library</p><h1>Recall</h1>
+  <p class="lede">Reading fades unless it comes back. Each day a few passages, changes and connections from my notes return. Try to recall each before revealing it; the ones I remember come back less often.</p></div>`;
+  if (!items.length) return `${intro}<p class="small empty-line">Nothing to recall yet. Passages, <span class="mono">changed:</span> lines and Connections in published notes come here.</p>`;
+  return `${intro}
+<p class="small tl-sum" id="rc-status">&nbsp;</p>
+<div class="recall-card" id="rc" hidden>
+  <p class="eyebrow" id="rc-kind"></p>
+  <p class="rc-prompt" id="rc-prompt"></p>
+  <div class="rc-answer" id="rc-answer" hidden></div>
+  <div class="rc-buttons">
+    <button class="btn" id="rc-show">Show</button>
+    <button class="btn ghost" id="rc-forgot" hidden>Forgot</button>
+    <button class="btn" id="rc-knew" hidden>Remembered</button>
+  </div>
+  <p class="small rc-link"><a id="rc-href" href="#">Open the note →</a></p>
+</div>
+<div id="rc-done" hidden><p class="big-quote" style="font-size:26px">All caught up for today.</p><p class="small" id="rc-next"></p><p style="margin-top:18px"><button class="btn ghost" id="rc-more">One more anyway</button></p></div>
+<p class="small" style="margin-top:48px">Kept in this browser only. <button class="linkish" id="rc-reset">Start over</button></p>
+<script>
+(() => {
+  const ITEMS = ${JSON.stringify(items).replace(/</g, '\\u003c')};
+  const GAPS = [1, 3, 7, 16, 35, 90, 180], PER_DAY = 5, KEY = 'library-recall';
+  const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
+  let st; try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { st = {}; }
+  st.cards = st.cards || {}; if (st.day !== today()) { st.day = today(); st.seen = 0; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  const $ = id => document.getElementById(id);
+  // Due: anything never seen, or whose day has come. Shuffled by the day so the order changes.
+  const due = () => ITEMS.filter(i => !st.cards[i.id] || st.cards[i.id].due <= today()).sort((a, b) => ((a.id.length * 31 + st.day) % 7) - ((b.id.length * 31 + st.day) % 7));
+  let cur = null, extra = false;
+  function show() {
+    const d = due(), left = Math.max(PER_DAY - st.seen, 0);
+    $('rc-status').textContent = d.length + ' due · ' + ITEMS.length + ' in rotation · ' + st.seen + ' done today';
+    cur = (left > 0 || extra) ? (d[0] || (extra ? ITEMS[Math.floor(Math.random() * ITEMS.length)] : null)) : null;
+    $('rc').hidden = !cur; $('rc-done').hidden = !!cur;
+    if (!cur) { const next = Math.min(...ITEMS.map(i => st.cards[i.id]?.due ?? today()).filter(x => x > today())); $('rc-next').textContent = isFinite(next) ? 'Next one comes back in ' + (next - today()) + ' day' + (next - today() === 1 ? '' : 's') + '.' : ''; return; }
+    $('rc-kind').textContent = cur.kind; $('rc-prompt').innerHTML = cur.prompt; $('rc-answer').innerHTML = cur.answer; $('rc-href').href = cur.href;
+    $('rc-answer').hidden = true; $('rc-show').hidden = false; $('rc-forgot').hidden = $('rc-knew').hidden = true;
+  }
+  $('rc-show').onclick = () => { $('rc-answer').hidden = false; $('rc-show').hidden = true; $('rc-forgot').hidden = $('rc-knew').hidden = false; $('rc-knew').focus(); };
+  const grade = ok => { const c = st.cards[cur.id] || { box: 0 }; c.box = ok ? Math.min(c.box + 1, GAPS.length - 1) : 0; c.due = today() + GAPS[ok ? c.box : 0]; st.cards[cur.id] = c; st.seen++; extra = false; save(); show(); };
+  $('rc-knew').onclick = () => grade(true); $('rc-forgot').onclick = () => grade(false);
+  $('rc-more').onclick = () => { extra = true; show(); };
+  $('rc-reset').onclick = () => { st = { cards: {}, day: today(), seen: 0 }; save(); show(); };
+  show();
+})();
+</script>`;
+}
+
 // ---------- films and music ----------
 
 function workPage(w) {
@@ -304,7 +422,9 @@ function homePage() {
   <p class="lede">Books I'm reading, have read and will read next. A book has done its job when I act differently, not when I've finished it.</p>
 </div>
 
+${reviewYears.includes(NOW.getFullYear()) && NOW.getMonth() === 11 ? `<p class="review-banner"><a href="${BASE}/year/${NOW.getFullYear()}/">${NOW.getFullYear()} in review →</a></p>` : ''}
 ${dailyCard()}
+<p class="small daily-more"><a href="${BASE}/passages/">All passages</a> · <a href="${BASE}/recall/">Recall today's ideas</a> · <a href="${BASE}/changed/">What changed me</a>${reviewYears.length ? ` · Years: ${reviewYears.map(y => `<a href="${BASE}/year/${y}/">${y}</a>`).join(', ')}` : ''}</p>
 
 <section id="now">
   <div class="sec-head"><h2>Reading now</h2><span class="small">${plural(now.length, 'book')}</span></div>
@@ -509,7 +629,7 @@ function ideaPage(n) {
 </article>`;
 }
 
-const NAV = [['Library', '/'], ['Map', '/map/'], ['Timeline', '/timeline/'], ['Gaps', '/gaps/'], ['Passages', '/passages/']];
+const NAV = [['Library', '/'], ['Map', '/map/'], ['Timeline', '/timeline/'], ['Gaps', '/gaps/'], ['Passages', '/passages/'], ['Changed', '/changed/'], ['Recall', '/recall/']];
 
 function layout({ title, main, description, here, active = '/' }) {
   return `<!doctype html>
@@ -573,6 +693,9 @@ for (const n of map.nodes.filter(n => n.kind === 'idea' || n.kind === 'essay'))
   emit(`${n.kind}/${n.slug}`, layout({ title: n.title, here: `/${n.kind}/${n.slug}/`, active: n.kind === 'essay' ? '/' : '/map/', main: ideaPage(n), description: n.summary || `${n.kind === 'essay' ? 'An essay' : 'A note'} from my reading: ${n.title}.` }));
 emit('timeline', layout({ title: 'Timeline of ideas', here: '/timeline/', active: '/timeline/', main: timelinePage(), description: 'The canon by when it was written, with what I have read marked.' }));
 emit('gaps', layout({ title: 'Gap map', here: '/gaps/', active: '/gaps/', main: gapsPage(), description: 'The canon by culture and field, shaded by how much I have read.' }));
+emit('changed', layout({ title: 'What changed me', here: '/changed/', active: '/changed/', main: changedPage(), description: 'One line for each book that changed how I act.' }));
+emit('recall', layout({ title: 'Recall', here: '/recall/', active: '/recall/', main: recallPage(), description: 'Passages and ideas from my reading, coming back so they stick.' }));
+for (const y of reviewYears) emit(`year/${y}`, layout({ title: `${y} in review`, here: `/year/${y}/`, main: yearPage(y), description: `What I read, watched, wrote and kept in ${y}.` }));
 emit('passages', layout({ title: 'Commonplace book', here: '/passages/', active: '/passages/', main: passagesPage(), description: 'Passages that stopped me, from the books, films and music I take in.' }));
 passages.forEach((p, i) => emit(`passage/${p.id}`, layout({ title: `${p.src.title}: a passage`, here: `/passage/${p.id}/`, active: '/passages/', main: passagePage(p, i), description: p.quote.replace(/[*_]/g, '').slice(0, 150) })));
 for (const w of works) emit(`${w.kind}/${w.slug}`, layout({ title: w.title, here: `/${w.kind}/${w.slug}/`, main: workPage(w), description: `${w.title}${w.by ? ` by ${w.by}` : ''}, in my library.` }));

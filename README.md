@@ -57,6 +57,22 @@ with the books: films are triangles, music rings. Properties: `director:` or `ar
 `status:` (`done`, `watching`/`listening`, or anything else for "want to"), `started:`, `finished:`, `changed:`.
 An *italic title* under `## Connections` naming a film or album in the Film or Music canon draws it as a faint node.
 
+## Timeline and gap map
+
+`/timeline/` lays every group of the Reading canon along the centuries it was written in, with what I've read marked
+(at the note's `year:`, or the middle of its group). `/gaps/` shades each culture and field by how much I've read and
+names where to start (the first ★ book I haven't read). The centuries each canon group spans are in `ERAS` in
+`build.mjs`: add a line there if the canon gains a new `##` group.
+
+## What changed me, the year in review, and recall
+
+- `/changed/`: only the `changed:` lines, newest first.
+- `/year/<year>/`: built for every year with something finished or an essay dated in it. Books and films finished,
+  essays, passages kept, the favourite passage (★, or the first), the most-connected book and the parts of the canon
+  first visited. The home page links to the current year's page in December.
+- `/recall/`: spaced repetition in the browser. Passages, `changed:` lines, Connections and essay summaries come back
+  after 1, 3, 7, 16, 35, 90 and 180 days, five a day. Progress is kept in the browser's localStorage; nothing is sent.
+
 ## Book note properties
 
 | Property | What it does |
