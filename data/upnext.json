@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Les Misérables",
+    "author": "Hugo",
+    "why": "same France (1815–1832), another outcast, a different answer to injustice.",
+    "cover": null,
+    "free": []
+  },
+  {
+    "title": "Odyssey",
+    "author": "Homer",
+    "why": "Book X of the *Republic* is Plato's attack on Homer's authority; you're about to meet the defendant.",
+    "cover": null,
+    "free": []
+  },
+  {
+    "title": "The Three Musketeers",
+    "author": "Dumas",
+    "why": "the fun one, Dumas in adventure mode.",
+    "cover": null,
+    "free": []
+  }
+]
