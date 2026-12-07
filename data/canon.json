@@ -1,0 +1,3759 @@
+[
+  {
+    "name": "Ancient Near East & Americas",
+    "books": [
+      {
+        "title": "The Epic of Gilgamesh",
+        "author": null,
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "The Tale of Sinuhe and Other Ancient Egyptian Poems",
+        "author": null,
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Popol Vuh",
+        "author": null,
+        "extra": null,
+        "star": false,
+        "sub": null
+      }
+    ]
+  },
+  {
+    "name": "Ancient Greece",
+    "books": [
+      {
+        "title": "The Iliad",
+        "author": "Homer",
+        "extra": null,
+        "star": true,
+        "sub": "Epic, myth & lyric"
+      },
+      {
+        "title": "The Odyssey",
+        "author": "Homer",
+        "extra": null,
+        "star": true,
+        "sub": "Epic, myth & lyric"
+      },
+      {
+        "title": "Theogony",
+        "author": "Hesiod",
+        "extra": "and *Works and Days*",
+        "star": false,
+        "sub": "Epic, myth & lyric"
+      },
+      {
+        "title": "The Oresteia",
+        "author": "Aeschylus",
+        "extra": null,
+        "star": true,
+        "sub": "Drama"
+      },
+      {
+        "title": "Oedipus Rex",
+        "author": "Sophocles",
+        "extra": null,
+        "star": true,
+        "sub": "Drama"
+      },
+      {
+        "title": "Antigone",
+        "author": "Sophocles",
+        "extra": null,
+        "star": false,
+        "sub": "Drama"
+      },
+      {
+        "title": "Medea",
+        "author": "Euripides",
+        "extra": null,
+        "star": false,
+        "sub": "Drama"
+      },
+      {
+        "title": "The Bacchae",
+        "author": "Euripides",
+        "extra": null,
+        "star": false,
+        "sub": "Drama"
+      },
+      {
+        "title": "Lysistrata",
+        "author": "Aristophanes",
+        "extra": null,
+        "star": false,
+        "sub": "Drama"
+      },
+      {
+        "title": "The Histories",
+        "author": "Herodotus",
+        "extra": null,
+        "star": false,
+        "sub": "History"
+      },
+      {
+        "title": "History of the Peloponnesian War",
+        "author": "Thucydides",
+        "extra": null,
+        "star": true,
+        "sub": "History"
+      },
+      {
+        "title": "Euthyphro",
+        "author": "Plato",
+        "extra": null,
+        "star": false,
+        "sub": "Philosophy"
+      },
+      {
+        "title": "Apology",
+        "author": "Plato",
+        "extra": null,
+        "star": true,
+        "sub": "Philosophy"
+      },
+      {
+        "title": "Crito",
+        "author": "Plato",
+        "extra": null,
+        "star": false,
+        "sub": "Philosophy"
+      },
+      {
+        "title": "Phaedo",
+        "author": "Plato",
+        "extra": null,
+        "star": false,
+        "sub": "Philosophy"
+      },
+      {
+        "title": "Symposium",
+        "author": "Plato",
+        "extra": null,
+        "star": true,
+        "sub": "Philosophy"
+      },
+      {
+        "title": "Meno",
+        "author": "Plato",
+        "extra": null,
+        "star": false,
+        "sub": "Philosophy"
+      },
+      {
+        "title": "Nicomachean Ethics",
+        "author": "Aristotle",
+        "extra": null,
+        "star": true,
+        "sub": "Philosophy"
+      },
+      {
+        "title": "Politics",
+        "author": "Aristotle",
+        "extra": null,
+        "star": false,
+        "sub": "Philosophy"
+      },
+      {
+        "title": "Poetics",
+        "author": "Aristotle",
+        "extra": null,
+        "star": false,
+        "sub": "Philosophy"
+      }
+    ]
+  },
+  {
+    "name": "Rome",
+    "books": [
+      {
+        "title": "The Aeneid",
+        "author": "Virgil",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "Metamorphoses",
+        "author": "Ovid",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Odes",
+        "author": "Horace",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "On the Nature of Things",
+        "author": "Lucretius",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "On Duties",
+        "author": "Cicero",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Parallel Lives",
+        "author": "Plutarch",
+        "extra": "(selections)",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Annals",
+        "author": "Tacitus",
+        "extra": "(selections)",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Golden Ass",
+        "author": "Apuleius",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Discourses",
+        "author": "Epictetus",
+        "extra": "and *Enchiridion*",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Meditations",
+        "author": "Marcus Aurelius",
+        "extra": null,
+        "star": true,
+        "sub": null
+      }
+    ]
+  },
+  {
+    "name": "Persia",
+    "books": [
+      {
+        "title": "Shahnameh",
+        "author": "Ferdowsi",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "Rubaiyat",
+        "author": "Omar Khayyam",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Layla and Majnun",
+        "author": "Nizami Ganjavi",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Conference of the Birds",
+        "author": "Attar",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Masnavi",
+        "author": "Rumi",
+        "extra": "(selections)",
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "Gulistan",
+        "author": "Saadi",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "Bustan",
+        "author": "Saadi",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Divan",
+        "author": "Hafez",
+        "extra": "(selections)",
+        "star": true,
+        "sub": null
+      }
+    ]
+  },
+  {
+    "name": "Arabic & Islamic Traditions",
+    "books": [
+      {
+        "title": "The Qur'an",
+        "author": null,
+        "extra": "(annotated translation)",
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "The Mu'allaqat",
+        "author": null,
+        "extra": "(pre-Islamic odes)",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Thousand and One Nights",
+        "author": null,
+        "extra": "(selection)",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Ring of the Dove",
+        "author": "Ibn Hazm",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Virtuous City",
+        "author": "Al-Farabi",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Book of Healing",
+        "author": "Ibn Sina",
+        "extra": "(selections)",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Deliverance from Error",
+        "author": "Al-Ghazali",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Hayy ibn Yaqzan",
+        "author": "Ibn Tufail",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "The Decisive Treatise",
+        "author": "Ibn Rushd",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Book of Wisdom",
+        "author": "Ibn Ata Allah",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Travels",
+        "author": "Ibn Battuta",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Muqaddimah",
+        "author": "Ibn Khaldun",
+        "extra": null,
+        "star": true,
+        "sub": null
+      }
+    ]
+  },
+  {
+    "name": "India",
+    "books": [
+      {
+        "title": "Rig Veda",
+        "author": null,
+        "extra": "(selected hymns)",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Upanishads",
+        "author": null,
+        "extra": "(principal texts)",
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "The Bhagavad Gita",
+        "author": null,
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "The Mahabharata",
+        "author": null,
+        "extra": "(abridged)",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Ramayana",
+        "author": "Valmiki",
+        "extra": "(abridged)",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Dhammapada",
+        "author": null,
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Arthashastra",
+        "author": "Kautilya",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Panchatantra",
+        "author": null,
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Shakuntala",
+        "author": "Kalidasa",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Gitanjali",
+        "author": "Rabindranath Tagore",
+        "extra": null,
+        "star": false,
+        "sub": null
+      }
+    ]
+  },
+  {
+    "name": "China",
+    "books": [
+      {
+        "title": "The Book of Songs",
+        "author": null,
+        "extra": "(*Shijing*, selections)",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Analects",
+        "author": "Confucius",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "Tao Te Ching",
+        "author": "Laozi",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "The Art of War",
+        "author": "Sun Tzu",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Records of the Grand Historian",
+        "author": "Sima Qian",
+        "extra": "(selections)",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Romance of the Three Kingdoms",
+        "author": "Luo Guanzhong",
+        "extra": "(abridged)",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Journey to the West",
+        "author": "Wu Cheng'en",
+        "extra": "(abridged)",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Dream of the Red Chamber",
+        "author": "Cao Xueqin",
+        "extra": null,
+        "star": true,
+        "sub": null
+      }
+    ]
+  },
+  {
+    "name": "Japan",
+    "books": [
+      {
+        "title": "The Pillow Book",
+        "author": "Sei Shōnagon",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Tale of Genji",
+        "author": "Murasaki Shikibu",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "Hōjōki",
+        "author": "Kamo no Chōmei",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Tale of the Heike",
+        "author": null,
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Narrow Road to the Deep North",
+        "author": "Matsuo Bashō",
+        "extra": null,
+        "star": true,
+        "sub": null
+      }
+    ]
+  },
+  {
+    "name": "Jewish & Christian Traditions",
+    "books": [
+      {
+        "title": "Pirkei Avot",
+        "author": null,
+        "extra": null,
+        "star": false,
+        "sub": "Thought"
+      },
+      {
+        "title": "Confessions",
+        "author": "Augustine",
+        "extra": null,
+        "star": true,
+        "sub": "Thought"
+      },
+      {
+        "title": "The City of God",
+        "author": "Augustine",
+        "extra": "(selections)",
+        "star": false,
+        "sub": "Thought"
+      },
+      {
+        "title": "The Guide for the Perplexed",
+        "author": "Maimonides",
+        "extra": null,
+        "star": false,
+        "sub": "Thought"
+      },
+      {
+        "title": "Summa Theologica",
+        "author": "Thomas Aquinas",
+        "extra": "(selections)",
+        "star": false,
+        "sub": "Thought"
+      },
+      {
+        "title": "The Imitation of Christ",
+        "author": "Thomas à Kempis",
+        "extra": null,
+        "star": false,
+        "sub": "Thought"
+      }
+    ]
+  },
+  {
+    "name": "Medieval & Renaissance Europe",
+    "books": [
+      {
+        "title": "Beowulf",
+        "author": null,
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Song of Roland",
+        "author": null,
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Njál's Saga",
+        "author": null,
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Sir Gawain and the Green Knight",
+        "author": null,
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Divine Comedy",
+        "author": "Dante",
+        "extra": "(all three parts)",
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "The Decameron",
+        "author": "Boccaccio",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Canterbury Tales",
+        "author": "Chaucer",
+        "extra": "(selections)",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Book of the City of Ladies",
+        "author": "Christine de Pizan",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Le Morte d'Arthur",
+        "author": "Thomas Malory",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Prince",
+        "author": "Machiavelli",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "Utopia",
+        "author": "Thomas More",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "In Praise of Folly",
+        "author": "Erasmus",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Gargantua and Pantagruel",
+        "author": "Rabelais",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Essays",
+        "author": "Montaigne",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "Don Quixote",
+        "author": "Cervantes",
+        "extra": null,
+        "star": true,
+        "sub": null
+      }
+    ]
+  },
+  {
+    "name": "Drama",
+    "books": [
+      {
+        "title": "Hamlet",
+        "author": null,
+        "extra": null,
+        "star": true,
+        "sub": "Shakespeare"
+      },
+      {
+        "title": "King Lear",
+        "author": null,
+        "extra": null,
+        "star": true,
+        "sub": "Shakespeare"
+      },
+      {
+        "title": "Macbeth",
+        "author": null,
+        "extra": null,
+        "star": false,
+        "sub": "Shakespeare"
+      },
+      {
+        "title": "Othello",
+        "author": null,
+        "extra": null,
+        "star": false,
+        "sub": "Shakespeare"
+      },
+      {
+        "title": "Henry IV, Parts 1 & 2",
+        "author": null,
+        "extra": null,
+        "star": false,
+        "sub": "Shakespeare"
+      },
+      {
+        "title": "Romeo and Juliet",
+        "author": null,
+        "extra": null,
+        "star": false,
+        "sub": "Shakespeare"
+      },
+      {
+        "title": "Julius Caesar",
+        "author": null,
+        "extra": null,
+        "star": false,
+        "sub": "Shakespeare"
+      },
+      {
+        "title": "A Midsummer Night's Dream",
+        "author": null,
+        "extra": null,
+        "star": false,
+        "sub": "Shakespeare"
+      },
+      {
+        "title": "Twelfth Night",
+        "author": null,
+        "extra": null,
+        "star": false,
+        "sub": "Shakespeare"
+      },
+      {
+        "title": "The Tempest",
+        "author": null,
+        "extra": null,
+        "star": false,
+        "sub": "Shakespeare"
+      },
+      {
+        "title": "Doctor Faustus",
+        "author": "Christopher Marlowe",
+        "extra": null,
+        "star": false,
+        "sub": "Other playwrights"
+      },
+      {
+        "title": "Life Is a Dream",
+        "author": "Calderón",
+        "extra": null,
+        "star": false,
+        "sub": "Other playwrights"
+      },
+      {
+        "title": "Tartuffe",
+        "author": "Molière",
+        "extra": null,
+        "star": false,
+        "sub": "Other playwrights"
+      },
+      {
+        "title": "Phèdre",
+        "author": "Racine",
+        "extra": null,
+        "star": false,
+        "sub": "Other playwrights"
+      },
+      {
+        "title": "Faust",
+        "author": "Goethe",
+        "extra": null,
+        "star": true,
+        "sub": "Other playwrights"
+      },
+      {
+        "title": "A Doll's House",
+        "author": "Henrik Ibsen",
+        "extra": null,
+        "star": false,
+        "sub": "Other playwrights"
+      },
+      {
+        "title": "Hedda Gabler",
+        "author": "Henrik Ibsen",
+        "extra": null,
+        "star": false,
+        "sub": "Other playwrights"
+      },
+      {
+        "title": "The Cherry Orchard",
+        "author": "Anton Chekhov",
+        "extra": null,
+        "star": false,
+        "sub": "Other playwrights"
+      },
+      {
+        "title": "Three Sisters",
+        "author": "Anton Chekhov",
+        "extra": null,
+        "star": false,
+        "sub": "Other playwrights"
+      },
+      {
+        "title": "Six Characters in Search of an Author",
+        "author": "Luigi Pirandello",
+        "extra": null,
+        "star": false,
+        "sub": "Other playwrights"
+      },
+      {
+        "title": "Mother Courage and Her Children",
+        "author": "Bertolt Brecht",
+        "extra": null,
+        "star": false,
+        "sub": "Other playwrights"
+      },
+      {
+        "title": "Blood Wedding",
+        "author": "Federico García Lorca",
+        "extra": null,
+        "star": false,
+        "sub": "Other playwrights"
+      },
+      {
+        "title": "A Streetcar Named Desire",
+        "author": "Tennessee Williams",
+        "extra": null,
+        "star": false,
+        "sub": "Other playwrights"
+      },
+      {
+        "title": "Death of a Salesman",
+        "author": "Arthur Miller",
+        "extra": null,
+        "star": false,
+        "sub": "Other playwrights"
+      },
+      {
+        "title": "Waiting for Godot",
+        "author": "Samuel Beckett",
+        "extra": null,
+        "star": true,
+        "sub": "Other playwrights"
+      },
+      {
+        "title": "A Raisin in the Sun",
+        "author": "Lorraine Hansberry",
+        "extra": null,
+        "star": false,
+        "sub": "Other playwrights"
+      },
+      {
+        "title": "Death and the King's Horseman",
+        "author": "Wole Soyinka",
+        "extra": null,
+        "star": false,
+        "sub": "Other playwrights"
+      },
+      {
+        "title": "Arcadia",
+        "author": "Tom Stoppard",
+        "extra": null,
+        "star": false,
+        "sub": "Other playwrights"
+      }
+    ]
+  },
+  {
+    "name": "Poetry",
+    "books": [
+      {
+        "title": "Sonnets",
+        "author": "Shakespeare",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Paradise Lost",
+        "author": "John Milton",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "Songs of Innocence and of Experience",
+        "author": "William Blake",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Lyrical Ballads",
+        "author": "Wordsworth & Coleridge",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Odes",
+        "author": "John Keats",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Eugene Onegin",
+        "author": "Alexander Pushkin",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Les Fleurs du mal",
+        "author": "Charles Baudelaire",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Leaves of Grass",
+        "author": "Walt Whitman",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "Duino Elegies",
+        "author": "Rainer Maria Rilke",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Waste Land",
+        "author": "T. S. Eliot",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "Requiem",
+        "author": "Anna Akhmatova",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Canto General",
+        "author": "Pablo Neruda",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Omeros",
+        "author": "Derek Walcott",
+        "extra": null,
+        "star": false,
+        "sub": null
+      }
+    ]
+  },
+  {
+    "name": "Political Thought",
+    "books": [
+      {
+        "title": "Leviathan",
+        "author": "Thomas Hobbes",
+        "extra": "(selections)",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Second Treatise of Government",
+        "author": "John Locke",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "The Spirit of the Laws",
+        "author": "Montesquieu",
+        "extra": "(selections)",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Social Contract",
+        "author": "Jean-Jacques Rousseau",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "The Federalist Papers",
+        "author": "Hamilton, Madison & Jay",
+        "extra": "(selections)",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Reflections on the Revolution in France",
+        "author": "Edmund Burke",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Rights of Man",
+        "author": "Thomas Paine",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "A Vindication of the Rights of Woman",
+        "author": "Mary Wollstonecraft",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "Democracy in America",
+        "author": "Alexis de Tocqueville",
+        "extra": "(selections)",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Hind Swaraj",
+        "author": "M. K. Gandhi",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Captive Mind",
+        "author": "Czesław Miłosz",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "A Theory of Justice",
+        "author": "John Rawls",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Anarchy, State, and Utopia",
+        "author": "Robert Nozick",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Discipline and Punish",
+        "author": "Michel Foucault",
+        "extra": null,
+        "star": false,
+        "sub": null
+      }
+    ]
+  },
+  {
+    "name": "Philosophy",
+    "books": [
+      {
+        "title": "Meditations on First Philosophy",
+        "author": "René Descartes",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Ethics",
+        "author": "Baruch Spinoza",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Pensées",
+        "author": "Blaise Pascal",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "An Enquiry Concerning Human Understanding",
+        "author": "David Hume",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Theory of Moral Sentiments",
+        "author": "Adam Smith",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Groundwork of the Metaphysics of Morals",
+        "author": "Immanuel Kant",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "On Liberty",
+        "author": "John Stuart Mill",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "Utilitarianism",
+        "author": "John Stuart Mill",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Fear and Trembling",
+        "author": "Søren Kierkegaard",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "On the Genealogy of Morality",
+        "author": "Friedrich Nietzsche",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "Beyond Good and Evil",
+        "author": "Friedrich Nietzsche",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Problems of Philosophy",
+        "author": "Bertrand Russell",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Philosophical Investigations",
+        "author": "Ludwig Wittgenstein",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Gravity and Grace",
+        "author": "Simone Weil",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Existentialism Is a Humanism",
+        "author": "Jean-Paul Sartre",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Second Sex",
+        "author": "Simone de Beauvoir",
+        "extra": "(selections)",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Myth of Sisyphus",
+        "author": "Albert Camus",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Human Condition",
+        "author": "Hannah Arendt",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Sovereignty of Good",
+        "author": "Iris Murdoch",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Critique of Pure Reason",
+        "author": "Immanuel Kant",
+        "extra": null,
+        "star": false,
+        "sub": "Later"
+      },
+      {
+        "title": "Phenomenology of Spirit",
+        "author": "G. W. F. Hegel",
+        "extra": null,
+        "star": false,
+        "sub": "Later"
+      },
+      {
+        "title": "Being and Time",
+        "author": "Martin Heidegger",
+        "extra": null,
+        "star": false,
+        "sub": "Later"
+      }
+    ]
+  },
+  {
+    "name": "The Novel: 18th–19th Century",
+    "books": [
+      {
+        "title": "Robinson Crusoe",
+        "author": "Daniel Defoe",
+        "extra": null,
+        "star": false,
+        "sub": "Britain & Ireland"
+      },
+      {
+        "title": "Gulliver's Travels",
+        "author": "Jonathan Swift",
+        "extra": null,
+        "star": false,
+        "sub": "Britain & Ireland"
+      },
+      {
+        "title": "Tom Jones",
+        "author": "Henry Fielding",
+        "extra": null,
+        "star": false,
+        "sub": "Britain & Ireland"
+      },
+      {
+        "title": "Tristram Shandy",
+        "author": "Laurence Sterne",
+        "extra": null,
+        "star": false,
+        "sub": "Britain & Ireland"
+      },
+      {
+        "title": "Pride and Prejudice",
+        "author": "Jane Austen",
+        "extra": null,
+        "star": true,
+        "sub": "Britain & Ireland"
+      },
+      {
+        "title": "Emma",
+        "author": "Jane Austen",
+        "extra": null,
+        "star": false,
+        "sub": "Britain & Ireland"
+      },
+      {
+        "title": "Frankenstein",
+        "author": "Mary Shelley",
+        "extra": null,
+        "star": true,
+        "sub": "Britain & Ireland"
+      },
+      {
+        "title": "Wuthering Heights",
+        "author": "Emily Brontë",
+        "extra": null,
+        "star": false,
+        "sub": "Britain & Ireland"
+      },
+      {
+        "title": "Jane Eyre",
+        "author": "Charlotte Brontë",
+        "extra": null,
+        "star": false,
+        "sub": "Britain & Ireland"
+      },
+      {
+        "title": "Vanity Fair",
+        "author": "William Makepeace Thackeray",
+        "extra": null,
+        "star": false,
+        "sub": "Britain & Ireland"
+      },
+      {
+        "title": "Bleak House",
+        "author": "Charles Dickens",
+        "extra": null,
+        "star": true,
+        "sub": "Britain & Ireland"
+      },
+      {
+        "title": "Great Expectations",
+        "author": "Charles Dickens",
+        "extra": null,
+        "star": false,
+        "sub": "Britain & Ireland"
+      },
+      {
+        "title": "A Tale of Two Cities",
+        "author": "Charles Dickens",
+        "extra": null,
+        "star": false,
+        "sub": "Britain & Ireland"
+      },
+      {
+        "title": "Middlemarch",
+        "author": "George Eliot",
+        "extra": null,
+        "star": true,
+        "sub": "Britain & Ireland"
+      },
+      {
+        "title": "Tess of the d'Urbervilles",
+        "author": "Thomas Hardy",
+        "extra": null,
+        "star": false,
+        "sub": "Britain & Ireland"
+      },
+      {
+        "title": "The Picture of Dorian Gray",
+        "author": "Oscar Wilde",
+        "extra": null,
+        "star": false,
+        "sub": "Britain & Ireland"
+      },
+      {
+        "title": "Candide",
+        "author": "Voltaire",
+        "extra": null,
+        "star": false,
+        "sub": "France"
+      },
+      {
+        "title": "Dangerous Liaisons",
+        "author": "Choderlos de Laclos",
+        "extra": null,
+        "star": false,
+        "sub": "France"
+      },
+      {
+        "title": "The Red and the Black",
+        "author": "Stendhal",
+        "extra": null,
+        "star": false,
+        "sub": "France"
+      },
+      {
+        "title": "Père Goriot",
+        "author": "Honoré de Balzac",
+        "extra": null,
+        "star": false,
+        "sub": "France"
+      },
+      {
+        "title": "The Three Musketeers",
+        "author": "Alexandre Dumas",
+        "extra": null,
+        "star": false,
+        "sub": "France"
+      },
+      {
+        "title": "The Hunchback of Notre-Dame",
+        "author": "Victor Hugo",
+        "extra": null,
+        "star": false,
+        "sub": "France"
+      },
+      {
+        "title": "Les Misérables",
+        "author": "Victor Hugo",
+        "extra": null,
+        "star": true,
+        "sub": "France"
+      },
+      {
+        "title": "Madame Bovary",
+        "author": "Gustave Flaubert",
+        "extra": null,
+        "star": true,
+        "sub": "France"
+      },
+      {
+        "title": "Germinal",
+        "author": "Émile Zola",
+        "extra": null,
+        "star": false,
+        "sub": "France"
+      },
+      {
+        "title": "The Sorrows of Young Werther",
+        "author": "Goethe",
+        "extra": null,
+        "star": false,
+        "sub": "Germany"
+      },
+      {
+        "title": "A Hero of Our Time",
+        "author": "Mikhail Lermontov",
+        "extra": null,
+        "star": false,
+        "sub": "Russia"
+      },
+      {
+        "title": "Fathers and Sons",
+        "author": "Ivan Turgenev",
+        "extra": null,
+        "star": false,
+        "sub": "Russia"
+      },
+      {
+        "title": "Notes from Underground",
+        "author": "Fyodor Dostoevsky",
+        "extra": null,
+        "star": false,
+        "sub": "Russia"
+      },
+      {
+        "title": "Crime and Punishment",
+        "author": "Fyodor Dostoevsky",
+        "extra": null,
+        "star": true,
+        "sub": "Russia"
+      },
+      {
+        "title": "The Brothers Karamazov",
+        "author": "Fyodor Dostoevsky",
+        "extra": null,
+        "star": true,
+        "sub": "Russia"
+      },
+      {
+        "title": "The Death of Ivan Ilyich",
+        "author": "Leo Tolstoy",
+        "extra": null,
+        "star": false,
+        "sub": "Russia"
+      },
+      {
+        "title": "Anna Karenina",
+        "author": "Leo Tolstoy",
+        "extra": null,
+        "star": true,
+        "sub": "Russia"
+      },
+      {
+        "title": "War and Peace",
+        "author": "Leo Tolstoy",
+        "extra": null,
+        "star": true,
+        "sub": "Russia"
+      },
+      {
+        "title": "The Scarlet Letter",
+        "author": "Nathaniel Hawthorne",
+        "extra": null,
+        "star": false,
+        "sub": "Americas"
+      },
+      {
+        "title": "Moby-Dick",
+        "author": "Herman Melville",
+        "extra": null,
+        "star": true,
+        "sub": "Americas"
+      },
+      {
+        "title": "Adventures of Huckleberry Finn",
+        "author": "Mark Twain",
+        "extra": null,
+        "star": false,
+        "sub": "Americas"
+      },
+      {
+        "title": "The Posthumous Memoirs of Brás Cubas",
+        "author": "Machado de Assis",
+        "extra": null,
+        "star": false,
+        "sub": "Americas"
+      },
+      {
+        "title": "The Portrait of a Lady",
+        "author": "Henry James",
+        "extra": null,
+        "star": false,
+        "sub": "Americas"
+      },
+      {
+        "title": "The Awakening",
+        "author": "Kate Chopin",
+        "extra": null,
+        "star": false,
+        "sub": "Americas"
+      }
+    ]
+  },
+  {
+    "name": "Modern Fiction: Europe",
+    "books": [
+      {
+        "title": "Heart of Darkness",
+        "author": "Joseph Conrad",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Swann's Way",
+        "author": "Marcel Proust",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Metamorphosis",
+        "author": "Franz Kafka",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "The Trial",
+        "author": "Franz Kafka",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Magic Mountain",
+        "author": "Thomas Mann",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Dubliners",
+        "author": "James Joyce",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "A Portrait of the Artist as a Young Man",
+        "author": "James Joyce",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Ulysses",
+        "author": "James Joyce",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "Mrs Dalloway",
+        "author": "Virginia Woolf",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "To the Lighthouse",
+        "author": "Virginia Woolf",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "A Room of One's Own",
+        "author": "Virginia Woolf",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Glass Bead Game",
+        "author": "Hermann Hesse",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Stranger",
+        "author": "Albert Camus",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Plague",
+        "author": "Albert Camus",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Master and Margarita",
+        "author": "Mikhail Bulgakov",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "The Leopard",
+        "author": "Giuseppe Tomasi di Lampedusa",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Life and Fate",
+        "author": "Vasily Grossman",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "One Day in the Life of Ivan Denisovich",
+        "author": "Aleksandr Solzhenitsyn",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Invisible Cities",
+        "author": "Italo Calvino",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Unbearable Lightness of Being",
+        "author": "Milan Kundera",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Name of the Rose",
+        "author": "Umberto Eco",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Austerlitz",
+        "author": "W. G. Sebald",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "My Brilliant Friend",
+        "author": "Elena Ferrante",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Flights",
+        "author": "Olga Tokarczuk",
+        "extra": null,
+        "star": false,
+        "sub": null
+      }
+    ]
+  },
+  {
+    "name": "Modern Fiction: United States",
+    "books": [
+      {
+        "title": "The Age of Innocence",
+        "author": "Edith Wharton",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Great Gatsby",
+        "author": "F. Scott Fitzgerald",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "The Sun Also Rises",
+        "author": "Ernest Hemingway",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Sound and the Fury",
+        "author": "William Faulkner",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Their Eyes Were Watching God",
+        "author": "Zora Neale Hurston",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Grapes of Wrath",
+        "author": "John Steinbeck",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Invisible Man",
+        "author": "Ralph Ellison",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "A Good Man Is Hard to Find",
+        "author": "Flannery O'Connor",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Lolita",
+        "author": "Vladimir Nabokov",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Go Tell It on the Mountain",
+        "author": "James Baldwin",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Fire Next Time",
+        "author": "James Baldwin",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Slaughterhouse-Five",
+        "author": "Kurt Vonnegut",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Crying of Lot 49",
+        "author": "Thomas Pynchon",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Beloved",
+        "author": "Toni Morrison",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "Blood Meridian",
+        "author": "Cormac McCarthy",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "White Noise",
+        "author": "Don DeLillo",
+        "extra": null,
+        "star": false,
+        "sub": null
+      }
+    ]
+  },
+  {
+    "name": "Modern Fiction: Latin America",
+    "books": [
+      {
+        "title": "Ficciones",
+        "author": "Jorge Luis Borges",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "The Kingdom of This World",
+        "author": "Alejo Carpentier",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Labyrinth of Solitude",
+        "author": "Octavio Paz",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Pedro Páramo",
+        "author": "Juan Rulfo",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "Hopscotch",
+        "author": "Julio Cortázar",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "One Hundred Years of Solitude",
+        "author": "Gabriel García Márquez",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "Conversation in the Cathedral",
+        "author": "Mario Vargas Llosa",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Hour of the Star",
+        "author": "Clarice Lispector",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "2666",
+        "author": "Roberto Bolaño",
+        "extra": null,
+        "star": false,
+        "sub": null
+      }
+    ]
+  },
+  {
+    "name": "Africa, the Caribbean & the Middle East",
+    "books": [
+      {
+        "title": "Sundiata: An Epic of Old Mali",
+        "author": null,
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Things Fall Apart",
+        "author": "Chinua Achebe",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "Discourse on Colonialism",
+        "author": "Aimé Césaire",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Black Skin, White Masks",
+        "author": "Frantz Fanon",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Wretched of the Earth",
+        "author": "Frantz Fanon",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "Palace Walk",
+        "author": "Naguib Mahfouz",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "A House for Mr Biswas",
+        "author": "V. S. Naipaul",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Wide Sargasso Sea",
+        "author": "Jean Rhys",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "A Grain of Wheat",
+        "author": "Ngũgĩ wa Thiong'o",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Decolonising the Mind",
+        "author": "Ngũgĩ wa Thiong'o",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Season of Migration to the North",
+        "author": "Tayeb Salih",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Orientalism",
+        "author": "Edward Said",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "So Long a Letter",
+        "author": "Mariama Bâ",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Nervous Conditions",
+        "author": "Tsitsi Dangarembga",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "My Name Is Red",
+        "author": "Orhan Pamuk",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Disgrace",
+        "author": "J. M. Coetzee",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Long Walk to Freedom",
+        "author": "Nelson Mandela",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Half of a Yellow Sun",
+        "author": "Chimamanda Ngozi Adichie",
+        "extra": null,
+        "star": false,
+        "sub": null
+      }
+    ]
+  },
+  {
+    "name": "Modern Fiction: Asia",
+    "books": [
+      {
+        "title": "Kokoro",
+        "author": "Natsume Sōseki",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Real Story of Ah-Q and Other Tales of China",
+        "author": "Lu Xun",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "The Home and the World",
+        "author": "Rabindranath Tagore",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "In Praise of Shadows",
+        "author": "Jun'ichirō Tanizaki",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Love in a Fallen City",
+        "author": "Eileen Chang",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Snow Country",
+        "author": "Yasunari Kawabata",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Temple of the Golden Pavilion",
+        "author": "Yukio Mishima",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "A Personal Matter",
+        "author": "Kenzaburō Ōe",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "This Earth of Mankind",
+        "author": "Pramoedya Ananta Toer",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Midnight's Children",
+        "author": "Salman Rushdie",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "The Remains of the Day",
+        "author": "Kazuo Ishiguro",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Wind-Up Bird Chronicle",
+        "author": "Haruki Murakami",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The God of Small Things",
+        "author": "Arundhati Roy",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Vegetarian",
+        "author": "Han Kang",
+        "extra": null,
+        "star": false,
+        "sub": null
+      }
+    ]
+  },
+  {
+    "name": "History & Testimony",
+    "books": [
+      {
+        "title": "The Decline and Fall of the Roman Empire",
+        "author": "Edward Gibbon",
+        "extra": "(selections)",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Narrative of the Life of Frederick Douglass",
+        "author": "Frederick Douglass",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "The Souls of Black Folk",
+        "author": "W. E. B. Du Bois",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "The Age of Revolution",
+        "author": "Eric Hobsbawm",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "What Is History?",
+        "author": "E. H. Carr",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Guns of August",
+        "author": "Barbara Tuchman",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Origins of Totalitarianism",
+        "author": "Hannah Arendt",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "Eichmann in Jerusalem",
+        "author": "Hannah Arendt",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "If This Is a Man",
+        "author": "Primo Levi",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "The Diary of a Young Girl",
+        "author": "Anne Frank",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Gulag Archipelago",
+        "author": "Aleksandr Solzhenitsyn",
+        "extra": "(abridged)",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Autobiography of Malcolm X",
+        "author": null,
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Modernity and the Holocaust",
+        "author": "Zygmunt Bauman",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Bloodlands",
+        "author": "Timothy Snyder",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Silk Roads",
+        "author": "Peter Frankopan",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Necropolitics",
+        "author": "Achille Mbembe",
+        "extra": null,
+        "star": false,
+        "sub": null
+      }
+    ]
+  },
+  {
+    "name": "Economics & Society",
+    "books": [
+      {
+        "title": "The Wealth of Nations",
+        "author": "Adam Smith",
+        "extra": "(selections)",
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "The Communist Manifesto",
+        "author": "Karl Marx & Friedrich Engels",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "Capital, Volume I",
+        "author": "Karl Marx",
+        "extra": "(selections)",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Principles of Political Economy",
+        "author": "John Stuart Mill",
+        "extra": "(selections)",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Protestant Ethic and the Spirit of Capitalism",
+        "author": "Max Weber",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Economic Consequences of the Peace",
+        "author": "John Maynard Keynes",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The General Theory",
+        "author": "John Maynard Keynes",
+        "extra": "(selections)",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Black Reconstruction in America",
+        "author": "W. E. B. Du Bois",
+        "extra": "(selections)",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Capitalism, Socialism and Democracy",
+        "author": "Joseph Schumpeter",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Great Transformation",
+        "author": "Karl Polanyi",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Road to Serfdom",
+        "author": "F. A. Hayek",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Capitalism and Freedom",
+        "author": "Milton Friedman",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Development as Freedom",
+        "author": "Amartya Sen",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "Capital in the Twenty-First Century",
+        "author": "Thomas Piketty",
+        "extra": null,
+        "star": false,
+        "sub": null
+      }
+    ]
+  },
+  {
+    "name": "Science",
+    "books": [
+      {
+        "title": "Elements",
+        "author": "Euclid",
+        "extra": "(selections)",
+        "star": false,
+        "sub": "Foundations"
+      },
+      {
+        "title": "On the Revolutions",
+        "author": "Copernicus",
+        "extra": "(selections)",
+        "star": false,
+        "sub": "Foundations"
+      },
+      {
+        "title": "Dialogue Concerning the Two Chief World Systems",
+        "author": "Galileo",
+        "extra": "(selections)",
+        "star": false,
+        "sub": "Foundations"
+      },
+      {
+        "title": "Novum Organum",
+        "author": "Francis Bacon",
+        "extra": "(selections)",
+        "star": false,
+        "sub": "Foundations"
+      },
+      {
+        "title": "Principia",
+        "author": "Isaac Newton",
+        "extra": "(selections with commentary)",
+        "star": false,
+        "sub": "Foundations"
+      },
+      {
+        "title": "The Voyage of the Beagle",
+        "author": "Charles Darwin",
+        "extra": null,
+        "star": false,
+        "sub": "Foundations"
+      },
+      {
+        "title": "On the Origin of Species",
+        "author": "Charles Darwin",
+        "extra": null,
+        "star": true,
+        "sub": "Foundations"
+      },
+      {
+        "title": "Relativity: The Special and General Theory",
+        "author": "Albert Einstein",
+        "extra": null,
+        "star": false,
+        "sub": "Modern"
+      },
+      {
+        "title": "The Logic of Scientific Discovery",
+        "author": "Karl Popper",
+        "extra": null,
+        "star": false,
+        "sub": "Modern"
+      },
+      {
+        "title": "The Structure of Scientific Revolutions",
+        "author": "Thomas Kuhn",
+        "extra": null,
+        "star": false,
+        "sub": "Modern"
+      },
+      {
+        "title": "Six Easy Pieces",
+        "author": "Richard Feynman",
+        "extra": null,
+        "star": true,
+        "sub": "Modern"
+      },
+      {
+        "title": "Silent Spring",
+        "author": "Rachel Carson",
+        "extra": null,
+        "star": true,
+        "sub": "Modern"
+      },
+      {
+        "title": "The Double Helix",
+        "author": "James Watson",
+        "extra": null,
+        "star": false,
+        "sub": "Modern"
+      },
+      {
+        "title": "Cosmos",
+        "author": "Carl Sagan",
+        "extra": null,
+        "star": true,
+        "sub": "Modern"
+      },
+      {
+        "title": "A Brief History of Time",
+        "author": "Stephen Hawking",
+        "extra": null,
+        "star": false,
+        "sub": "Modern"
+      }
+    ]
+  },
+  {
+    "name": "Biology, Ecology & Medicine",
+    "books": [
+      {
+        "title": "The Descent of Man",
+        "author": "Charles Darwin",
+        "extra": null,
+        "star": false,
+        "sub": "Evolution, heredity & the cell"
+      },
+      {
+        "title": "What Is Life?",
+        "author": "Erwin Schrödinger",
+        "extra": null,
+        "star": false,
+        "sub": "Evolution, heredity & the cell"
+      },
+      {
+        "title": "The Logic of Life",
+        "author": "François Jacob",
+        "extra": null,
+        "star": false,
+        "sub": "Evolution, heredity & the cell"
+      },
+      {
+        "title": "Chance and Necessity",
+        "author": "Jacques Monod",
+        "extra": null,
+        "star": false,
+        "sub": "Evolution, heredity & the cell"
+      },
+      {
+        "title": "What Evolution Is",
+        "author": "Ernst Mayr",
+        "extra": null,
+        "star": false,
+        "sub": "Evolution, heredity & the cell"
+      },
+      {
+        "title": "The Selfish Gene",
+        "author": "Richard Dawkins",
+        "extra": null,
+        "star": false,
+        "sub": "Evolution, heredity & the cell"
+      },
+      {
+        "title": "The Panda's Thumb",
+        "author": "Stephen Jay Gould",
+        "extra": null,
+        "star": false,
+        "sub": "Evolution, heredity & the cell"
+      },
+      {
+        "title": "Symbiotic Planet",
+        "author": "Lynn Margulis",
+        "extra": null,
+        "star": false,
+        "sub": "Evolution, heredity & the cell"
+      },
+      {
+        "title": "Endless Forms Most Beautiful",
+        "author": "Sean B. Carroll",
+        "extra": null,
+        "star": false,
+        "sub": "Evolution, heredity & the cell"
+      },
+      {
+        "title": "The Vital Question",
+        "author": "Nick Lane",
+        "extra": null,
+        "star": false,
+        "sub": "Evolution, heredity & the cell"
+      },
+      {
+        "title": "The Gene",
+        "author": "Siddhartha Mukherjee",
+        "extra": null,
+        "star": true,
+        "sub": "Evolution, heredity & the cell"
+      },
+      {
+        "title": "The Immortal Life of Henrietta Lacks",
+        "author": "Rebecca Skloot",
+        "extra": null,
+        "star": false,
+        "sub": "Evolution, heredity & the cell"
+      },
+      {
+        "title": "The Lives of a Cell",
+        "author": "Lewis Thomas",
+        "extra": null,
+        "star": false,
+        "sub": "Evolution, heredity & the cell"
+      },
+      {
+        "title": "Personal Narrative",
+        "author": "Alexander von Humboldt",
+        "extra": "(selections)",
+        "star": false,
+        "sub": "Ecology"
+      },
+      {
+        "title": "A Sand County Almanac",
+        "author": "Aldo Leopold",
+        "extra": null,
+        "star": false,
+        "sub": "Ecology"
+      },
+      {
+        "title": "The Diversity of Life",
+        "author": "E. O. Wilson",
+        "extra": null,
+        "star": false,
+        "sub": "Ecology"
+      },
+      {
+        "title": "Braiding Sweetgrass",
+        "author": "Robin Wall Kimmerer",
+        "extra": null,
+        "star": true,
+        "sub": "Ecology"
+      },
+      {
+        "title": "The Sixth Extinction",
+        "author": "Elizabeth Kolbert",
+        "extra": null,
+        "star": false,
+        "sub": "Ecology"
+      },
+      {
+        "title": "Entangled Life",
+        "author": "Merlin Sheldrake",
+        "extra": null,
+        "star": false,
+        "sub": "Ecology"
+      },
+      {
+        "title": "On the Motion of the Heart and Blood",
+        "author": "William Harvey",
+        "extra": "(selections)",
+        "star": false,
+        "sub": "Medicine & mind"
+      },
+      {
+        "title": "On the Mode of Communication of Cholera",
+        "author": "John Snow",
+        "extra": "(selections)",
+        "star": false,
+        "sub": "Medicine & mind"
+      },
+      {
+        "title": "The Man Who Mistook His Wife for a Hat",
+        "author": "Oliver Sacks",
+        "extra": null,
+        "star": false,
+        "sub": "Medicine & mind"
+      },
+      {
+        "title": "Illness as Metaphor",
+        "author": "Susan Sontag",
+        "extra": null,
+        "star": false,
+        "sub": "Medicine & mind"
+      },
+      {
+        "title": "The Emperor of All Maladies",
+        "author": "Siddhartha Mukherjee",
+        "extra": null,
+        "star": false,
+        "sub": "Medicine & mind"
+      },
+      {
+        "title": "Being Mortal",
+        "author": "Atul Gawande",
+        "extra": null,
+        "star": true,
+        "sub": "Medicine & mind"
+      },
+      {
+        "title": "The Top Five Regrets of the Dying",
+        "author": "Bronnie Ware",
+        "extra": null,
+        "star": false,
+        "sub": "Medicine & mind"
+      },
+      {
+        "title": "Behave",
+        "author": "Robert Sapolsky",
+        "extra": null,
+        "star": false,
+        "sub": "Medicine & mind"
+      },
+      {
+        "title": "Descartes' Error",
+        "author": "Antonio Damasio",
+        "extra": null,
+        "star": false,
+        "sub": "Medicine & mind"
+      },
+      {
+        "title": "In Search of Memory",
+        "author": "Eric Kandel",
+        "extra": null,
+        "star": false,
+        "sub": "Medicine & mind"
+      }
+    ]
+  },
+  {
+    "name": "Psychology",
+    "books": [
+      {
+        "title": "The Varieties of Religious Experience",
+        "author": "William James",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Interpretation of Dreams",
+        "author": "Sigmund Freud",
+        "extra": "(selections)",
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Civilization and Its Discontents",
+        "author": "Sigmund Freud",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Man and His Symbols",
+        "author": "Carl Jung",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Man's Search for Meaning",
+        "author": "Viktor Frankl",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "The Presentation of Self in Everyday Life",
+        "author": "Erving Goffman",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Obedience to Authority",
+        "author": "Stanley Milgram",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Thinking, Fast and Slow",
+        "author": "Daniel Kahneman",
+        "extra": null,
+        "star": false,
+        "sub": null
+      }
+    ]
+  },
+  {
+    "name": "Computing & AI",
+    "books": [
+      {
+        "title": "The Laws of Thought",
+        "author": "George Boole",
+        "extra": "(selections)",
+        "star": false,
+        "sub": "Foundations"
+      },
+      {
+        "title": "Cybernetics",
+        "author": "Norbert Wiener",
+        "extra": "(selections)",
+        "star": false,
+        "sub": "Foundations"
+      },
+      {
+        "title": "The Computer and the Brain",
+        "author": "John von Neumann",
+        "extra": null,
+        "star": false,
+        "sub": "Foundations"
+      },
+      {
+        "title": "The Sciences of the Artificial",
+        "author": "Herbert A. Simon",
+        "extra": null,
+        "star": false,
+        "sub": "Foundations"
+      },
+      {
+        "title": "The Mythical Man-Month",
+        "author": "Frederick Brooks",
+        "extra": null,
+        "star": false,
+        "sub": "Foundations"
+      },
+      {
+        "title": "Computer Power and Human Reason",
+        "author": "Joseph Weizenbaum",
+        "extra": null,
+        "star": true,
+        "sub": "Foundations"
+      },
+      {
+        "title": "Gödel, Escher, Bach",
+        "author": "Douglas Hofstadter",
+        "extra": null,
+        "star": true,
+        "sub": "Foundations"
+      },
+      {
+        "title": "Artificial Intelligence: A Modern Approach",
+        "author": "Russell & Norvig",
+        "extra": "(selected chapters)",
+        "star": false,
+        "sub": "Modern AI"
+      },
+      {
+        "title": "Deep Learning",
+        "author": "Goodfellow, Bengio & Courville",
+        "extra": "(selected chapters)",
+        "star": false,
+        "sub": "Modern AI"
+      },
+      {
+        "title": "The Book of Why",
+        "author": "Judea Pearl & Dana Mackenzie",
+        "extra": null,
+        "star": false,
+        "sub": "Modern AI"
+      },
+      {
+        "title": "Superintelligence",
+        "author": "Nick Bostrom",
+        "extra": null,
+        "star": false,
+        "sub": "Modern AI"
+      },
+      {
+        "title": "Artificial Intelligence: A Guide for Thinking Humans",
+        "author": "Melanie Mitchell",
+        "extra": null,
+        "star": true,
+        "sub": "Modern AI"
+      },
+      {
+        "title": "Human Compatible",
+        "author": "Stuart Russell",
+        "extra": null,
+        "star": false,
+        "sub": "Modern AI"
+      },
+      {
+        "title": "The Alignment Problem",
+        "author": "Brian Christian",
+        "extra": null,
+        "star": false,
+        "sub": "Modern AI"
+      },
+      {
+        "title": "Weapons of Math Destruction",
+        "author": "Cathy O'Neil",
+        "extra": null,
+        "star": false,
+        "sub": "AI & society"
+      },
+      {
+        "title": "Algorithms of Oppression",
+        "author": "Safiya Umoja Noble",
+        "extra": null,
+        "star": false,
+        "sub": "AI & society"
+      },
+      {
+        "title": "Race After Technology",
+        "author": "Ruha Benjamin",
+        "extra": null,
+        "star": false,
+        "sub": "AI & society"
+      },
+      {
+        "title": "Atlas of AI",
+        "author": "Kate Crawford",
+        "extra": null,
+        "star": true,
+        "sub": "AI & society"
+      }
+    ]
+  },
+  {
+    "name": "Technology, Systems & Futures",
+    "books": [
+      {
+        "title": "Technics and Civilization",
+        "author": "Lewis Mumford",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Technological Society",
+        "author": "Jacques Ellul",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Death and Life of Great American Cities",
+        "author": "Jane Jacobs",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Understanding Media",
+        "author": "Marshall McLuhan",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Tools for Conviviality",
+        "author": "Ivan Illich",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Limits to Growth",
+        "author": "Donella Meadows et al.",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Amusing Ourselves to Death",
+        "author": "Neil Postman",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Whale and the Reactor",
+        "author": "Langdon Winner",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Governing the Commons",
+        "author": "Elinor Ostrom",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Risk Society",
+        "author": "Ulrich Beck",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "We Have Never Been Modern",
+        "author": "Bruno Latour",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "Seeing Like a State",
+        "author": "James C. Scott",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "Thinking in Systems",
+        "author": "Donella Meadows",
+        "extra": null,
+        "star": true,
+        "sub": null
+      },
+      {
+        "title": "The Age of Surveillance Capitalism",
+        "author": "Shoshana Zuboff",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "The Precipice",
+        "author": "Toby Ord",
+        "extra": null,
+        "star": false,
+        "sub": null
+      },
+      {
+        "title": "How the World Really Works",
+        "author": "Vaclav Smil",
+        "extra": null,
+        "star": false,
+        "sub": null
+      }
+    ]
+  },
+  {
+    "name": "Science Fiction",
+    "books": [
+      {
+        "title": "Twenty Thousand Leagues Under the Seas",
+        "author": "Jules Verne",
+        "extra": null,
+        "star": false,
+        "sub": "Origins"
+      },
+      {
+        "title": "The Time Machine",
+        "author": "H. G. Wells",
+        "extra": null,
+        "star": true,
+        "sub": "Origins"
+      },
+      {
+        "title": "The War of the Worlds",
+        "author": "H. G. Wells",
+        "extra": null,
+        "star": false,
+        "sub": "Origins"
+      },
+      {
+        "title": "R.U.R.",
+        "author": "Karel Čapek",
+        "extra": null,
+        "star": false,
+        "sub": "Origins"
+      },
+      {
+        "title": "Last and First Men",
+        "author": "Olaf Stapledon",
+        "extra": null,
+        "star": false,
+        "sub": "Origins"
+      },
+      {
+        "title": "I, Robot",
+        "author": "Isaac Asimov",
+        "extra": null,
+        "star": true,
+        "sub": "Golden age & mid-century"
+      },
+      {
+        "title": "The Caves of Steel",
+        "author": "Isaac Asimov",
+        "extra": null,
+        "star": false,
+        "sub": "Golden age & mid-century"
+      },
+      {
+        "title": "Foundation",
+        "author": "Isaac Asimov",
+        "extra": "trilogy",
+        "star": true,
+        "sub": "Golden age & mid-century"
+      },
+      {
+        "title": "The Martian Chronicles",
+        "author": "Ray Bradbury",
+        "extra": null,
+        "star": false,
+        "sub": "Golden age & mid-century"
+      },
+      {
+        "title": "Childhood's End",
+        "author": "Arthur C. Clarke",
+        "extra": null,
+        "star": false,
+        "sub": "Golden age & mid-century"
+      },
+      {
+        "title": "2001: A Space Odyssey",
+        "author": "Arthur C. Clarke",
+        "extra": null,
+        "star": false,
+        "sub": "Golden age & mid-century"
+      },
+      {
+        "title": "Solaris",
+        "author": "Stanisław Lem",
+        "extra": null,
+        "star": true,
+        "sub": "Golden age & mid-century"
+      },
+      {
+        "title": "The Cyberiad",
+        "author": "Stanisław Lem",
+        "extra": null,
+        "star": false,
+        "sub": "Golden age & mid-century"
+      },
+      {
+        "title": "Dune",
+        "author": "Frank Herbert",
+        "extra": null,
+        "star": true,
+        "sub": "Golden age & mid-century"
+      },
+      {
+        "title": "Do Androids Dream of Electric Sheep?",
+        "author": "Philip K. Dick",
+        "extra": null,
+        "star": false,
+        "sub": "Golden age & mid-century"
+      },
+      {
+        "title": "Babel-17",
+        "author": "Samuel R. Delany",
+        "extra": null,
+        "star": false,
+        "sub": "Golden age & mid-century"
+      },
+      {
+        "title": "The Left Hand of Darkness",
+        "author": "Ursula K. Le Guin",
+        "extra": null,
+        "star": true,
+        "sub": "Golden age & mid-century"
+      },
+      {
+        "title": "The Dispossessed",
+        "author": "Ursula K. Le Guin",
+        "extra": null,
+        "star": true,
+        "sub": "Golden age & mid-century"
+      },
+      {
+        "title": "Roadside Picnic",
+        "author": "Arkady & Boris Strugatsky",
+        "extra": null,
+        "star": false,
+        "sub": "Golden age & mid-century"
+      },
+      {
+        "title": "The Female Man",
+        "author": "Joanna Russ",
+        "extra": null,
+        "star": false,
+        "sub": "Golden age & mid-century"
+      },
+      {
+        "title": "Kindred",
+        "author": "Octavia E. Butler",
+        "extra": null,
+        "star": true,
+        "sub": "Contemporary"
+      },
+      {
+        "title": "Lilith's Brood",
+        "author": "Octavia E. Butler",
+        "extra": null,
+        "star": false,
+        "sub": "Contemporary"
+      },
+      {
+        "title": "Neuromancer",
+        "author": "William Gibson",
+        "extra": null,
+        "star": false,
+        "sub": "Contemporary"
+      },
+      {
+        "title": "The Player of Games",
+        "author": "Iain M. Banks",
+        "extra": null,
+        "star": false,
+        "sub": "Contemporary"
+      },
+      {
+        "title": "Mars",
+        "author": "Kim Stanley Robinson",
+        "extra": "trilogy",
+        "star": false,
+        "sub": "Contemporary"
+      },
+      {
+        "title": "Stories of Your Life and Others",
+        "author": "Ted Chiang",
+        "extra": null,
+        "star": true,
+        "sub": "Contemporary"
+      },
+      {
+        "title": "The Three-Body Problem",
+        "author": "Liu Cixin",
+        "extra": null,
+        "star": false,
+        "sub": "Contemporary"
+      },
+      {
+        "title": "Ancillary Justice",
+        "author": "Ann Leckie",
+        "extra": null,
+        "star": false,
+        "sub": "Contemporary"
+      },
+      {
+        "title": "Annihilation",
+        "author": "Jeff VanderMeer",
+        "extra": null,
+        "star": false,
+        "sub": "Contemporary"
+      },
+      {
+        "title": "Binti",
+        "author": "Nnedi Okorafor",
+        "extra": null,
+        "star": false,
+        "sub": "Contemporary"
+      },
+      {
+        "title": "The Fifth Season",
+        "author": "N. K. Jemisin",
+        "extra": null,
+        "star": false,
+        "sub": "Contemporary"
+      },
+      {
+        "title": "Invisible Planets: Contemporary Chinese Science Fiction",
+        "author": "Ken Liu (ed.)",
+        "extra": null,
+        "star": false,
+        "sub": "Contemporary"
+      }
+    ]
+  },
+  {
+    "name": "Utopia & Dystopia",
+    "books": [
+      {
+        "title": "The Last Man",
+        "author": "Mary Shelley",
+        "extra": null,
+        "star": false,
+        "sub": "Utopias & early anti-utopias"
+      },
+      {
+        "title": "Erewhon",
+        "author": "Samuel Butler",
+        "extra": null,
+        "star": false,
+        "sub": "Utopias & early anti-utopias"
+      },
+      {
+        "title": "Looking Backward",
+        "author": "Edward Bellamy",
+        "extra": null,
+        "star": false,
+        "sub": "Utopias & early anti-utopias"
+      },
+      {
+        "title": "News from Nowhere",
+        "author": "William Morris",
+        "extra": null,
+        "star": false,
+        "sub": "Utopias & early anti-utopias"
+      },
+      {
+        "title": "The Iron Heel",
+        "author": "Jack London",
+        "extra": null,
+        "star": false,
+        "sub": "Utopias & early anti-utopias"
+      },
+      {
+        "title": "Herland",
+        "author": "Charlotte Perkins Gilman",
+        "extra": null,
+        "star": false,
+        "sub": "Utopias & early anti-utopias"
+      },
+      {
+        "title": "We",
+        "author": "Yevgeny Zamyatin",
+        "extra": null,
+        "star": true,
+        "sub": "The totalitarian century"
+      },
+      {
+        "title": "Black No More",
+        "author": "George S. Schuyler",
+        "extra": null,
+        "star": false,
+        "sub": "The totalitarian century"
+      },
+      {
+        "title": "Brave New World",
+        "author": "Aldous Huxley",
+        "extra": null,
+        "star": true,
+        "sub": "The totalitarian century"
+      },
+      {
+        "title": "Cat Country",
+        "author": "Lao She",
+        "extra": null,
+        "star": false,
+        "sub": "The totalitarian century"
+      },
+      {
+        "title": "It Can't Happen Here",
+        "author": "Sinclair Lewis",
+        "extra": null,
+        "star": false,
+        "sub": "The totalitarian century"
+      },
+      {
+        "title": "War with the Newts",
+        "author": "Karel Čapek",
+        "extra": null,
+        "star": false,
+        "sub": "The totalitarian century"
+      },
+      {
+        "title": "Swastika Night",
+        "author": "Katharine Burdekin",
+        "extra": null,
+        "star": false,
+        "sub": "The totalitarian century"
+      },
+      {
+        "title": "Invitation to a Beheading",
+        "author": "Vladimir Nabokov",
+        "extra": null,
+        "star": false,
+        "sub": "The totalitarian century"
+      },
+      {
+        "title": "Anthem",
+        "author": "Ayn Rand",
+        "extra": null,
+        "star": false,
+        "sub": "The totalitarian century"
+      },
+      {
+        "title": "Darkness at Noon",
+        "author": "Arthur Koestler",
+        "extra": null,
+        "star": false,
+        "sub": "The totalitarian century"
+      },
+      {
+        "title": "Kallocain",
+        "author": "Karin Boye",
+        "extra": null,
+        "star": false,
+        "sub": "The totalitarian century"
+      },
+      {
+        "title": "Fahrenheit 451",
+        "author": "Ray Bradbury",
+        "extra": null,
+        "star": true,
+        "sub": "Postwar"
+      },
+      {
+        "title": "Lord of the Flies",
+        "author": "William Golding",
+        "extra": null,
+        "star": false,
+        "sub": "Postwar"
+      },
+      {
+        "title": "A Canticle for Leibowitz",
+        "author": "Walter M. Miller Jr.",
+        "extra": null,
+        "star": false,
+        "sub": "Postwar"
+      },
+      {
+        "title": "Memoirs Found in a Bathtub",
+        "author": "Stanisław Lem",
+        "extra": null,
+        "star": false,
+        "sub": "Postwar"
+      },
+      {
+        "title": "The Man in the High Castle",
+        "author": "Philip K. Dick",
+        "extra": null,
+        "star": false,
+        "sub": "Postwar"
+      },
+      {
+        "title": "A Clockwork Orange",
+        "author": "Anthony Burgess",
+        "extra": null,
+        "star": false,
+        "sub": "Postwar"
+      },
+      {
+        "title": "The Drowned World",
+        "author": "J. G. Ballard",
+        "extra": null,
+        "star": false,
+        "sub": "Postwar"
+      },
+      {
+        "title": "Island",
+        "author": "Aldous Huxley",
+        "extra": null,
+        "star": false,
+        "sub": "Postwar"
+      },
+      {
+        "title": "Stand on Zanzibar",
+        "author": "John Brunner",
+        "extra": null,
+        "star": false,
+        "sub": "Postwar"
+      },
+      {
+        "title": "The Lathe of Heaven",
+        "author": "Ursula K. Le Guin",
+        "extra": null,
+        "star": false,
+        "sub": "Postwar"
+      },
+      {
+        "title": "The Futurological Congress",
+        "author": "Stanisław Lem",
+        "extra": null,
+        "star": false,
+        "sub": "Postwar"
+      },
+      {
+        "title": "The Memoirs of a Survivor",
+        "author": "Doris Lessing",
+        "extra": null,
+        "star": false,
+        "sub": "Postwar"
+      },
+      {
+        "title": "Riddley Walker",
+        "author": "Russell Hoban",
+        "extra": null,
+        "star": false,
+        "sub": "Postwar"
+      },
+      {
+        "title": "Woman on the Edge of Time",
+        "author": "Marge Piercy",
+        "extra": null,
+        "star": false,
+        "sub": "Gender, race & the body"
+      },
+      {
+        "title": "Native Tongue",
+        "author": "Suzette Haden Elgin",
+        "extra": null,
+        "star": false,
+        "sub": "Gender, race & the body"
+      },
+      {
+        "title": "The Handmaid's Tale",
+        "author": "Margaret Atwood",
+        "extra": null,
+        "star": true,
+        "sub": "Gender, race & the body"
+      },
+      {
+        "title": "Parable of the Sower",
+        "author": "Octavia E. Butler",
+        "extra": null,
+        "star": true,
+        "sub": "Gender, race & the body"
+      },
+      {
+        "title": "Parable of the Talents",
+        "author": "Octavia E. Butler",
+        "extra": null,
+        "star": false,
+        "sub": "Gender, race & the body"
+      },
+      {
+        "title": "Brown Girl in the Ring",
+        "author": "Nalo Hopkinson",
+        "extra": null,
+        "star": false,
+        "sub": "Gender, race & the body"
+      },
+      {
+        "title": "Never Let Me Go",
+        "author": "Kazuo Ishiguro",
+        "extra": null,
+        "star": true,
+        "sub": "Gender, race & the body"
+      },
+      {
+        "title": "The Power",
+        "author": "Naomi Alderman",
+        "extra": null,
+        "star": false,
+        "sub": "Gender, race & the body"
+      },
+      {
+        "title": "The Marrow Thieves",
+        "author": "Cherie Dimaline",
+        "extra": null,
+        "star": false,
+        "sub": "Gender, race & the body"
+      },
+      {
+        "title": "Future Home of the Living God",
+        "author": "Louise Erdrich",
+        "extra": null,
+        "star": false,
+        "sub": "Gender, race & the body"
+      },
+      {
+        "title": "Red Clocks",
+        "author": "Leni Zumas",
+        "extra": null,
+        "star": false,
+        "sub": "Gender, race & the body"
+      },
+      {
+        "title": "The Palace of Dreams",
+        "author": "Ismail Kadare",
+        "extra": null,
+        "star": false,
+        "sub": "Bureaucracy, surveillance & control"
+      },
+      {
+        "title": "The Children of Men",
+        "author": "P. D. James",
+        "extra": null,
+        "star": false,
+        "sub": "Bureaucracy, surveillance & control"
+      },
+      {
+        "title": "Blindness",
+        "author": "José Saramago",
+        "extra": null,
+        "star": false,
+        "sub": "Bureaucracy, surveillance & control"
+      },
+      {
+        "title": "The Slynx",
+        "author": "Tatyana Tolstaya",
+        "extra": null,
+        "star": false,
+        "sub": "Bureaucracy, surveillance & control"
+      },
+      {
+        "title": "Day of the Oprichnik",
+        "author": "Vladimir Sorokin",
+        "extra": null,
+        "star": false,
+        "sub": "Bureaucracy, surveillance & control"
+      },
+      {
+        "title": "The Hunger Games",
+        "author": "Suzanne Collins",
+        "extra": null,
+        "star": false,
+        "sub": "Bureaucracy, surveillance & control"
+      },
+      {
+        "title": "The Core of the Sun",
+        "author": "Johanna Sinisalo",
+        "extra": null,
+        "star": false,
+        "sub": "Bureaucracy, surveillance & control"
+      },
+      {
+        "title": "Oryx and Crake",
+        "author": "Margaret Atwood",
+        "extra": null,
+        "star": false,
+        "sub": "Ecology & collapse"
+      },
+      {
+        "title": "The Road",
+        "author": "Cormac McCarthy",
+        "extra": null,
+        "star": true,
+        "sub": "Ecology & collapse"
+      },
+      {
+        "title": "The Windup Girl",
+        "author": "Paolo Bacigalupi",
+        "extra": null,
+        "star": false,
+        "sub": "Ecology & collapse"
+      },
+      {
+        "title": "The Swan Book",
+        "author": "Alexis Wright",
+        "extra": null,
+        "star": false,
+        "sub": "Ecology & collapse"
+      },
+      {
+        "title": "Station Eleven",
+        "author": "Emily St. John Mandel",
+        "extra": null,
+        "star": false,
+        "sub": "Ecology & collapse"
+      },
+      {
+        "title": "Fever Dream",
+        "author": "Samanta Schweblin",
+        "extra": null,
+        "star": false,
+        "sub": "Ecology & collapse"
+      },
+      {
+        "title": "Tender Is the Flesh",
+        "author": "Agustina Bazterrica",
+        "extra": null,
+        "star": false,
+        "sub": "Ecology & collapse"
+      },
+      {
+        "title": "The Year of the Desert",
+        "author": "Pedro Mairal",
+        "extra": null,
+        "star": false,
+        "sub": "Ecology & collapse"
+      },
+      {
+        "title": "The Ministry for the Future",
+        "author": "Kim Stanley Robinson",
+        "extra": null,
+        "star": false,
+        "sub": "Ecology & collapse"
+      },
+      {
+        "title": "Waiting for the Barbarians",
+        "author": "J. M. Coetzee",
+        "extra": null,
+        "star": true,
+        "sub": "Global dystopias"
+      },
+      {
+        "title": "The Ark Sakura",
+        "author": "Kōbō Abe",
+        "extra": null,
+        "star": false,
+        "sub": "Global dystopias"
+      },
+      {
+        "title": "Waslala",
+        "author": "Gioconda Belli",
+        "extra": null,
+        "star": false,
+        "sub": "Global dystopias"
+      },
+      {
+        "title": "Harvest",
+        "author": "Manjula Padmanabhan",
+        "extra": null,
+        "star": false,
+        "sub": "Global dystopias"
+      },
+      {
+        "title": "The Memory Police",
+        "author": "Yōko Ogawa",
+        "extra": null,
+        "star": true,
+        "sub": "Global dystopias"
+      },
+      {
+        "title": "Wizard of the Crow",
+        "author": "Ngũgĩ wa Thiong'o",
+        "extra": null,
+        "star": false,
+        "sub": "Global dystopias"
+      },
+      {
+        "title": "Utopia",
+        "author": "Ahmed Khaled Towfik",
+        "extra": null,
+        "star": false,
+        "sub": "Global dystopias"
+      },
+      {
+        "title": "The Fat Years",
+        "author": "Chan Koonchung",
+        "extra": null,
+        "star": false,
+        "sub": "Global dystopias"
+      },
+      {
+        "title": "Moxyland",
+        "author": "Lauren Beukes",
+        "extra": null,
+        "star": false,
+        "sub": "Global dystopias"
+      },
+      {
+        "title": "Who Fears Death",
+        "author": "Nnedi Okorafor",
+        "extra": null,
+        "star": false,
+        "sub": "Global dystopias"
+      },
+      {
+        "title": "Waste Tide",
+        "author": "Chen Qiufan",
+        "extra": null,
+        "star": false,
+        "sub": "Global dystopias"
+      },
+      {
+        "title": "2084: The End of the World",
+        "author": "Boualem Sansal",
+        "extra": null,
+        "star": false,
+        "sub": "Global dystopias"
+      },
+      {
+        "title": "The Queue",
+        "author": "Basma Abdel Aziz",
+        "extra": null,
+        "star": true,
+        "sub": "Global dystopias"
+      },
+      {
+        "title": "Leila",
+        "author": "Prayaag Akbar",
+        "extra": null,
+        "star": false,
+        "sub": "Global dystopias"
+      },
+      {
+        "title": "China Dream",
+        "author": "Ma Jian",
+        "extra": null,
+        "star": false,
+        "sub": "Global dystopias"
+      },
+      {
+        "title": "The Wall",
+        "author": "Gautam Bhatia",
+        "extra": null,
+        "star": false,
+        "sub": "Global dystopias"
+      }
+    ]
+  }
+]
