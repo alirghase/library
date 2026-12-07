@@ -143,6 +143,123 @@ function dailyCard() {
 </script>`;
 }
 
+// ---------- the canon in time and space: the timeline and the gap map ----------
+// When and where each part of the canon was written. The canon's own headings say what each group is; this adds
+// the centuries its books span (a few groups span two separate stretches) and whether it's a culture or a field.
+// Keyed by group name, then by sub-heading. Ranges are years; negative is BC.
+
+const ERAS = {
+  'Ancient Near East & Americas': { is: 'culture', span: [[-2100, -1800], [1550, 1560]] },
+  'Ancient Greece': { is: 'culture', subs: { 'Epic, myth & lyric': [[-750, -600]], Drama: [[-458, -405]], History: [[-430, -400]], Philosophy: [[-399, -330]] } },
+  Rome: { is: 'culture', span: [[-55, 180]] },
+  Persia: { is: 'culture', span: [[1010, 1390]] },
+  'Arabic & Islamic Traditions': { is: 'culture', span: [[550, 650], [900, 1380]] },
+  India: { is: 'culture', span: [[-1500, -1100], [-800, 400], [1905, 1915]] },
+  China: { is: 'culture', span: [[-1000, -90], [1320, 1792]] },
+  Japan: { is: 'culture', span: [[1000, 1371], [1689, 1702]] },
+  'Jewish & Christian Traditions': { is: 'culture', subs: { Bible: [[-1000, 100]], Thought: [[-200, 200], [397, 1427]] } },
+  'Medieval & Renaissance Europe': { is: 'culture', span: [[700, 1615]] },
+  'The Novel: 18th–19th Century': { is: 'culture', subs: { 'Britain & Ireland': [[1719, 1891]], France: [[1759, 1885]], Germany: [[1774, 1774]], Russia: [[1840, 1886]], Americas: [[1850, 1899]] } },
+  'Modern Fiction: Europe': { is: 'culture', span: [[1899, 2007]] },
+  'Modern Fiction: United States': { is: 'culture', span: [[1920, 1985]] },
+  'Modern Fiction: Latin America': { is: 'culture', span: [[1944, 2004]] },
+  'Africa, the Caribbean & the Middle East': { is: 'culture', span: [[1235, 1240], [1950, 2006]] },
+  'Modern Fiction: Asia': { is: 'culture', span: [[1914, 2007]] },
+  Drama: { is: 'field', subs: { Shakespeare: [[1590, 1611]], 'Other playwrights': [[1592, 1993]] } },
+  Poetry: { is: 'field', span: [[1609, 1990]] },
+  'Political Thought': { is: 'field', span: [[1651, 1977]] },
+  Philosophy: { is: 'field', span: [[1641, 1971]] },
+  'History & Testimony': { is: 'field', span: [[1776, 1789], [1845, 2015]] },
+  'Economics & Society': { is: 'field', span: [[1776, 2013]] },
+  Science: { is: 'field', subs: { Foundations: [[-300, -300], [1543, 1859]], Modern: [[1916, 1988]] } },
+  'Biology, Ecology & Medicine': { is: 'field', span: [[1628, 1628], [1814, 2020]] },
+  Psychology: { is: 'field', span: [[1902, 2011]] },
+  'Computing & AI': { is: 'field', subs: { Foundations: [[1854, 1979]], 'Modern AI': [[1995, 2020]], 'AI & society': [[2016, 2021]] } },
+  'Technology, Systems & Futures': { is: 'field', span: [[1934, 2017]] },
+  'Science Fiction': { is: 'field', subs: { Origins: [[1870, 1930]], 'Golden age & mid-century': [[1950, 1975]], Contemporary: [[1979, 2015]] } },
+  'Utopia & Dystopia': { is: 'field', span: [[1826, 2020]] },
+};
+const eraOf = (g, sub) => { const e = ERAS[g] || {}; return (sub && e.subs?.[sub]) || e.span || (e.subs ? Object.values(e.subs).flat() : []); };
+const bookBySlug = new Map(books.map(b => [b.slug, b]));
+const readFlag = b => b.mine ? (bookBySlug.get(b.mine)?.status || b.status) : null; // 'done', 'reading' or 'want'
+
+// A piecewise time axis: the ancient world is long and thin on books, the last three centuries crowded.
+const AXIS = [[-2100, 0], [-800, .07], [0, .2], [500, .28], [1000, .36], [1500, .47], [1700, .57], [1800, .66], [1900, .8], [2030, 1]];
+const tx = y => { y = Math.max(-2100, Math.min(2030, y)); for (let i = 1; i < AXIS.length; i++) if (y <= AXIS[i][0]) { const [a, fa] = AXIS[i - 1], [b, fb] = AXIS[i]; return fa + (fb - fa) * (y - a) / (b - a); } return 1; };
+const yearLabel = y => y < 0 ? `${-y} BC` : y === 0 ? 'AD 1' : String(y);
+
+function timelinePage() {
+  const intro = `<div class="intro col-wide"><p class="eyebrow">Library</p><h1>Timeline of ideas</h1>
+  <p class="lede">Every part of the canon, laid out by when it was written. Grey bands are what's there to read; black marks are what I've read, hollow ones what I'm reading. Empty rows are the centuries and cultures I haven't visited yet.</p></div>`;
+  const L = 230, W = 1000, R = 24, ROW = 24, TOP = 34;
+  const x = y => L + tx(y) * (W - L - R);
+  // Rows: the canon groups in order of when they start, then what I've read from outside the canon, then films and music.
+  const rows = canonAll.map(g => {
+    const subs = [...new Set(g.books.map(b => b.sub))];
+    const bands = subs.flatMap(sub => eraOf(g.name, sub));
+    const mine = g.books.filter(b => b.mine).map(b => { const bk = bookBySlug.get(b.mine); const span = eraOf(g.name, b.sub)[0] || bands[0];
+      return { title: bk?.title || b.title, href: `${BASE}/book/${b.mine}/`, status: readFlag(b), year: bk?.year ?? (span ? Math.round((span[0] + span[1]) / 2) : null) }; });
+    return { name: g.name, bands, total: g.books.length, read: g.books.filter(b => readFlag(b) === 'done').length, marks: mine, start: Math.min(...bands.map(b => b[0]), 9999) };
+  }).filter(r => r.bands.length).sort((a, b) => a.start - b.start);
+  const inCanon = new Set(canonAll.flatMap(g => g.books.filter(b => b.mine).map(b => b.mine)));
+  const outside = books.filter(b => !inCanon.has(b.slug) && b.year != null && b.status !== 'want');
+  if (outside.length) rows.push({ name: 'Outside the canon', bands: [], marks: outside.map(b => ({ title: b.title, href: `${BASE}/book/${b.slug}/`, status: b.status, year: b.year })) });
+  const seenWorks = works.filter(w => w.year != null && w.status !== 'want');
+  if (seenWorks.length) rows.push({ name: 'Films and music', bands: [], film: true, marks: seenWorks.map(w => ({ title: w.title, href: workHref(w), status: w.status === 'now' ? 'reading' : 'done', year: w.year, kind: w.kind })) });
+  const H = TOP + rows.length * ROW + 16;
+  const ticks = AXIS.slice(0, -1).concat([[2000]]).map(([y]) => `<g class="tick"><line x1="${x(y).toFixed(1)}" x2="${x(y).toFixed(1)}" y1="${TOP - 8}" y2="${H - 10}"/><text x="${x(y).toFixed(1)}" y="${TOP - 14}">${yearLabel(y)}</text></g>`).join('');
+  const body = rows.map((r, i) => {
+    const cy = TOP + i * ROW + ROW / 2;
+    // Merge overlapping stretches so a row's bands don't stack into darker patches.
+    const merged = [...r.bands].sort((a, b) => a[0] - b[0]).reduce((m, [a, b]) => { const last = m.at(-1); if (last && a <= last[1]) last[1] = Math.max(last[1], b); else m.push([a, b]); return m; }, []);
+    const bands = merged.map(([a, b]) => `<rect class="band" x="${x(a).toFixed(1)}" y="${cy - 5}" width="${Math.max(x(b) - x(a), 4).toFixed(1)}" height="10" rx="5"/>`).join('');
+    // Marks close together share one label, so titles never print over each other.
+    const ms = r.marks.filter(m => m.year != null).sort((a, b) => a.year - b.year);
+    const clusters = ms.reduce((c, m) => { const last = c.at(-1); if (last && x(m.year) - x(last.at(-1).year) < 40) last.push(m); else c.push([m]); return c; }, []);
+    const marks = ms.map(m => {
+      const mx = x(m.year).toFixed(1);
+      const shape = m.kind === 'film' ? `<path class="mark ${m.status}" d="M${(+mx - 5).toFixed(1)} ${cy - 6} L${(+mx + 6).toFixed(1)} ${cy} L${(+mx - 5).toFixed(1)} ${cy + 6} Z"/>` : `<circle class="mark ${m.status}" cx="${mx}" cy="${cy}" r="6"/>`;
+      return `<a href="${m.href}"><g class="tl-mark"><title>${esc(m.title)} (${yearLabel(m.year)})</title>${shape}</g></a>`;
+    }).join('') + clusters.map(c => {
+      const label = c.map(m => m.title).join(' · '), x0 = x(c[0].year), x1 = x(c.at(-1).year), right = x1 + 10 + label.length * 6.4 < W;
+      return `<text class="tl-label" x="${(right ? x1 + 10 : x0 - 10).toFixed(1)}" y="${cy + 4}" text-anchor="${right ? 'start' : 'end'}">${esc(label)}</text>`;
+    }).join('');
+    const empty = r.bands.length && !r.marks.length;
+    return `<g class="tl-row${empty ? ' empty' : ''}"><text class="lane" x="${L - 14}" y="${cy + 4}">${esc(r.name.replace('Africa, the Caribbean & the Middle East', 'Africa, Caribbean, Middle East').replace('Modern Fiction: ', 'Modern fiction: '))}</text><line class="rule" x1="${L}" x2="${W - R}" y1="${cy}" y2="${cy}"/>${bands}${marks}</g>`;
+  }).join('');
+  const visited = rows.filter(r => r.bands.length && r.marks.length).length, all = rows.filter(r => r.bands.length).length;
+  return `${intro}
+<p class="small tl-sum">${visited} of ${all} parts of the canon visited so far.</p>
+<div class="map timeline"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The canon on a timeline, with what I've read marked">${ticks}${body}</svg></div>
+<p class="small">Dates are when a work was written; a book note's <span class="mono">year:</span> places it exactly. The scale stretches the last three centuries, where most of the books are. See <a href="${BASE}/gaps/">the gap map</a> for what to read next in each.</p>`;
+}
+
+function gapsPage() {
+  const intro = `<div class="intro col-wide"><p class="eyebrow">Library</p><h1>Gap map</h1>
+  <p class="lede">The canon by culture and by field, shaded by how much of each I've read. Dashed tiles are unexplored. Each names where to start, from my own canon.</p></div>`;
+  const tile = g => {
+    const read = g.books.filter(b => readFlag(b) === 'done').length, now = g.books.filter(b => readFlag(b) === 'reading').length, n = g.books.length;
+    const share = (read + now / 2) / n;
+    const next = g.books.find(b => !b.mine && b.star) || g.books.find(b => !b.mine);
+    const subs = [...new Set(g.books.map(b => b.sub).filter(Boolean))];
+    const subRow = subs.length > 1 ? `<ul class="subs">${subs.map(s => { const bs = g.books.filter(b => b.sub === s), r = bs.filter(b => readFlag(b)).length;
+      return `<li class="${r ? 'on' : ''}" title="${esc(s)}: ${r} of ${bs.length}">${esc(s)}</li>`; }).join('')}</ul>` : '';
+    return `<li class="tile${read + now ? '' : ' unexplored'}" style="--share:${Math.round(Math.max(share, read + now ? .04 : 0) * 100)}%">
+      <h3>${esc(g.name)}</h3>
+      <p class="count">${read + now ? `${read} of ${n} read${now ? `, ${now} on the go` : ''}` : `Unexplored · ${n} books`}</p>
+      <div class="bar"><span></span></div>
+      ${subRow}
+      ${next ? `<p class="start">Start: ${next.author ? `${esc(next.author)}, ` : ''}<em>${esc(next.title)}</em></p>` : ''}
+    </li>`;
+  };
+  const by = is => canonAll.filter(g => (ERAS[g.name]?.is || 'field') === is);
+  const unexplored = canonAll.filter(g => !g.books.some(b => readFlag(b) === 'done' || readFlag(b) === 'reading'));
+  return `${intro}
+<p class="small tl-sum">${canonAll.length - unexplored.length} of ${canonAll.length} explored.</p>
+<section class="gap-sec"><div class="sec-head"><h2>Cultures</h2><span class="small">where and when</span></div><ul class="tiles">${by('culture').map(tile).join('')}</ul></section>
+<section class="gap-sec"><div class="sec-head"><h2>Fields</h2><span class="small">what about</span></div><ul class="tiles">${by('field').map(tile).join('')}</ul></section>`;
+}
+
 // ---------- films and music ----------
 
 function workPage(w) {
@@ -392,7 +509,7 @@ function ideaPage(n) {
 </article>`;
 }
 
-const NAV = [['Library', '/'], ['Map', '/map/'], ['Passages', '/passages/']];
+const NAV = [['Library', '/'], ['Map', '/map/'], ['Timeline', '/timeline/'], ['Gaps', '/gaps/'], ['Passages', '/passages/']];
 
 function layout({ title, main, description, here, active = '/' }) {
   return `<!doctype html>
@@ -454,6 +571,8 @@ emit('', layout({ title: 'Library', here: '/', main: homePage(), description: "W
 emit('map', layout({ title: 'The map', here: '/map/', active: '/map/', main: mapPage(), description: 'How the books I have read link to each other.' }));
 for (const n of map.nodes.filter(n => n.kind === 'idea' || n.kind === 'essay'))
   emit(`${n.kind}/${n.slug}`, layout({ title: n.title, here: `/${n.kind}/${n.slug}/`, active: n.kind === 'essay' ? '/' : '/map/', main: ideaPage(n), description: n.summary || `${n.kind === 'essay' ? 'An essay' : 'A note'} from my reading: ${n.title}.` }));
+emit('timeline', layout({ title: 'Timeline of ideas', here: '/timeline/', active: '/timeline/', main: timelinePage(), description: 'The canon by when it was written, with what I have read marked.' }));
+emit('gaps', layout({ title: 'Gap map', here: '/gaps/', active: '/gaps/', main: gapsPage(), description: 'The canon by culture and field, shaded by how much I have read.' }));
 emit('passages', layout({ title: 'Commonplace book', here: '/passages/', active: '/passages/', main: passagesPage(), description: 'Passages that stopped me, from the books, films and music I take in.' }));
 passages.forEach((p, i) => emit(`passage/${p.id}`, layout({ title: `${p.src.title}: a passage`, here: `/passage/${p.id}/`, active: '/passages/', main: passagePage(p, i), description: p.quote.replace(/[*_]/g, '').slice(0, 150) })));
 for (const w of works) emit(`${w.kind}/${w.slug}`, layout({ title: w.title, here: `/${w.kind}/${w.slug}/`, main: workPage(w), description: `${w.title}${w.by ? ` by ${w.by}` : ''}, in my library.` }));
