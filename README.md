@@ -36,6 +36,14 @@ Hovering a line shows the sentence it came from, but only for lines under `## Co
 bare line. **Idea notes** are any note in the library folder with `publish: true` that isn't a book note. Each gets
 its own page, with its whole text. Every book page lists what it's connected to.
 
+## Essays
+
+An essay is a note with `type: essay` and `publish: true` anywhere in the library folder (e.g. `Essays/`), made from
+the Essay template. Properties: `title`, `date`, `summary` (one line, shown in lists and on the map's lines), and
+`draft: true` to keep it off the site. Every book it names, as a `[[wikilink]]` or an *italic title*, gets a line to
+it on the map, unread books included: an essay on Mercédès that names the *Odyssey* links Monte Cristo and the
+Odyssey. The home page lists essays, and each book page lists the essays and notes written on it.
+
 ## Book note properties
 
 | Property | What it does |

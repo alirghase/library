@@ -198,3 +198,12 @@ a:hover .node circle, a:hover .node rect { stroke: var(--text); stroke-width: 3;
 .prose p { margin: .8em 0; }
 .prose .bullet { margin: .3em 0; padding-left: 1.1em; text-indent: -1.1em; }
 .prose .bullet::before { content: "–  "; color: var(--faint); }
+.node.essay rect { fill: var(--text); }
+.node.essay text { font-family: var(--font-body); font-size: 14px; font-style: italic; font-weight: 400; }
+.lg.essay { fill: var(--text); stroke: none; }
+.tag { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--divider); border-radius: 999px; padding: 1px 8px; margin-right: 8px; vertical-align: 2px; }
+.links .meta { display: inline; }
+.map svg .node, .map svg .edge { transition: opacity .2s; }
+.map svg.focus .node:not(.lit), .map svg.focus .edge:not(.lit) { opacity: .15; }
+.map svg.focus .edge.lit line:not(.hit) { stroke: var(--text); stroke-width: 2.2; opacity: 1; }
+.idea-page .prose h3 { margin-top: 1.6em; }
