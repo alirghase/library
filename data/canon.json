@@ -148,6 +148,15 @@
         "sub": "Philosophy"
       },
       {
+        "title": "Republic",
+        "author": "Plato",
+        "extra": null,
+        "star": true,
+        "sub": "Philosophy",
+        "mine": "republic",
+        "status": "reading"
+      },
+      {
         "title": "Nicomachean Ethics",
         "author": "Aristotle",
         "extra": null,
@@ -235,6 +244,15 @@
         "extra": "and *Enchiridion*",
         "star": false,
         "sub": null
+      },
+      {
+        "title": "Letters from a Stoic",
+        "author": "Seneca",
+        "extra": null,
+        "star": false,
+        "sub": null,
+        "mine": "letters-from-a-stoic",
+        "status": "reading"
       },
       {
         "title": "Meditations",
@@ -1429,6 +1447,15 @@
         "extra": null,
         "star": false,
         "sub": "France"
+      },
+      {
+        "title": "The Count of Monte Cristo",
+        "author": "Alexandre Dumas",
+        "extra": null,
+        "star": true,
+        "sub": "France",
+        "mine": "count-of-monte-cristo",
+        "status": "done"
       },
       {
         "title": "The Three Musketeers",
@@ -3361,6 +3388,24 @@
         "extra": null,
         "star": false,
         "sub": "The totalitarian century"
+      },
+      {
+        "title": "Animal Farm",
+        "author": "George Orwell",
+        "extra": null,
+        "star": true,
+        "sub": "The totalitarian century",
+        "mine": "animal-farm",
+        "status": "done"
+      },
+      {
+        "title": "1984",
+        "author": "George Orwell",
+        "extra": null,
+        "star": true,
+        "sub": "The totalitarian century",
+        "mine": "nineteen-eighty-four",
+        "status": "done"
       },
       {
         "title": "Fahrenheit 451",

@@ -2,8 +2,9 @@
 // Runs on my Mac (publish.sh), never in CI: the vault is not in this repo.
 //
 // Only these leave the vault:
-//   - book notes with `type: literature` and `publish: true`: title, author, genre, status, dates,
+//   - book notes with `type: literature` and `publish: true`: title, author, genre, status, dates, `year:`,
 //     `translation:`, `changed:` and the bullets under "## Best passages". Nothing else in the note.
+//   - film and music notes (`type: film` or `type: music`) with `publish: true`: the same public fields.
 //   - the "Up next, in order" list in classics.md (title, author, the first sentence of the why).
 //   - Reading canon.md (author and title only), minus the books I have notes for.
 // Covers are looked up once on Open Library and cached in data/lookups.json.
@@ -50,6 +51,12 @@ const norm = s => clean(s).toLowerCase()
   .replace(/[^a-z0-9]+/g, ' ').trim();
 
 const slugify = s => norm(s).replace(/ /g, '-');
+// `year:` is when the work was written or made: 1844, -375 (or "375 BC"), "c. 65".
+const yearOf = v => {
+  if (typeof v === 'number') return v;
+  const m = String(v ?? '').match(/(-?\d{1,4})\s*(BC|BCE)?/i);
+  return m ? (m[2] ? -Math.abs(+m[1]) : +m[1]) : null;
+};
 const day = v => v instanceof Date ? v.toISOString().slice(0, 10) : (v ? String(v).slice(0, 10) : null);
 
 function section(body, heading) {
@@ -64,7 +71,7 @@ function section(body, heading) {
 // The bullets under "## Best passages", each with the lines indented under it. Empty template bullets are skipped.
 function passages(body) {
   const items = [];
-  for (const l of section(body, 'Best passages')) {
+  for (const l of [...section(body, 'Best passages'), ...section(body, 'Best moments')]) {
     if (/^[-*] /.test(l)) items.push(l.replace(/^[-*] /, ''));
     else if (items.length && /^\s+\S/.test(l)) items[items.length - 1] += '\n' + l.trim();
   }
@@ -76,8 +83,10 @@ const notes = walk(LIB).map(f => ({ file: f, title: path.basename(f, '.md'), ...
 // Obsidian `aliases:` count too, so "1984" in the canon matches the note "Nineteen Eighty-Four".
 const known = new Set(notes.flatMap(n => [n.fm.title || n.title, ...[].concat(n.fm.aliases || [])].map(t => norm(String(t)))));
 
+const published = new Map(); // book slug -> its normalised names
 const books = notes.filter(n => n.fm.publish === true).map(n => {
   const title = clean(n.fm.title || n.title);
+  published.set(slugify(title), new Set([n.title, title, ...[].concat(n.fm.aliases || [])].map(t => norm(String(t)))));
   return {
     slug: slugify(title),
     title,
@@ -86,6 +95,7 @@ const books = notes.filter(n => n.fm.publish === true).map(n => {
     status: n.fm.status === 'done' ? 'done' : n.fm.status === 'reading' ? 'reading' : 'want',
     started: day(n.fm.started),
     finished: day(n.fm.finished),
+    year: yearOf(n.fm.year),
     translation: clean(n.fm.translation) || null,
     changed: clean(n.fm.changed) || null,
     passages: passages(n.body),
@@ -93,6 +103,30 @@ const books = notes.filter(n => n.fm.publish === true).map(n => {
     cover: /^https:\/\//.test(n.fm.cover || '') ? n.fm.cover : null,
   };
 });
+
+// ---------- films and music ----------
+// A note with `type: film` or `type: music` and `publish: true`. `director:` or `artist:` says who made it.
+// status: `done`; `watching`, `listening` or `reading` for now; anything else for "want to".
+
+const works = walk(LIB).map(f => ({ file: f, title: path.basename(f, '.md'), ...readNote(f) }))
+  .filter(n => ['film', 'music'].includes(n.fm.type) && n.fm.publish === true && n.fm.draft !== true).map(n => {
+    const title = clean(n.fm.title || n.title);
+    const s = String(n.fm.status || '').toLowerCase();
+    return {
+      kind: n.fm.type,
+      slug: slugify(title),
+      title,
+      by: clean(n.fm.director || n.fm.artist || n.fm.by || n.fm.author) || null,
+      year: yearOf(n.fm.year),
+      country: clean(n.fm.country) || null,
+      status: s === 'done' ? 'done' : ['watching', 'listening', 'reading', 'now'].includes(s) ? 'now' : 'want',
+      started: day(n.fm.started),
+      finished: day(n.fm.finished),
+      changed: clean(n.fm.changed) || null,
+      passages: passages(n.body),
+      cover: /^https:\/\//.test(n.fm.cover || '') ? n.fm.cover : null,
+    };
+  });
 
 // ---------- up next (classics.md) ----------
 
@@ -130,10 +164,29 @@ function canon() {
     const b = l.match(/^- (?:(.+?) — )?\*(.+?)\*(.*)$/);
     if (!b || !group) continue;
     const title = clean(b[2]);
-    if (known.has(norm(title))) continue;
-    group.books.push({ title, author: b[1] ? clean(b[1]) : null, extra: clean(b[3].replace('★', '')) || null, star: b[3].includes('★'), sub });
+    // A book I have a published note for stays, marked with its status, so the gap map and timeline can count it.
+    // One with only a private note is left out, as before.
+    const mine = books.find(x => published.get(x.slug)?.has(norm(title)));
+    if (known.has(norm(title)) && !mine) continue;
+    group.books.push({ title, author: b[1] ? clean(b[1]) : null, extra: clean(b[3].replace('★', '')) || null, star: b[3].includes('★'), sub,
+      ...(mine ? { mine: mine.slug, status: mine.status } : {}) });
   }
   return groups.filter(g => g.books.length);
+}
+
+// The film and music canons: only so that a note naming an unseen film or album can draw it as a faint node.
+// Film: "- *Title* (1953) — Director ★". Music: "- Artist — *Work* (1959)".
+function otherCanon(file, form) {
+  const p = path.join(LIB, 'Canons', file);
+  if (!fs.existsSync(p)) return [];
+  return readNote(p).body.split('\n').flatMap(l => {
+    const f = l.match(/^- \*(.+?)\*\s*(?:\((\d{4})\))?.*?(?:— (.+?))?\s*★?\s*$/);
+    const m = l.match(/^- (.+?) — \*(.+?)\*/);
+    const y = l.match(/\((?:c\. )?(\d{4})/);
+    if (form === 'film' && f) return [{ title: clean(f[1]), author: f[3] ? clean(f[3].replace('★', '')) : null, year: f[2] ? +f[2] : null, form }];
+    if (form === 'music' && m) return [{ title: clean(m[2]), author: clean(m[1]), year: y ? +y[1] : null, form }];
+    return [];
+  });
 }
 
 // ---------- covers and free reading links ----------
@@ -197,8 +250,15 @@ function buildMap(canonGroups) {
     nodes.set(id, { id, kind: 'book', title: b.title, author: b.author, status: b.status, slug: b.slug, note: n });
     for (const name of [n.title, b.title, ...[].concat(n.fm.aliases || [])]) byName.set(norm(String(name)), id);
   }
-  // Essays (`type: essay`) and idea notes (any other published note that isn't a book) are nodes too.
-  for (const n of all.filter(x => x.fm.publish === true && x.fm.type !== 'literature' && x.fm.draft !== true)) {
+  // Films and music sit on the same map as the books.
+  for (const w of works) {
+    const n = all.find(x => ['film', 'music'].includes(x.fm.type) && clean(x.fm.title || x.title) === w.title);
+    const id = `${w.kind}:${w.slug}`;
+    nodes.set(id, { id, kind: w.kind, title: w.title, author: w.by, status: w.status === 'now' ? 'reading' : w.status, slug: w.slug, note: n });
+    for (const name of [n.title, w.title, ...[].concat(n.fm.aliases || [])]) byName.set(norm(String(name)), id);
+  }
+  // Essays (`type: essay`) and idea notes (any other published note that isn't a book, film or album) are nodes too.
+  for (const n of all.filter(x => x.fm.publish === true && !['literature', 'film', 'music'].includes(x.fm.type) && x.fm.draft !== true)) {
     const essay = n.fm.type === 'essay';
     const title = clean(n.fm.title || n.title);
     const id = `${essay ? 'essay' : 'idea'}:${slugify(title)}`;
@@ -210,12 +270,14 @@ function buildMap(canonGroups) {
   }
   const unread = new Map(); // normalised title -> { title, author }
   for (const b of up) unread.set(norm(b.title), { title: b.title, author: b.author, next: true });
-  for (const g of canonGroups) for (const b of g.books) if (!unread.has(norm(b.title))) unread.set(norm(b.title), { title: b.title, author: b.author });
+  for (const g of canonGroups) for (const b of g.books) if (!b.mine && !unread.has(norm(b.title))) unread.set(norm(b.title), { title: b.title, author: b.author });
+  for (const b of [...otherCanon('Film canon.md', 'film'), ...otherCanon('Music canon.md', 'music')])
+    if (!unread.has(norm(b.title))) unread.set(norm(b.title), b);
   const unreadNode = name => {
     const t = unread.get(norm(name));
     if (!t || byName.has(norm(name))) return null;
     const id = `unread:${slugify(t.title)}`;
-    if (!nodes.has(id)) nodes.set(id, { id, kind: 'unread', title: t.title, author: t.author || null, next: !!t.next });
+    if (!nodes.has(id)) nodes.set(id, { id, kind: 'unread', title: t.title, author: t.author || null, next: !!t.next, ...(t.form ? { form: t.form } : {}) });
     return id;
   };
 
@@ -265,7 +327,8 @@ write0('map.json', buildMap(canonGroups));
 
 const write = (f, v) => fs.writeFileSync(path.join(DATA, f), JSON.stringify(v, null, 2) + '\n');
 write('books.json', books);
+write('works.json', works);
 write('upnext.json', up);
 write('canon.json', canonGroups);
 write('lookups.json', Object.fromEntries(Object.entries(cache).filter(([k, v]) => used.has(k) && v.cover !== undefined).map(([k, v]) => [k, { cover: v.cover }]).sort()));
-console.log(`Exported ${books.length} books, ${up.length} up next, ${canonGroups.reduce((n, g) => n + g.books.length, 0)} canon titles.`);
+console.log(`Exported ${books.length} books, ${works.length} films and albums, ${up.length} up next, ${canonGroups.reduce((n, g) => n + g.books.length, 0)} canon titles.`);

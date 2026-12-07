@@ -44,6 +44,19 @@ the Essay template. Properties: `title`, `date`, `summary` (one line, shown in l
 it on the map, unread books included: an essay on Mercédès that names the *Odyssey* links Monte Cristo and the
 Odyssey. The home page lists essays, and each book page lists the essays and notes written on it.
 
+## Commonplace book
+
+`/passages/` gathers every bullet under `## Best passages` (or `## Best moments` in a film or music note). The first line is
+the passage; lines indented under it are why it struck me. Start a passage with ★ to mark a favourite. Each passage
+has its own page, and the home page shows a passage of the day (until there are passages, a line from my Connections).
+
+## Films and music
+
+A note with `type: film` or `type: music` and `publish: true` (templates: Film, Music) gets a page and sits on the map
+with the books: films are triangles, music rings. Properties: `director:` or `artist:` (or `by:`), `year:`, `country:`,
+`status:` (`done`, `watching`/`listening`, or anything else for "want to"), `started:`, `finished:`, `changed:`.
+An *italic title* under `## Connections` naming a film or album in the Film or Music canon draws it as a faint node.
+
 ## Book note properties
 
 | Property | What it does |
@@ -51,6 +64,7 @@ Odyssey. The home page lists essays, and each book page lists the essays and not
 | `publish: true` | Puts the book on the site |
 | `status:` | `reading`, `done`, or anything else for "want to read" |
 | `started:`, `finished:` | Dates, `YYYY-MM-DD` |
+| `year:` | When it was written: `1844`, `-375` for 375 BC. Places it on the timeline |
 | `translation:` | The translation I read, shown on the book's page |
 | `changed:` | One line: what the book changed in how I act |
 | `read_free:` | Optional exact links to a free copy (a list of `https://` URLs) |

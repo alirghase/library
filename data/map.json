@@ -49,6 +49,30 @@
       "slug": "republic"
     },
     {
+      "id": "film:separation",
+      "kind": "film",
+      "title": "A Separation",
+      "author": "Asghar Farhadi",
+      "status": "done",
+      "slug": "separation"
+    },
+    {
+      "id": "film:children-of-heaven",
+      "kind": "film",
+      "title": "Children of Heaven",
+      "author": "Majid Majidi",
+      "status": "done",
+      "slug": "children-of-heaven"
+    },
+    {
+      "id": "film:oshin",
+      "kind": "film",
+      "title": "Oshin",
+      "author": "Sugako Hashida (writer), NHK",
+      "status": "reading",
+      "slug": "oshin"
+    },
+    {
       "id": "unread:meditations",
       "kind": "unread",
       "title": "Meditations",
@@ -68,6 +92,14 @@
       "title": "Poetics",
       "author": "Aristotle",
       "next": false
+    },
+    {
+      "id": "unread:tokyo-story",
+      "kind": "unread",
+      "title": "Tokyo Story",
+      "author": "Yasujirō Ozu",
+      "next": false,
+      "form": "film"
     }
   ],
   "edges": [
@@ -108,6 +140,20 @@
       "target": "unread:poetics",
       "notes": [
         "**Later: Aristotle, *Poetics*.** His direct answer to Book X."
+      ]
+    },
+    {
+      "source": "film:oshin",
+      "target": "book:tokyo-express",
+      "notes": [
+        "Same Japan as Tokyo Express and *Tokyo Story*."
+      ]
+    },
+    {
+      "source": "film:oshin",
+      "target": "unread:tokyo-story",
+      "notes": [
+        "Same Japan as Tokyo Express and *Tokyo Story*."
       ]
     }
   ]
