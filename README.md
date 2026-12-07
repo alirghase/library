@@ -16,9 +16,10 @@ The Obsidian vault is the source of truth. Nothing is edited here by hand.
      `changed:` and the bullets under `## Best passages`. The rest of the note stays in the vault.
    - the "Up next, in order" list in `classics.md`.
    - `Canons/Reading canon.md` (author and title), minus books I have notes for (`aliases:` count too).
-2. It looks up each book once (cached in `data/lookups.json`): a cover from Open Library, and a free, legal copy
-   on Project Gutenberg and the Internet Archive. Public-domain books also get search links for Global Grey,
-   Planet eBook and AliceAndBooks.
+2. It looks up a cover for each new book on Open Library (cached in `data/lookups.json`). It uses a 5-second
+   timeout and skips it if Open Library doesn't answer, so it never slows a publish. Free copies are not
+   searched for: a book's page links only the exact `read_free:` links in its note, and the site's
+   "Where to read free" section lists the libraries I use.
 3. It scans `data/` for private words (`.blocklist`), Mac paths, `%% comments %%` and `[[links]]`, and stops if it
    finds any. Then it builds, commits `data/` and pushes.
 4. GitHub Actions runs `build.mjs` (no dependencies, no network) and deploys `public/` to GitHub Pages.
@@ -36,7 +37,7 @@ The Obsidian vault is the source of truth. Nothing is edited here by hand.
 | `cover:` | Optional cover image URL, if Open Library's is wrong |
 | `aliases:` | Other titles, e.g. `["1984"]`, so the canon knows I've read it |
 
-A wrong free link or cover: delete its entry in `data/lookups.json`, or set `read_free:` / `cover:` in the note.
+A wrong cover: set `cover:` in the note, or delete its entry in `data/lookups.json` to look it up again.
 
 ## Set up on a new Mac
 
