@@ -142,38 +142,78 @@ const CACHE = path.join(DATA, 'lookups.json');
 const cache = fs.existsSync(CACHE) ? JSON.parse(fs.readFileSync(CACHE, 'utf8')) : {};
 const UA = { 'User-Agent': 'library-site-builder/1.0 (personal reading site)' };
 
-async function getJson(url) {
-  const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(20000) });
-  if (!r.ok) throw new Error(`${r.status} ${url}`);
-  return r.json();
+async function get(url, { timeout = 30000, tries = 2 } = {}) {
+  for (let i = 1; ; i++) {
+    try {
+      const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(timeout) });
+      if (!r.ok) throw new Error(`${r.status} ${new URL(url).hostname}`);
+      return r;
+    } catch (e) {
+      if (i >= tries) throw e;
+      await new Promise(r => setTimeout(r, 2000 * i));
+    }
+  }
 }
+const getJson = async (url, opts) => (await get(url, opts)).json();
 
 const surname = a => (a || '').split(/\s*(?:&|and|,)\s*/)[0].trim().split(' ').pop().toLowerCase();
 const titleMatches = (theirs, ours) => { const t = norm(theirs), o = norm(ours); return t === o || t.startsWith(o + ' ') || t.startsWith(o); };
+const unxml = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&');
+
+// Project Gutenberg's own search (an OPDS feed): fast and official. Everything on it is public domain in the US.
+async function gutenbergSearch(b) {
+  const xml = await (await get(`https://www.gutenberg.org/ebooks/search.opds/?query=${encodeURIComponent(`${b.title} ${surname(b.author)}`.trim())}`)).text();
+  for (const entry of xml.split('<entry>').slice(1)) {
+    const id = (entry.match(/<id>[^<]*\/ebooks\/(\d+)(?:\.opds)?<\/id>/) || [])[1];
+    const title = unxml((entry.match(/<title[^>]*>([^<]*)<\/title>/) || [])[1] || '');
+    if (id && titleMatches(title.split(/[;:]/)[0], b.title) && (!b.author || unxml(entry).toLowerCase().includes(surname(b.author))))
+      return `https://www.gutenberg.org/ebooks/${id}`;
+  }
+  return null;
+}
+// Gutendex, the fallback when Gutenberg's search is down. Often slow, so a long timeout.
+async function gutendexSearch(b) {
+  const r = await getJson(`https://gutendex.com/books/?search=${encodeURIComponent(`${b.title} ${surname(b.author)}`.trim())}`, { timeout: 60000 });
+  const hit = (r.results || []).find(d => d.copyright === false && titleMatches(d.title.split(/[;:]/)[0], b.title)
+    && (!b.author || d.authors.some(a => a.name.toLowerCase().includes(surname(b.author)))));
+  return hit ? `https://www.gutenberg.org/ebooks/${hit.id}` : null;
+}
+
+// Each lookup stores a link, or null for "checked, nothing there". A lookup that failed (timeout, server down)
+// stores nothing, so the next run tries it again.
+const LOOKUPS = {
+  async cover(b) {
+    const q = encodeURIComponent;
+    const r = await getJson(`https://openlibrary.org/search.json?title=${q(b.title)}${b.author ? `&author=${q(b.author)}` : ''}&limit=5&fields=title,cover_i,author_name`);
+    const hit = (r.docs || []).find(d => d.cover_i && titleMatches(d.title, b.title));
+    return hit ? `https://covers.openlibrary.org/b/id/${hit.cover_i}-M.jpg` : null;
+  },
+  async gutenberg(b) {
+    try { return await gutenbergSearch(b); }
+    catch (e) { console.warn(`  Gutenberg search failed (${e.message}), trying Gutendex`); return gutendexSearch(b); }
+  },
+  async archive(b) {
+    const query = `title:(${b.title}) AND mediatype:texts AND NOT collection:(inlibrary) AND NOT collection:(printdisabled) AND NOT collection:(lendinglibrary)${b.author ? ` AND creator:(${surname(b.author)})` : ''}`;
+    const r = await getJson(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(query)}&fl[]=identifier&fl[]=title&sort[]=downloads+desc&rows=5&output=json`);
+    const hit = (r.response?.docs || []).find(d => titleMatches([].concat(d.title)[0], b.title));
+    return hit ? `https://archive.org/details/${hit.identifier}` : null;
+  },
+};
 
 async function lookup(b) {
   const key = `${norm(b.title)}|${surname(b.author)}`;
-  if (cache[key] || OFFLINE) return cache[key] || {};
-  const found = { checked: new Date().toISOString().slice(0, 10) };
-  const q = encodeURIComponent;
-  try { // Open Library: the cover
-    const r = await getJson(`https://openlibrary.org/search.json?title=${q(b.title)}${b.author ? `&author=${q(b.author)}` : ''}&limit=5&fields=title,cover_i,author_name`);
-    const hit = (r.docs || []).find(d => d.cover_i && titleMatches(d.title, b.title));
-    if (hit) found.cover = `https://covers.openlibrary.org/b/id/${hit.cover_i}-M.jpg`;
-  } catch (e) { console.warn('Open Library:', e.message); }
-  try { // Project Gutenberg, through Gutendex: a free, public-domain copy
-    const r = await getJson(`https://gutendex.com/books/?search=${q(`${b.title} ${surname(b.author)}`.trim())}`);
-    const hit = (r.results || []).find(d => d.copyright === false && titleMatches(d.title.split(/[;:]/)[0], b.title)
-      && (!b.author || d.authors.some(a => a.name.toLowerCase().includes(surname(b.author)))));
-    if (hit) found.gutenberg = `https://www.gutenberg.org/ebooks/${hit.id}`;
-  } catch (e) { console.warn('Gutenberg:', e.message); }
-  try { // Internet Archive: an open (not lending-only) scan
-    const query = `title:(${b.title}) AND mediatype:texts AND NOT collection:(inlibrary) AND NOT collection:(printdisabled) AND NOT collection:(lendinglibrary)${b.author ? ` AND creator:(${surname(b.author)})` : ''}`;
-    const r = await getJson(`https://archive.org/advancedsearch.php?q=${q(query)}&fl[]=identifier&fl[]=title&sort[]=downloads+desc&rows=5&output=json`);
-    const hit = (r.response?.docs || []).find(d => titleMatches([].concat(d.title)[0], b.title));
-    if (hit) found.archive = `https://archive.org/details/${hit.identifier}`;
-  } catch (e) { console.warn('Internet Archive:', e.message); }
+  const found = cache[key] || {};
+  if (OFFLINE) return found;
+  const todo = Object.keys(LOOKUPS).filter(k => found[k] === undefined);
+  if (!todo.length) return found;
+  console.log(`Looking up ${b.title}: ${todo.join(', ')}`);
+  for (const k of todo) {
+    try { found[k] = await LOOKUPS[k](b); }
+    catch (e) { console.warn(`  ${k}: ${e.message}. Will try again next run.`); }
+  }
+  found.checked = new Date().toISOString().slice(0, 10);
   cache[key] = found;
+  fs.writeFileSync(CACHE, JSON.stringify(cache, null, 2) + '\n'); // keep progress if the run is stopped
   await new Promise(r => setTimeout(r, 300)); // be gentle with free services
   return found;
 }
