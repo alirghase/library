@@ -182,9 +182,79 @@ for (const b of [...books, ...up]) {
 }
 if (coversDown) console.log("Open Library didn't answer, so new covers were skipped. They'll be tried again next publish.");
 
+// ---------- the map: how books and ideas link ----------
+// Lines come only from links I wrote: a [[wikilink]] from one published note to another, or, under
+// "## Connections", an *italic title* naming an up-next or canon book (drawn as a faint node).
+// A line's text is shown only when it comes from "## Connections"; other links draw a bare line.
+
+function buildMap(canonGroups) {
+  const all = walk(LIB).map(f => ({ file: f, title: path.basename(f, '.md'), ...readNote(f) }));
+  const nodes = new Map(); // id -> node
+  const byName = new Map(); // normalised note name or alias -> id
+  for (const b of books) {
+    const n = notes.find(x => clean(x.fm.title || x.title) === b.title);
+    const id = `book:${b.slug}`;
+    nodes.set(id, { id, kind: 'book', title: b.title, author: b.author, status: b.status, slug: b.slug, note: n });
+    for (const name of [n.title, b.title, ...[].concat(n.fm.aliases || [])]) byName.set(norm(String(name)), id);
+  }
+  // Idea notes: any published note in the library folder that isn't a book note.
+  for (const n of all.filter(x => x.fm.publish === true && x.fm.type !== 'literature')) {
+    const id = `idea:${slugify(n.title)}`;
+    nodes.set(id, { id, kind: 'idea', title: clean(n.title), slug: slugify(n.title), note: n, body: ideaBody(n.body) });
+    for (const name of [n.title, ...[].concat(n.fm.aliases || [])]) byName.set(norm(String(name)), id);
+  }
+  const unread = new Map(); // normalised title -> { title, author }
+  for (const b of up) unread.set(norm(b.title), { title: b.title, author: b.author, next: true });
+  for (const g of canonGroups) for (const b of g.books) if (!unread.has(norm(b.title))) unread.set(norm(b.title), { title: b.title, author: b.author });
+
+  const edges = new Map(); // "a|b" -> edge
+  const addEdge = (from, to, text) => {
+    if (from === to) return;
+    const key = [from, to].sort().join('|');
+    const e = edges.get(key) || { source: from, target: to, notes: [] };
+    if (text && !e.notes.includes(text)) e.notes.push(text);
+    edges.set(key, e);
+  };
+  for (const node of [...nodes.values()]) {
+    const lines = node.note.body.replace(/```[\s\S]*?```/g, '').split('\n');
+    let inConnections = false;
+    for (const line of lines) {
+      if (/^#{1,6} /.test(line)) inConnections = /^## connections\s*$/i.test(line.trim());
+      const text = inConnections && /^[-*] /.test(line) ? clean(line.replace(/^[-*] /, '').replace(/\s+-\s*$/, '')) : null;
+      for (const m of line.matchAll(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g)) {
+        // [[classics|Plato's Republic]]: the target is a list, but the shown text names a book.
+        const to = byName.get(norm(m[1])) || (m[2] && byName.get(norm(m[2].replace(/^.*?'s /, ''))));
+        if (to) addEdge(node.id, to, text);
+      }
+      if (!text) continue;
+      for (const m of line.replace(/\*\*/g, '').matchAll(/(?<![*\w])\*([^*]+)\*(?![*\w])/g)) {
+        const t = unread.get(norm(m[1]));
+        if (!t || byName.has(norm(m[1]))) continue;
+        const id = `unread:${slugify(t.title)}`;
+        if (!nodes.has(id)) nodes.set(id, { id, kind: 'unread', title: t.title, author: t.author || null, next: !!t.next });
+        addEdge(node.id, id, text);
+      }
+    }
+  }
+  return {
+    nodes: [...nodes.values()].map(({ note, ...n }) => n),
+    edges: [...edges.values()],
+  };
+}
+
+// An idea note's text for its page: paragraphs and bullets, Obsidian links turned to plain text.
+function ideaBody(body) {
+  return body.replace(/```[\s\S]*?```/g, '').split('\n').map(l => l.replace(/\s+$/, ''))
+    .filter(l => l.trim() && !/^---+$/.test(l.trim())).map(clean).filter(Boolean);
+}
+
+const canonGroups = canon();
+const write0 = (f, v) => fs.writeFileSync(path.join(DATA, f), JSON.stringify(v, null, 2) + '\n');
+write0('map.json', buildMap(canonGroups));
+
 const write = (f, v) => fs.writeFileSync(path.join(DATA, f), JSON.stringify(v, null, 2) + '\n');
 write('books.json', books);
 write('upnext.json', up);
-write('canon.json', canon());
+write('canon.json', canonGroups);
 write('lookups.json', Object.fromEntries(Object.entries(cache).filter(([k, v]) => used.has(k) && v.cover !== undefined).map(([k, v]) => [k, { cover: v.cover }]).sort()));
-console.log(`Exported ${books.length} books, ${up.length} up next, ${canon().reduce((n, g) => n + g.books.length, 0)} canon titles.`);
+console.log(`Exported ${books.length} books, ${up.length} up next, ${canonGroups.reduce((n, g) => n + g.books.length, 0)} canon titles.`);

@@ -24,6 +24,18 @@ The Obsidian vault is the source of truth. Nothing is edited here by hand.
    finds any. Then it builds, commits `data/` and pushes.
 4. GitHub Actions runs `build.mjs` (no dependencies, no network) and deploys `public/` to GitHub Pages.
 
+## The map
+
+`/map/` draws the books and how they link, like a Zettelkasten graph. The layout is worked out at build time, so the
+page is a plain SVG. Lines come only from links I wrote:
+
+- a `[[wikilink]]` from one published note to another (books, or idea notes);
+- under `## Connections`, an *italic title* naming an up-next or canon book. These show as faint, dashed nodes.
+
+Hovering a line shows the sentence it came from, but only for lines under `## Connections`. Any other link draws a
+bare line. **Idea notes** are any note in the library folder with `publish: true` that isn't a book note. Each gets
+its own page, with its whole text. Every book page lists what it's connected to.
+
 ## Book note properties
 
 | Property | What it does |
