@@ -16,14 +16,21 @@ const queued = new Set(upnext.map(b => key(b.title)));
 const canon = read('canon.json').map(g => ({ ...g, books: g.books.filter(b => !queued.has(key(b.title))) })).filter(g => g.books.length);
 const CSS = fs.readFileSync('style.css', 'utf8');
 
-// Where I find free books. Legal sources only.
+// Where I read free: legal sources only.
 const SOURCES = [
-  ['Project Gutenberg', 'https://www.gutenberg.org/'],
-  ['Internet Archive', 'https://archive.org/details/texts'],
-  ['Global Grey', 'https://www.globalgreyebooks.com/'],
-  ['Planet eBook', 'https://www.planetebook.com/'],
-  ['AliceAndBooks', 'https://www.aliceandbooks.com/'],
-  ['Athenaeum Book Club', 'https://athenaeum.substack.com/'],
+  ['Project Gutenberg', 'https://www.gutenberg.org/', 'Over 75,000 public-domain ebooks. The first place to look for anything old.'],
+  ['Standard Ebooks', 'https://standardebooks.org/', 'Public-domain classics, carefully proofread and beautifully typeset.'],
+  ['Global Grey', 'https://www.globalgreyebooks.com/', 'Free classics and philosophy, cleanly formatted.'],
+  ['Planet eBook', 'https://www.planetebook.com/', 'Free classic literature as clean PDFs and ebooks.'],
+  ['AliceAndBooks', 'https://www.aliceandbooks.com/', 'Free classics to read online or download, by category.'],
+  ['Wikisource', 'https://en.wikisource.org/', 'Public-domain texts and old translations, such as Gummere\'s Seneca.'],
+  ['Perseus Digital Library', 'https://www.perseus.tufts.edu/hopper/', 'Greek and Latin classics in the original and in translation.'],
+  ['Ganjoor', 'https://ganjoor.net/', 'Persian poetry in Farsi: Ferdowsi, Rumi, Hafez, Attar, Saadi.'],
+  ['Internet Archive', 'https://archive.org/details/texts', 'Scans of old books and editions.'],
+  ['Open Library', 'https://openlibrary.org/', 'Borrow ebooks of newer books for free with an account.'],
+  ['Libby', 'https://libbyapp.com/', 'Borrow ebooks and audiobooks free with a library card.'],
+  ['LibriVox', 'https://librivox.org/', 'Free audiobooks of public-domain books, read by volunteers.'],
+  ['Athenaeum Book Club', 'https://athenaeum.substack.com/', 'A Substack book club for reading the classics together.'],
 ];
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -50,7 +57,7 @@ function card(b, { link = true, note = '' } = {}) {
 
 function freeLinks(b) {
   if (!b.free?.length) return '';
-  return `<ul class="free">${b.free.map(l => `<li><a href="${esc(l.url)}" rel="noopener">${esc(l.name)}</a>${l.exact ? '' : '<span class="faint"> · search</span>'}</li>`).join('')}</ul>`;
+  return `<ul class="free">${b.free.map(l => `<li><a href="${esc(l.url)}" rel="noopener">${esc(l.name)}</a></li>`).join('')}</ul>`;
 }
 
 function homePage() {
@@ -77,6 +84,11 @@ ${upnext.length ? `<section id="next">
 <section id="read">
   <div class="sec-head"><h2>Finished</h2><span class="small">${plural(done.length, 'book')}</span></div>
   ${done.length ? `<ul class="shelf">${done.map(b => card(b, { note: b.finished ? date(b.finished) : '' })).join('')}</ul>` : '<p class="small empty-line">None yet.</p>'}
+</section>
+
+<section id="free">
+  <div class="sec-head"><h2>Where to read free</h2><span class="small">legal sources only</span></div>
+  <ul class="sources-list">${SOURCES.map(([t, u, d]) => `<li><a href="${u}" rel="noopener">${t}</a><span>${esc(d)}</span></li>`).join('')}</ul>
 </section>
 
 ${canon.length ? `<section id="canon">
@@ -107,7 +119,7 @@ function bookPage(b) {
   </div>
   ${b.changed ? `<div class="changed"><p class="eyebrow">What it changed</p><p>${inline(b.changed)}</p></div>` : ''}
   ${b.passages?.length ? `<h2>Best passages</h2>${b.passages.map(p => `<blockquote>${inline(p)}</blockquote>`).join('')}` : ''}
-  ${b.free?.length ? `<h2>Read it free</h2>${freeLinks(b)}` : ''}
+  <h2>Read it free</h2>${b.free?.length ? freeLinks(b) : ''}<p class="small">More in <a href="${BASE}/#free">where to read free</a>.</p>
 </article>`;
 }
 
@@ -139,7 +151,7 @@ function layout({ title, main, description, here }) {
 </div></header>
 <main><div class="wrap">${main}</div></main>
 <footer><div class="wrap">
-  <div><p class="eyebrow">Where I find free books</p><p class="sources">${SOURCES.map(([t, u]) => `<a href="${u}" rel="noopener">${t}</a>`).join(' · ')}</p></div>
+  <span><a href="${BASE}/#free">Where to read free</a></span>
   <span>Written in Obsidian. Covers from Open Library.</span>
 </div></footer>
 <script>
