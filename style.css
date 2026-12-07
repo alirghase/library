@@ -207,3 +207,107 @@ a:hover .node circle, a:hover .node rect { stroke: var(--text); stroke-width: 3;
 .map svg.focus .node:not(.lit), .map svg.focus .edge:not(.lit) { opacity: .15; }
 .map svg.focus .edge.lit line:not(.hit) { stroke: var(--text); stroke-width: 2.2; opacity: 1; }
 .idea-page .prose h3 { margin-top: 1.6em; }
+
+/* ---------- commonplace book ---------- */
+.daily { margin-top: 48px; padding: 34px 0 30px; border-top: 1px solid var(--divider); border-bottom: 1px solid var(--divider); }
+.big-quote { border: 0; padding: 0; margin: 14px 0 0; font-family: var(--font-heading); font-size: clamp(25px, 3.6vw, 34px); font-weight: 500; font-style: italic; line-height: 1.3; max-width: 46rem; }
+.attribution { margin-top: 16px; color: var(--muted); font-size: 16px; }
+.attribution a { text-decoration: none; }
+.attribution a:hover { text-decoration: underline; }
+.why-line { margin: -6px 0 6px 21px; font-style: normal; }
+.daily .why-line, .passage-page .why-line { margin-left: 0; }
+.why-big { margin-top: 22px; font-size: 18px; color: var(--muted); max-width: var(--measure); }
+.quote-link { text-decoration: none; display: block; }
+.quote-link:hover blockquote { border-left-color: var(--text); }
+.search-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.search-row input, .search-row select { font: inherit; font-size: 16px; color: var(--text); background: var(--bg); border: 1px solid var(--divider); border-radius: 999px; padding: 9px 18px; }
+.search-row input { flex: 1 1 18rem; }
+.search-row input:focus, .search-row select:focus { outline: none; border-color: var(--text); }
+.passages { list-style: none; margin-top: 18px; }
+.passages .passage { padding: 18px 0 16px; border-bottom: 1px solid var(--divider); }
+.passages blockquote { margin: 0 0 8px; font-size: 19px; }
+.passages .why-line { margin: 0 0 8px 21px; }
+.passages .meta a { color: var(--muted); text-decoration: none; }
+.passages .meta a:hover { color: var(--text); }
+.passage-page { max-width: 46rem; padding-top: 30px; }
+.pager { display: flex; justify-content: space-between; margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--divider); font-size: 15px; }
+.pager a { color: var(--muted); text-decoration: none; }
+.pager a:hover { color: var(--text); }
+
+/* films and music on the map */
+.node path { fill: var(--text); stroke: var(--bg); stroke-width: 2; stroke-linejoin: round; }
+.node.reading path { fill: var(--bg); stroke: var(--text); stroke-width: 2.5; }
+.node circle.ring { fill: var(--bg); stroke: var(--text); stroke-width: 3.5; }
+.node circle.hole { fill: var(--text); stroke: none; }
+.node.unread path, .node.unread circle.ring { fill: var(--bg); stroke: var(--faint); stroke-dasharray: 3 3; stroke-width: 1.5; }
+.node.unread circle.hole { fill: var(--faint); }
+a:hover .node path { stroke: var(--text); stroke-width: 3; }
+.lg.ring { fill: var(--bg); stroke-width: 2; }
+
+/* the header holds more links now: on a phone they get their own scrolling row */
+@media (max-width: 760px) {
+  header.top .wrap { height: auto; flex-wrap: wrap; padding-top: 12px; padding-bottom: 8px; gap: 6px; }
+  nav { width: 100%; overflow-x: auto; gap: 18px; padding-bottom: 4px; scrollbar-width: none; }
+  nav a { white-space: nowrap; }
+  nav .theme { margin-left: auto; }
+}
+
+/* ---------- timeline ---------- */
+.timeline { padding: 8px 0; }
+.tick line { stroke: var(--divider); stroke-width: 1; }
+.tick text { font-family: var(--font-mono); font-size: 10.5px; fill: var(--faint); text-anchor: middle; }
+.tl-row .lane { font-family: var(--font-body); font-size: 13px; fill: var(--text); text-anchor: end; }
+.tl-row.empty .lane { fill: var(--faint); }
+.tl-row .rule { stroke: var(--divider); stroke-width: 1; stroke-dasharray: 2 4; }
+.band { fill: var(--text); opacity: .13; }
+.tl-row:hover .band { opacity: .25; }
+.mark { fill: var(--text); stroke: var(--raised); stroke-width: 2; }
+.mark.reading { fill: var(--raised); stroke: var(--text); stroke-width: 2; }
+.tl-label { font-family: var(--font-heading); font-size: 14px; font-weight: 600; fill: var(--text); paint-order: stroke; stroke: var(--raised); stroke-width: 4px; stroke-linejoin: round; }
+.tl-mark:hover .mark { stroke: var(--text); stroke-width: 3; }
+.tl-sum { margin-top: 18px; }
+
+/* ---------- gap map ---------- */
+.gap-sec { margin-top: 40px; }
+.tiles { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr)); gap: 14px; margin-top: 18px; }
+.tile { position: relative; padding: 16px 18px 14px; border: 1px solid var(--divider); border-radius: 10px; background: linear-gradient(to top, color-mix(in srgb, var(--text) 9%, transparent) var(--share), transparent var(--share)); }
+.tile.unexplored { border-style: dashed; border-color: color-mix(in srgb, var(--text) 28%, transparent); background: none; }
+.tile h3 { font-size: 20px; }
+.tile .count { font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; color: var(--muted); margin-top: 4px; }
+.tile.unexplored .count { color: var(--text); }
+.tile .bar { height: 3px; background: var(--divider); border-radius: 2px; margin: 10px 0 8px; overflow: hidden; }
+.tile .bar span { display: block; height: 100%; width: var(--share); background: var(--text); }
+.tile .start { font-size: 14px; color: var(--muted); line-height: 1.45; }
+.subs { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 8px; }
+.subs li { font-size: 11.5px; padding: 0 7px; border: 1px dashed var(--divider); border-radius: 999px; color: var(--faint); }
+.subs li.on { border-style: solid; border-color: var(--text); color: var(--text); }
+
+/* ---------- what changed me ---------- */
+.wall { list-style: none; margin-top: 24px; }
+.wall li { padding: 22px 0 18px; border-bottom: 1px solid var(--divider); }
+.wall-line { font-family: var(--font-heading); font-size: clamp(22px, 3vw, 27px); font-weight: 500; line-height: 1.3; max-width: 44rem; }
+.wall .meta { margin-top: 8px; }
+.wall .meta a { color: var(--muted); text-decoration: none; }
+
+/* ---------- year in review ---------- */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1px; background: var(--divider); border: 1px solid var(--divider); border-radius: 10px; overflow: hidden; margin-top: 28px; }
+.stat { background: var(--bg); padding: 18px 20px; }
+.stat .n { display: block; font-family: var(--font-heading); font-size: 46px; font-weight: 600; line-height: 1; }
+.stat .w { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.hub { margin-top: 16px; font-size: 18px; }
+.review-banner { margin-top: 26px; font-family: var(--font-heading); font-size: 22px; font-weight: 600; }
+.review-banner a { text-decoration: none; border-bottom: 1px solid var(--text); }
+.daily-more { margin-top: 12px; }
+.daily-more a { color: var(--muted); }
+
+/* ---------- recall ---------- */
+.recall-card { margin-top: 18px; padding: 28px 30px 22px; border: 1px solid var(--divider); border-radius: 12px; background: var(--raised); max-width: 46rem; }
+.rc-prompt { font-family: var(--font-heading); font-size: 26px; font-weight: 500; line-height: 1.3; margin-top: 8px; }
+.rc-answer { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--divider); }
+.rc-answer blockquote { margin: 0 0 8px; }
+.rc-buttons { display: flex; gap: 10px; margin-top: 22px; }
+.rc-buttons .btn { cursor: pointer; }
+.rc-buttons .btn.ghost { font-size: 15px; padding: 10px 20px; }
+.rc-link { margin-top: 16px; }
+.rc-link a { color: var(--muted); }
+.linkish { background: none; border: 0; font: inherit; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 0; }
