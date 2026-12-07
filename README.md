@@ -1,0 +1,51 @@
+# library
+
+My reading life: what I'm reading, what I've read and what's next. Live at
+[alirghase.github.io/library](https://alirghase.github.io/library).
+
+A book has done its job when I act differently, not when I've finished it. So there are no star ratings: each
+finished book shows one line on what it changed, and my best passages.
+
+## How it works
+
+The Obsidian vault is the source of truth. Nothing is edited here by hand.
+
+1. `publish.sh` runs `export.mjs` on my Mac. It reads the vault's library folder and writes **only the public
+   fields** to `data/`:
+   - book notes with `type: literature` and `publish: true`: title, author, shelf, status, dates, `translation:`,
+     `changed:` and the bullets under `## Best passages`. The rest of the note stays in the vault.
+   - the "Up next, in order" list in `classics.md`.
+   - `Canons/Reading canon.md` (author and title), minus books I have notes for (`aliases:` count too).
+2. It looks up each book once (cached in `data/lookups.json`): a cover from Open Library, and a free, legal copy
+   on Project Gutenberg and the Internet Archive. Public-domain books also get search links for Global Grey,
+   Planet eBook and AliceAndBooks.
+3. It scans `data/` for private words (`.blocklist`), Mac paths, `%% comments %%` and `[[links]]`, and stops if it
+   finds any. Then it builds, commits `data/` and pushes.
+4. GitHub Actions runs `build.mjs` (no dependencies, no network) and deploys `public/` to GitHub Pages.
+
+## Book note properties
+
+| Property | What it does |
+|---|---|
+| `publish: true` | Puts the book on the site |
+| `status:` | `reading`, `done`, or anything else for "want to read" |
+| `started:`, `finished:` | Dates, `YYYY-MM-DD` |
+| `translation:` | The translation I read, shown on the book's page |
+| `changed:` | One line: what the book changed in how I act |
+| `read_free:` | Optional exact links to a free copy (a list of `https://` URLs) |
+| `cover:` | Optional cover image URL, if Open Library's is wrong |
+| `aliases:` | Other titles, e.g. `["1984"]`, so the canon knows I've read it |
+
+A wrong free link or cover: delete its entry in `data/lookups.json`, or set `read_free:` / `cover:` in the note.
+
+## Set up on a new Mac
+
+```sh
+git clone https://github.com/alirghase/library ~/Workspace/Projects/library
+cd ~/Workspace/Projects/library && npm ci
+echo "<path to the vault>/personal/library" > .source
+cp ../2026-11_alirghase-github-io/.blocklist .   # the same private words as the main site
+./publish.sh --dry-run
+```
+
+Preview: `BASE= node build.mjs && python3 -m http.server -d public`, then open http://localhost:8000.

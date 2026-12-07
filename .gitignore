@@ -1,0 +1,5 @@
+node_modules/
+public/
+.source
+.blocklist
+.DS_Store
