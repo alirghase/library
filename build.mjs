@@ -10,6 +10,7 @@ const BRAND = 'Ali';
 const read = f => fs.existsSync(`data/${f}`) ? JSON.parse(fs.readFileSync(`data/${f}`, 'utf8')) : [];
 const books = read('books.json');
 const upnext = read('upnext.json');
+const map = fs.existsSync('data/map.json') ? JSON.parse(fs.readFileSync('data/map.json', 'utf8')) : { nodes: [], edges: [] };
 const key = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^(the|a|an) /, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const queued = new Set(upnext.map(b => key(b.title)));
 // The canon minus what's already in the up-next queue (books with notes were dropped by export.mjs).
@@ -36,7 +37,7 @@ const SOURCES = [
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Small inline Markdown: *italic*, **bold**, [text](https://…). Everything else is escaped.
 const inline = s => esc(s)
-  .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+  .replace(/\*\*(.+?)\*\*(?!\*)/g, '<strong>$1</strong>')
   .replace(/(^|[^*\w])\*(?!\s)(.+?)\*(?!\w)/g, '$1<em>$2</em>')
   .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>')
   .replace(/\n/g, '<br>');
@@ -119,11 +120,112 @@ function bookPage(b) {
   </div>
   ${b.changed ? `<div class="changed"><p class="eyebrow">What it changed</p><p>${inline(b.changed)}</p></div>` : ''}
   ${b.passages?.length ? `<h2>Best passages</h2>${b.passages.map(p => `<blockquote>${inline(p)}</blockquote>`).join('')}` : ''}
+  ${connected(`book:${b.slug}`)}
   <h2>Read it free</h2>${b.free?.length ? freeLinks(b) : ''}<p class="small">More in <a href="${BASE}/#free">where to read free</a>.</p>
 </article>`;
 }
 
-function layout({ title, main, description, here }) {
+// ---------- the map ----------
+// Nodes are books and published idea notes; faint dashed nodes are unread books a read book points to.
+// Lines come only from links I wrote (see export.mjs). The layout is worked out here, at build time,
+// so the page is a plain SVG: no script, nothing to load.
+
+const nodeById = new Map(map.nodes.map(n => [n.id, n]));
+const hrefOf = n => n.kind === 'book' ? `${BASE}/book/${n.slug}/` : n.kind === 'idea' ? `${BASE}/idea/${n.slug}/` : null;
+
+function connected(id) {
+  const links = map.edges.filter(e => e.source === id || e.target === id).map(e => ({ other: nodeById.get(e.source === id ? e.target : e.source), notes: e.notes }));
+  if (!links.length) return '';
+  return `<h2>Connected to</h2><ul class="links">${links.map(({ other, notes }) => {
+    const name = `${other.kind === 'idea' ? '' : '<em>'}${esc(other.title)}${other.kind === 'idea' ? '' : '</em>'}`;
+    const label = hrefOf(other) ? `<a href="${hrefOf(other)}">${name}</a>` : `${name}<span class="faint"> · not read yet</span>`;
+    return `<li>${label}${other.author ? ` <span class="by">${esc(other.author)}</span>` : ''}${notes.map(t => `<p class="small">${inline(t)}</p>`).join('')}</li>`;
+  }).join('')}</ul>`;
+}
+
+// A small force layout: nodes repel, lines pull, a weak pull to the centre. Seeded, so it's stable between builds.
+function layoutGraph(nodes, edges, W, H) {
+  let seed = 42;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const P = new Map(nodes.map((n, i) => [n.id, { x: W / 2 + Math.cos(i * 2.4) * 160 * Math.sqrt(i + 1) / 2 + rand(), y: H / 2 + Math.sin(i * 2.4) * 160 * Math.sqrt(i + 1) / 2 + rand() }]));
+  const ids = nodes.map(n => n.id);
+  for (let it = 0; it < 600; it++) {
+    const cool = 1 - it / 600;
+    const F = new Map(ids.map(id => [id, { x: 0, y: 0 }]));
+    for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
+      const a = P.get(ids[i]), b = P.get(ids[j]);
+      let dx = a.x - b.x, dy = a.y - b.y; const d2 = Math.max(dx * dx + dy * dy, 100), d = Math.sqrt(d2);
+      const f = 60000 / d2; dx /= d; dy /= d;
+      F.get(ids[i]).x += dx * f; F.get(ids[i]).y += dy * f; F.get(ids[j]).x -= dx * f; F.get(ids[j]).y -= dy * f;
+    }
+    for (const e of edges) {
+      const a = P.get(e.source), b = P.get(e.target);
+      const dx = b.x - a.x, dy = b.y - a.y, d = Math.max(Math.hypot(dx, dy), 1), f = (d - 170) * 0.05;
+      F.get(e.source).x += dx / d * f; F.get(e.source).y += dy / d * f; F.get(e.target).x -= dx / d * f; F.get(e.target).y -= dy / d * f;
+    }
+    for (const id of ids) {
+      const p = P.get(id), f = F.get(id);
+      f.x += (W / 2 - p.x) * 0.012; f.y += (H / 2 - p.y) * 0.012;
+      const m = Math.hypot(f.x, f.y), step = Math.min(m, 30 * cool + 1);
+      if (m > 0) { p.x += f.x / m * step; p.y += f.y / m * step; }
+    }
+  }
+  return P;
+}
+
+function wrapLabel(t, max = 18) {
+  const words = t.split(' '), lines = [''];
+  for (const w of words) { if ((lines.at(-1) + ' ' + w).trim().length > max && lines.at(-1)) lines.push(w); else lines[lines.length - 1] = (lines.at(-1) + ' ' + w).trim(); }
+  return lines;
+}
+
+function mapPage() {
+  const intro = `<div class="intro col-wide"><p class="eyebrow">Library</p><h1>The map</h1>
+  <p class="lede">How the books I've read talk to each other. Every line is a link I wrote in my notes; hover one to read it. Faint dashed books are ones I haven't read yet.</p></div>`;
+  if (!map.nodes.length) return intro + '<p class="small">No links yet.</p>';
+  const W = 1000, H = 640;
+  const P = layoutGraph(map.nodes, map.edges, W, H);
+  // Fit to the box with a margin for labels.
+  const xs = [...P.values()].map(p => p.x), ys = [...P.values()].map(p => p.y);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const sx = (W - 200) / Math.max(x1 - x0, 1), sy = (H - 140) / Math.max(y1 - y0, 1), k = Math.min(sx, sy, 1.6);
+  const at = id => { const p = P.get(id); return { x: 100 + (p.x - x0) * k + ((W - 200) - (x1 - x0) * k) / 2, y: 60 + (p.y - y0) * k + ((H - 140) - (y1 - y0) * k) / 2 }; };
+  const degree = id => map.edges.filter(e => e.source === id || e.target === id).length;
+  const lines = map.edges.map(e => {
+    const a = at(e.source), b = at(e.target);
+    const tip = [`${nodeById.get(e.source).title} — ${nodeById.get(e.target).title}`, ...e.notes.map(t => t.replace(/\*+/g, ''))].join('\n');
+    const faint = nodeById.get(e.source).kind === 'unread' || nodeById.get(e.target).kind === 'unread';
+    return `<g class="edge${faint ? ' faint' : ''}${e.notes.length ? ' noted' : ''}"><title>${esc(tip)}</title><line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}"/><line class="hit" x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}"/></g>`;
+  }).join('');
+  const dots = map.nodes.map(n => {
+    const { x, y } = at(n.id), r = n.kind === 'idea' ? 6 : 8 + Math.min(degree(n.id), 6) * 1.5;
+    const label = wrapLabel(n.title).map((l, i) => `<tspan x="${x.toFixed(1)}" dy="${i ? '1.15em' : 0}">${esc(l)}</tspan>`).join('');
+    const shape = n.kind === 'idea'
+      ? `<rect x="${(x - r).toFixed(1)}" y="${(y - r).toFixed(1)}" width="${2 * r}" height="${2 * r}" transform="rotate(45 ${x.toFixed(1)} ${y.toFixed(1)})"/>`
+      : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`;
+    const g = `<g class="node ${n.kind} ${n.status || ''}"><title>${esc(n.title)}${n.author ? ` — ${esc(n.author)}` : ''}${n.kind === 'unread' ? ' (not read yet)' : ''}</title>${shape}<text x="${x.toFixed(1)}" y="${(y + r + 16).toFixed(1)}">${label}</text></g>`;
+    return hrefOf(n) ? `<a href="${hrefOf(n)}">${g}</a>` : g;
+  }).join('');
+  const legend = `<ul class="legend"><li><svg width="16" height="16"><circle cx="8" cy="8" r="6" class="lg done"/></svg>Read</li><li><svg width="16" height="16"><circle cx="8" cy="8" r="6" class="lg reading"/></svg>Reading now</li><li><svg width="16" height="16"><rect x="4" y="4" width="8" height="8" transform="rotate(45 8 8)" class="lg idea"/></svg>Idea</li><li><svg width="16" height="16"><circle cx="8" cy="8" r="6" class="lg unread"/></svg>Not read yet</li></ul>`;
+  const lonely = map.nodes.filter(n => n.kind === 'book' && !degree(n.id));
+  return `${intro}
+<div class="map"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="A map of my books and how they link">${lines}${dots}</svg></div>
+${legend}
+${lonely.length ? `<p class="small">Not linked to anything yet: ${lonely.map(n => `<a href="${hrefOf(n)}"><em>${esc(n.title)}</em></a>`).join(', ')}. A link appears when one note names another under <span class="mono">Connections</span>.</p>` : ''}`;
+}
+
+function ideaPage(n) {
+  return `
+<a class="back" href="${BASE}/map/">← The map</a>
+<article class="book idea-page">
+  <p class="eyebrow">Idea</p>
+  <h1>${esc(n.title)}</h1>
+  <div class="prose">${(n.body || []).map(l => /^[-*] /.test(l) ? `<p class="bullet">${inline(l.replace(/^[-*] /, ''))}</p>` : /^#+ /.test(l) ? `<h3>${inline(l.replace(/^#+ /, ''))}</h3>` : /^> /.test(l) ? `<blockquote>${inline(l.replace(/^> /, ''))}</blockquote>` : `<p>${inline(l)}</p>`).join('')}</div>
+  ${connected(n.id)}
+</article>`;
+}
+
+function layout({ title, main, description, here, active = '/' }) {
   return `<!doctype html>
 <html lang="en-GB">
 <head>
@@ -146,7 +248,7 @@ function layout({ title, main, description, here }) {
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="${SITE}/"><img class="avatar tiny" src="${SITE}/avatar.jpg" alt="">${BRAND}</a>
-  <nav><a href="${BASE}/" class="active">Library</a><a href="${SITE}/">Site</a>
+  <nav>${[['Library', '/'], ['Map', '/map/']].map(([t, u]) => `<a href="${BASE}${u}"${active === u ? ' class="active"' : ''}>${t}</a>`).join('')}<a href="${SITE}/">Site</a>
     <button class="theme" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button></nav>
 </div></header>
 <main><div class="wrap">${main}</div></main>
@@ -180,6 +282,9 @@ function emit(rel, html) {
 
 fs.rmSync(OUT, { recursive: true, force: true });
 emit('', layout({ title: 'Library', here: '/', main: homePage(), description: "What I'm reading, what I've read and what's next." }));
+emit('map', layout({ title: 'The map', here: '/map/', active: '/map/', main: mapPage(), description: 'How the books I have read link to each other.' }));
+for (const n of map.nodes.filter(n => n.kind === 'idea'))
+  emit(`idea/${n.slug}`, layout({ title: n.title, here: `/idea/${n.slug}/`, active: '/map/', main: ideaPage(n), description: `An idea from my reading: ${n.title}.` }));
 const seen = new Set();
 for (const b of books) {
   if (seen.has(b.slug)) throw new Error(`Two books share the slug "${b.slug}". Give one a title: property.`);

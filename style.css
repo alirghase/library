@@ -167,3 +167,34 @@ footer .wrap { align-items: flex-end; }
 .sources-list a:hover { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .sources-list span { display: block; color: var(--muted); font-size: 15px; }
 .book .small { margin-top: 10px; }
+
+/* the map */
+.map { margin-top: 28px; border: 1px solid var(--divider); border-radius: 10px; background: var(--raised); overflow: hidden; }
+.map svg { display: block; width: 100%; height: auto; }
+.edge line { stroke: var(--muted); stroke-width: 1.2; }
+.edge.noted line { stroke: var(--text); stroke-width: 1.6; }
+.edge.faint line { stroke-dasharray: 4 4; opacity: .55; }
+.edge line.hit { stroke: transparent; stroke-width: 14; }
+.edge:hover line:not(.hit) { stroke: var(--text); stroke-width: 2.6; opacity: 1; }
+.node circle, .node rect { fill: var(--text); stroke: var(--bg); stroke-width: 2; }
+.node.reading circle { fill: var(--bg); stroke: var(--text); stroke-width: 2.5; }
+.node.idea rect { fill: var(--muted); }
+.node.unread circle { fill: var(--bg); stroke: var(--faint); stroke-dasharray: 3 3; stroke-width: 1.5; }
+.node text { font-family: var(--font-heading); font-size: 17px; font-weight: 600; fill: var(--text); text-anchor: middle; paint-order: stroke; stroke: var(--raised); stroke-width: 4px; stroke-linejoin: round; }
+.node.unread text { fill: var(--faint); font-weight: 500; font-style: italic; }
+.node.idea text { font-family: var(--font-body); font-size: 14px; font-weight: 400; fill: var(--muted); }
+a:hover .node text { text-decoration: underline; }
+a:hover .node circle, a:hover .node rect { stroke: var(--text); stroke-width: 3; }
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; font-size: 14px; color: var(--muted); }
+.legend li { display: inline-flex; align-items: center; gap: 7px; }
+.lg { fill: var(--text); stroke: var(--text); stroke-width: 1.5; }
+.lg.reading { fill: var(--bg); }
+.lg.idea { fill: var(--muted); stroke: none; }
+.lg.unread { fill: var(--bg); stroke: var(--faint); stroke-dasharray: 2 2; }
+.mono { font-family: var(--font-mono); font-size: .85em; }
+.links { list-style: none; margin-top: 10px; }
+.links li { padding: 12px 0; border-bottom: 1px solid var(--divider); }
+.links .small { margin-top: 4px; }
+.prose p { margin: .8em 0; }
+.prose .bullet { margin: .3em 0; padding-left: 1.1em; text-indent: -1.1em; }
+.prose .bullet::before { content: "–  "; color: var(--faint); }
