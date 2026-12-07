@@ -216,7 +216,7 @@ function mapPage() {
     const a = at(e.source), b = at(e.target);
     const tip = [`${nodeById.get(e.source).title} — ${nodeById.get(e.target).title}`, ...e.notes.map(t => t.replace(/\*+/g, ''))].join('\n');
     const faint = nodeById.get(e.source).kind === 'unread' || nodeById.get(e.target).kind === 'unread';
-    return `<g class="edge${faint ? ' faint' : ''}${e.notes.length ? ' noted' : ''}"><title>${esc(tip)}</title><line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}"/><line class="hit" x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}"/></g>`;
+    return `<g class="edge${faint ? ' faint' : ''}${e.notes.length ? ' noted' : ''}" data-a="${esc(e.source)}" data-b="${esc(e.target)}"><title>${esc(tip)}</title><line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}"/><line class="hit" x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}"/></g>`;
   }).join('');
   const dots = map.nodes.map(n => {
     const { x, y } = at(n.id), r = n.kind === 'idea' ? 6 : n.kind === 'essay' ? 7 : 8 + Math.min(degree(n.id), 6) * 1.5;
@@ -226,14 +226,27 @@ function mapPage() {
       : n.kind === 'idea'
       ? `<rect x="${(x - r).toFixed(1)}" y="${(y - r).toFixed(1)}" width="${2 * r}" height="${2 * r}" transform="rotate(45 ${x.toFixed(1)} ${y.toFixed(1)})"/>`
       : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`;
-    const g = `<g class="node ${n.kind} ${n.status || ''}"><title>${esc(n.title)}${n.author ? ` — ${esc(n.author)}` : ''}${n.kind === 'unread' ? ' (not read yet)' : ''}</title>${shape}<text x="${x.toFixed(1)}" y="${(y + r + 16).toFixed(1)}">${label}</text></g>`;
+    const g = `<g class="node ${n.kind} ${n.status || ''}" data-id="${esc(n.id)}"><title>${esc(n.title)}${n.author ? ` — ${esc(n.author)}` : ''}${n.kind === 'unread' ? ' (not read yet)' : ''}</title>${shape}<text x="${x.toFixed(1)}" y="${(y + r + 16).toFixed(1)}">${label}</text></g>`;
     return hrefOf(n) ? `<a href="${hrefOf(n)}">${g}</a>` : g;
   }).join('');
   const legend = `<ul class="legend"><li><svg width="16" height="16"><circle cx="8" cy="8" r="6" class="lg done"/></svg>Read</li><li><svg width="16" height="16"><circle cx="8" cy="8" r="6" class="lg reading"/></svg>Reading now</li><li><svg width="16" height="16"><rect x="4" y="4" width="8" height="8" transform="rotate(45 8 8)" class="lg idea"/></svg>Note</li><li><svg width="16" height="16"><rect x="3" y="3" width="10" height="10" class="lg essay"/></svg>Essay</li><li><svg width="16" height="16"><circle cx="8" cy="8" r="6" class="lg unread"/></svg>Not read yet</li></ul>`;
   const lonely = map.nodes.filter(n => n.kind === 'book' && !degree(n.id));
   return `${intro}
-<div class="map"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="A map of my books and how they link">${lines}${dots}</svg></div>
+<div class="map" id="map"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="A map of my books and how they link">${lines}${dots}</svg></div>
 ${legend}
+<script>
+// Like Obsidian's graph: hover a node to light up what it links to and fade the rest.
+const svg = document.querySelector('#map svg');
+svg.querySelectorAll('.node').forEach(n => {
+  n.addEventListener('mouseenter', () => {
+    const id = n.dataset.id, near = new Set([id]);
+    svg.querySelectorAll('.edge').forEach(e => { const on = e.dataset.a === id || e.dataset.b === id; e.classList.toggle('lit', on); if (on) { near.add(e.dataset.a); near.add(e.dataset.b); } });
+    svg.querySelectorAll('.node').forEach(m => m.classList.toggle('lit', near.has(m.dataset.id)));
+    svg.classList.add('focus');
+  });
+  n.addEventListener('mouseleave', () => svg.classList.remove('focus'));
+});
+</script>
 ${lonely.length ? `<p class="small">Not linked to anything yet: ${lonely.map(n => `<a href="${hrefOf(n)}"><em>${esc(n.title)}</em></a>`).join(', ')}. A line appears when a note names another under <span class="mono">Connections</span>, or an essay links them.</p>` : ''}`;
 }
 

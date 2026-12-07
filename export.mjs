@@ -235,8 +235,8 @@ function buildMap(canonGroups) {
     for (const line of lines) {
       if (/^#{1,6} /.test(line)) inConnections = /^## connections\s*$/i.test(line.trim());
       // The sentence shown on a line: the Connections bullet, or for an essay, its summary.
-      const text = essay ? (node.summary || `Essay: ${node.title}`)
-        : inConnections && /^[-*] /.test(line) ? clean(line.replace(/^[-*] /, '').replace(/\s+-\s*$/, '')) : null;
+      const bullet = inConnections && /^[-*] /.test(line) ? clean(line.replace(/^[-*] /, '').replace(/\s+-\s*$/, '')) : null;
+      const text = bullet || (essay ? node.summary || `Essay: ${node.title}` : null);
       for (const m of line.matchAll(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g)) {
         // [[classics|Plato's Republic]]: the target is a list, but the shown text names a book.
         const to = byName.get(norm(m[1])) || (m[2] && byName.get(norm(m[2].replace(/^.*?'s /, '')))) || unreadNode(m[1]);
