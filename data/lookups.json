@@ -1,49 +1,29 @@
 {
   "animal farm|orwell": {
-    "checked": "2026-12-07",
-    "cover": "https://covers.openlibrary.org/b/id/11261770-M.jpg",
-    "archive": "https://archive.org/details/AnimalFarmByGeorgeOrwell"
+    "cover": "https://covers.openlibrary.org/b/id/11261770-M.jpg"
   },
-  "count of monte cristo|alex": {
-    "checked": "2026-12-07",
-    "cover": "https://covers.openlibrary.org/b/id/8851690-M.jpg",
-    "gutenberg": "https://www.gutenberg.org/ebooks/1184",
-    "archive": "https://archive.org/details/bwb_S0-BGO-704"
+  "count of monte cristo|dumas": {
+    "cover": "https://covers.openlibrary.org/b/id/8851690-M.jpg"
   },
   "les miserables|hugo": {
-    "checked": "2026-12-07",
-    "cover": "https://covers.openlibrary.org/b/id/12721865-M.jpg",
-    "gutenberg": "https://www.gutenberg.org/ebooks/135",
-    "archive": "https://archive.org/details/bub_gb_Oo0NAAAAQAAJ"
+    "cover": "https://covers.openlibrary.org/b/id/12721865-M.jpg"
   },
   "letters from a stoic|seneca": {
-    "checked": "2026-12-07",
-    "cover": "https://covers.openlibrary.org/b/id/103759-M.jpg",
-    "archive": "https://archive.org/details/letters-from-a-stoic_lucius-annaeus-seneca"
+    "cover": "https://covers.openlibrary.org/b/id/103759-M.jpg"
   },
   "nineteen eighty four|orwell": {
-    "checked": "2026-12-07",
-    "cover": "https://covers.openlibrary.org/b/id/15268029-M.jpg",
-    "archive": "https://archive.org/details/NineteenEightyFour-Novel-GeorgeOrwell"
+    "cover": "https://covers.openlibrary.org/b/id/15268029-M.jpg"
   },
   "odyssey|homer": {
-    "checked": "2026-12-07",
-    "cover": "https://covers.openlibrary.org/b/id/12474938-M.jpg",
-    "archive": "https://archive.org/details/odysseyh01homeuoft"
+    "cover": "https://covers.openlibrary.org/b/id/12474938-M.jpg"
   },
   "republic|plato": {
-    "checked": "2026-12-07",
-    "cover": "https://covers.openlibrary.org/b/id/14409178-M.jpg",
-    "gutenberg": "https://www.gutenberg.org/ebooks/1497",
-    "archive": "https://archive.org/details/republicshorey01platuoft"
+    "cover": "https://covers.openlibrary.org/b/id/14409178-M.jpg"
   },
   "three musketeers|dumas": {
-    "checked": "2026-12-07",
-    "cover": "https://covers.openlibrary.org/b/id/15079464-M.jpg",
-    "archive": "https://archive.org/details/worksalexdumas02dumauoft"
+    "cover": "https://covers.openlibrary.org/b/id/15079464-M.jpg"
   },
   "tokyo express|matsumoto": {
-    "checked": "2026-12-07",
     "cover": "https://covers.openlibrary.org/b/id/15122599-M.jpg"
   }
 }
