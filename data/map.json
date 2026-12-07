@@ -1,0 +1,114 @@
+{
+  "nodes": [
+    {
+      "id": "book:animal-farm",
+      "kind": "book",
+      "title": "Animal Farm",
+      "author": "George Orwell",
+      "status": "done",
+      "slug": "animal-farm"
+    },
+    {
+      "id": "book:nineteen-eighty-four",
+      "kind": "book",
+      "title": "Nineteen Eighty-Four",
+      "author": "George Orwell",
+      "status": "done",
+      "slug": "nineteen-eighty-four"
+    },
+    {
+      "id": "book:count-of-monte-cristo",
+      "kind": "book",
+      "title": "The Count of Monte Cristo",
+      "author": "Alexandre Dumas",
+      "status": "done",
+      "slug": "count-of-monte-cristo"
+    },
+    {
+      "id": "book:tokyo-express",
+      "kind": "book",
+      "title": "Tokyo Express",
+      "author": "Seichō Matsumoto",
+      "status": "reading",
+      "slug": "tokyo-express"
+    },
+    {
+      "id": "book:letters-from-a-stoic",
+      "kind": "book",
+      "title": "Letters from a Stoic",
+      "author": "Seneca",
+      "status": "reading",
+      "slug": "letters-from-a-stoic"
+    },
+    {
+      "id": "book:republic",
+      "kind": "book",
+      "title": "Republic",
+      "author": "Plato",
+      "status": "reading",
+      "slug": "republic"
+    },
+    {
+      "id": "unread:meditations",
+      "kind": "unread",
+      "title": "Meditations",
+      "author": "Marcus Aurelius",
+      "next": false
+    },
+    {
+      "id": "unread:odyssey",
+      "kind": "unread",
+      "title": "Odyssey",
+      "author": "Homer",
+      "next": true
+    },
+    {
+      "id": "unread:poetics",
+      "kind": "unread",
+      "title": "Poetics",
+      "author": "Aristotle",
+      "next": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "book:count-of-monte-cristo",
+      "target": "book:republic",
+      "notes": []
+    },
+    {
+      "source": "book:count-of-monte-cristo",
+      "target": "book:letters-from-a-stoic",
+      "notes": []
+    },
+    {
+      "source": "book:letters-from-a-stoic",
+      "target": "book:republic",
+      "notes": [
+        "**Plato's Republic:** Plato wants philosophers as kings; Seneca was a philosopher serving a bad emperor. What does letter 73 say to Plato?",
+        "**Letters from a Stoic:** Seneca was a philosopher serving Nero. What does his life say about philosopher-kings? (Seneca letter 73)"
+      ]
+    },
+    {
+      "source": "book:letters-from-a-stoic",
+      "target": "unread:meditations",
+      "notes": [
+        "Later: Marcus Aurelius, *Meditations* (also on reading). Same school, the emperor himself."
+      ]
+    },
+    {
+      "source": "book:republic",
+      "target": "unread:odyssey",
+      "notes": [
+        "**Next: Homer, *Odyssey*** (see classics). Book X puts Homer on trial; now meet him."
+      ]
+    },
+    {
+      "source": "book:republic",
+      "target": "unread:poetics",
+      "notes": [
+        "**Later: Aristotle, *Poetics*.** His direct answer to Book X."
+      ]
+    }
+  ]
+}
