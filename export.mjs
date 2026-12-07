@@ -197,43 +197,54 @@ function buildMap(canonGroups) {
     nodes.set(id, { id, kind: 'book', title: b.title, author: b.author, status: b.status, slug: b.slug, note: n });
     for (const name of [n.title, b.title, ...[].concat(n.fm.aliases || [])]) byName.set(norm(String(name)), id);
   }
-  // Idea notes: any published note in the library folder that isn't a book note.
-  for (const n of all.filter(x => x.fm.publish === true && x.fm.type !== 'literature')) {
-    const id = `idea:${slugify(n.title)}`;
-    nodes.set(id, { id, kind: 'idea', title: clean(n.title), slug: slugify(n.title), note: n, body: ideaBody(n.body) });
-    for (const name of [n.title, ...[].concat(n.fm.aliases || [])]) byName.set(norm(String(name)), id);
+  // Essays (`type: essay`) and idea notes (any other published note that isn't a book) are nodes too.
+  for (const n of all.filter(x => x.fm.publish === true && x.fm.type !== 'literature' && x.fm.draft !== true)) {
+    const essay = n.fm.type === 'essay';
+    const title = clean(n.fm.title || n.title);
+    const id = `${essay ? 'essay' : 'idea'}:${slugify(title)}`;
+    nodes.set(id, {
+      id, kind: essay ? 'essay' : 'idea', title, slug: slugify(title), note: n, body: ideaBody(n.body),
+      date: day(n.fm.date) || null, summary: clean(n.fm.summary) || null,
+    });
+    for (const name of [n.title, title, ...[].concat(n.fm.aliases || [])]) byName.set(norm(String(name)), id);
   }
   const unread = new Map(); // normalised title -> { title, author }
   for (const b of up) unread.set(norm(b.title), { title: b.title, author: b.author, next: true });
   for (const g of canonGroups) for (const b of g.books) if (!unread.has(norm(b.title))) unread.set(norm(b.title), { title: b.title, author: b.author });
+  const unreadNode = name => {
+    const t = unread.get(norm(name));
+    if (!t || byName.has(norm(name))) return null;
+    const id = `unread:${slugify(t.title)}`;
+    if (!nodes.has(id)) nodes.set(id, { id, kind: 'unread', title: t.title, author: t.author || null, next: !!t.next });
+    return id;
+  };
 
   const edges = new Map(); // "a|b" -> edge
   const addEdge = (from, to, text) => {
-    if (from === to) return;
+    if (!to || from === to) return;
     const key = [from, to].sort().join('|');
     const e = edges.get(key) || { source: from, target: to, notes: [] };
     if (text && !e.notes.includes(text)) e.notes.push(text);
     edges.set(key, e);
   };
-  for (const node of [...nodes.values()]) {
-    const lines = node.note.body.replace(/```[\s\S]*?```/g, '').split('\n');
+  const italics = line => [...line.replace(/\*\*/g, '').matchAll(/(?<![*\w])\*([^*]+)\*(?![*\w])/g)].map(m => m[1]);
+  for (const node of [...nodes.values()].filter(n => n.note)) {
+    const essay = node.kind === 'essay';
+    const lines = node.note.body.replace(/```[\s\S]*?```/g, '').replace(/%%[\s\S]*?%%/g, '').split('\n');
     let inConnections = false;
     for (const line of lines) {
       if (/^#{1,6} /.test(line)) inConnections = /^## connections\s*$/i.test(line.trim());
-      const text = inConnections && /^[-*] /.test(line) ? clean(line.replace(/^[-*] /, '').replace(/\s+-\s*$/, '')) : null;
+      // The sentence shown on a line: the Connections bullet, or for an essay, its summary.
+      const text = essay ? (node.summary || `Essay: ${node.title}`)
+        : inConnections && /^[-*] /.test(line) ? clean(line.replace(/^[-*] /, '').replace(/\s+-\s*$/, '')) : null;
       for (const m of line.matchAll(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g)) {
         // [[classics|Plato's Republic]]: the target is a list, but the shown text names a book.
-        const to = byName.get(norm(m[1])) || (m[2] && byName.get(norm(m[2].replace(/^.*?'s /, ''))));
-        if (to) addEdge(node.id, to, text);
+        const to = byName.get(norm(m[1])) || (m[2] && byName.get(norm(m[2].replace(/^.*?'s /, '')))) || unreadNode(m[1]);
+        addEdge(node.id, to, text);
       }
-      if (!text) continue;
-      for (const m of line.replace(/\*\*/g, '').matchAll(/(?<![*\w])\*([^*]+)\*(?![*\w])/g)) {
-        const t = unread.get(norm(m[1]));
-        if (!t || byName.has(norm(m[1]))) continue;
-        const id = `unread:${slugify(t.title)}`;
-        if (!nodes.has(id)) nodes.set(id, { id, kind: 'unread', title: t.title, author: t.author || null, next: !!t.next });
-        addEdge(node.id, id, text);
-      }
+      // An *italic title* links too: anywhere in an essay, and under Connections in other notes.
+      if (!essay && !text) continue;
+      for (const t of italics(line)) addEdge(node.id, byName.get(norm(t)) || unreadNode(t), text);
     }
   }
   return {
