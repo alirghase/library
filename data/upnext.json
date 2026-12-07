@@ -3,21 +3,59 @@
     "title": "Les Misérables",
     "author": "Hugo",
     "why": "same France (1815–1832), another outcast, a different answer to injustice.",
-    "cover": null,
-    "free": []
+    "cover": "https://covers.openlibrary.org/b/id/12721865-M.jpg",
+    "free": [
+      {
+        "name": "Project Gutenberg",
+        "url": "https://www.gutenberg.org/ebooks/135",
+        "exact": true
+      },
+      {
+        "name": "Internet Archive",
+        "url": "https://archive.org/details/bub_gb_Oo0NAAAAQAAJ",
+        "exact": true
+      },
+      {
+        "name": "Global Grey",
+        "url": "https://duckduckgo.com/?q=site%3Aglobalgreyebooks.com%20Les%20Mis%C3%A9rables%20Hugo",
+        "exact": false
+      },
+      {
+        "name": "Planet eBook",
+        "url": "https://duckduckgo.com/?q=site%3Aplanetebook.com%20Les%20Mis%C3%A9rables%20Hugo",
+        "exact": false
+      },
+      {
+        "name": "AliceAndBooks",
+        "url": "https://duckduckgo.com/?q=site%3Aaliceandbooks.com%20Les%20Mis%C3%A9rables%20Hugo",
+        "exact": false
+      }
+    ]
   },
   {
     "title": "Odyssey",
     "author": "Homer",
     "why": "Book X of the *Republic* is Plato's attack on Homer's authority; you're about to meet the defendant.",
-    "cover": null,
-    "free": []
+    "cover": "https://covers.openlibrary.org/b/id/12474938-M.jpg",
+    "free": [
+      {
+        "name": "Internet Archive",
+        "url": "https://archive.org/details/odysseyh01homeuoft",
+        "exact": true
+      }
+    ]
   },
   {
     "title": "The Three Musketeers",
     "author": "Dumas",
     "why": "the fun one, Dumas in adventure mode.",
-    "cover": null,
-    "free": []
+    "cover": "https://covers.openlibrary.org/b/id/15079464-M.jpg",
+    "free": [
+      {
+        "name": "Internet Archive",
+        "url": "https://archive.org/details/worksalexdumas02dumauoft",
+        "exact": true
+      }
+    ]
   }
 ]
