@@ -10,7 +10,7 @@ finished book shows one line on what it changed, and my best passages.
 
 The Obsidian vault is the source of truth. Nothing is edited here by hand.
 
-1. `publish.sh` runs `export.mjs` on my Mac. It reads the vault's library folder and writes **only the public
+1. `publish.sh` runs `export.mjs` on my Mac. It reads the Reading vault (a vault of its own, not a folder in my main one) and writes **only the public
    fields** to `data/`:
    - book notes with `type: literature` and `publish: true`: title, author, shelf, status, dates, `translation:`,
      `changed:` and the bullets under `## Best passages`. The rest of the note stays in the vault.
@@ -94,7 +94,7 @@ A wrong cover: set `cover:` in the note, or delete its entry in `data/lookups.js
 ```sh
 git clone https://github.com/alirghase/library ~/Workspace/Projects/library
 cd ~/Workspace/Projects/library && npm ci
-echo "<path to the vault>/personal/library" > .source
+echo "<path to the Reading vault>" > .source
 cp ../2026-11_alirghase-github-io/.blocklist .   # the same private words as the main site
 ./publish.sh --dry-run
 ```

@@ -12,7 +12,7 @@ if ! command -v node >/dev/null && [ -s "$HOME/.nvm/nvm.sh" ]; then . "$HOME/.nv
 
 # The vault's library folder (.source) and the private words to block (.blocklist, one regex) live in
 # files that aren't committed, so this public script never names them.
-[ -s .source ] || { echo "STOP: .source is missing. Put the path to the vault's personal/library folder in it." >&2; exit 1; }
+[ -s .source ] || { echo "STOP: .source is missing. Put the path to the Reading vault (its root folder) in it." >&2; exit 1; }
 SRC="$(head -n1 .source)"
 [ -s .blocklist ] || { echo "STOP: .blocklist is missing." >&2; exit 1; }
 BLOCKED="$(tr -d '\n' < .blocklist)"

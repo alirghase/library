@@ -13,7 +13,7 @@ import path from 'node:path';
 import YAML from 'yaml';
 
 const LIB = process.argv[2];
-if (!LIB || !fs.existsSync(LIB)) { console.error('Usage: node export.mjs <vault>/personal/library'); process.exit(1); }
+if (!LIB || !fs.existsSync(LIB)) { console.error('Usage: node export.mjs <Reading vault>'); process.exit(1); }
 const OFFLINE = process.argv.includes('--offline');
 const DATA = 'data';
 fs.mkdirSync(DATA, { recursive: true });
