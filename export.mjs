@@ -12,8 +12,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
 
-const LIB = process.argv[2];
-if (!LIB || !fs.existsSync(LIB)) { console.error('Usage: node export.mjs <vault>/personal/library'); process.exit(1); }
+const [LIB, ...EXTRA] = process.argv.slice(2);
+if (!LIB || ![LIB, ...EXTRA].every(d => fs.existsSync(d))) { console.error('Usage: node export.mjs <Reading vault> [<Films vault> ...]'); process.exit(1); }
+// The Reading vault comes first (its lists and canon live there). Any further vaults (e.g. the Films vault) add notes.
+const VAULTS = [LIB, ...EXTRA];
+const walkAll = () => VAULTS.flatMap(walk);
 const OFFLINE = process.argv.includes('--offline');
 const DATA = 'data';
 fs.mkdirSync(DATA, { recursive: true });
@@ -78,7 +81,7 @@ function passages(body) {
   return items.map(clean).filter(Boolean);
 }
 
-const notes = walk(LIB).map(f => ({ file: f, title: path.basename(f, '.md'), ...readNote(f) }))
+const notes = walkAll().map(f => ({ file: f, title: path.basename(f, '.md'), ...readNote(f) }))
   .filter(n => n.fm.type === 'literature');
 // Obsidian `aliases:` count too, so "1984" in the canon matches the note "Nineteen Eighty-Four".
 const known = new Set(notes.flatMap(n => [n.fm.title || n.title, ...[].concat(n.fm.aliases || [])].map(t => norm(String(t)))));
@@ -108,7 +111,7 @@ const books = notes.filter(n => n.fm.publish === true).map(n => {
 // A note with `type: film` or `type: music` and `publish: true`. `director:` or `artist:` says who made it.
 // status: `done`; `watching`, `listening` or `reading` for now; anything else for "want to".
 
-const works = walk(LIB).map(f => ({ file: f, title: path.basename(f, '.md'), ...readNote(f) }))
+const works = walkAll().map(f => ({ file: f, title: path.basename(f, '.md'), ...readNote(f) }))
   .filter(n => ['film', 'music'].includes(n.fm.type) && n.fm.publish === true && n.fm.draft !== true).map(n => {
     const title = clean(n.fm.title || n.title);
     const s = String(n.fm.status || '').toLowerCase();
@@ -177,8 +180,8 @@ function canon() {
 // The film and music canons: only so that a note naming an unseen film or album can draw it as a faint node.
 // Film: "- *Title* (1953) — Director ★". Music: "- Artist — *Work* (1959)".
 function otherCanon(file, form) {
-  const p = path.join(LIB, 'Canons', file);
-  if (!fs.existsSync(p)) return [];
+  const p = VAULTS.flatMap(v => [path.join(v, 'Canons', file), path.join(v, file)]).find(f => fs.existsSync(f));
+  if (!p) return [];
   return readNote(p).body.split('\n').flatMap(l => {
     const f = l.match(/^- \*(.+?)\*\s*(?:\((\d{4})\))?.*?(?:— (.+?))?\s*★?\s*$/);
     const m = l.match(/^- (.+?) — \*(.+?)\*/);
@@ -241,7 +244,7 @@ if (coversDown) console.log("Open Library didn't answer, so new covers were skip
 // A line's text is shown only when it comes from "## Connections"; other links draw a bare line.
 
 function buildMap(canonGroups) {
-  const all = walk(LIB).map(f => ({ file: f, title: path.basename(f, '.md'), ...readNote(f) }));
+  const all = walkAll().map(f => ({ file: f, title: path.basename(f, '.md'), ...readNote(f) }));
   const nodes = new Map(); // id -> node
   const byName = new Map(); // normalised note name or alias -> id
   for (const b of books) {

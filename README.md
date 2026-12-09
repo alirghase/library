@@ -10,7 +10,7 @@ finished book shows one line on what it changed, and my best passages.
 
 The Obsidian vault is the source of truth. Nothing is edited here by hand.
 
-1. `publish.sh` runs `export.mjs` on my Mac. It reads the vault's library folder and writes **only the public
+1. `publish.sh` runs `export.mjs` on my Mac. It reads the Reading vault (a vault of its own, not a folder in my main one) and writes **only the public
    fields** to `data/`:
    - book notes with `type: literature` and `publish: true`: title, author, shelf, status, dates, `translation:`,
      `changed:` and the bullets under `## Best passages`. The rest of the note stays in the vault.
@@ -51,6 +51,9 @@ the passage; lines indented under it are why it struck me. Start a passage with 
 has its own page, and the home page shows a passage of the day (until there are passages, a line from my Connections).
 
 ## Films and music
+
+Films live in their own Obsidian vault (the Films Vault). `.source` lists it on a second line, and the export reads
+every vault it names. The Film canon is found at a vault's root or in its `Canons/` folder.
 
 A note with `type: film` or `type: music` and `publish: true` (templates: Film, Music) gets a page and sits on the map
 with the books: films are triangles, music rings. Properties: `director:` or `artist:` (or `by:`), `year:`, `country:`,
@@ -94,7 +97,7 @@ A wrong cover: set `cover:` in the note, or delete its entry in `data/lookups.js
 ```sh
 git clone https://github.com/alirghase/library ~/Workspace/Projects/library
 cd ~/Workspace/Projects/library && npm ci
-echo "<path to the vault>/personal/library" > .source
+printf '%s\n' "<path to the Reading Vault>" "<path to the Films Vault>" > .source   # one vault per line, Reading first
 cp ../2026-11_alirghase-github-io/.blocklist .   # the same private words as the main site
 ./publish.sh --dry-run
 ```

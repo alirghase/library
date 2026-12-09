@@ -12,13 +12,15 @@ if ! command -v node >/dev/null && [ -s "$HOME/.nvm/nvm.sh" ]; then . "$HOME/.nv
 
 # The vault's library folder (.source) and the private words to block (.blocklist, one regex) live in
 # files that aren't committed, so this public script never names them.
-[ -s .source ] || { echo "STOP: .source is missing. Put the path to the vault's personal/library folder in it." >&2; exit 1; }
-SRC="$(head -n1 .source)"
+[ -s .source ] || { echo "STOP: .source is missing. Put the path to the Reading vault in it, and the Films vault on a second line." >&2; exit 1; }
+# One vault per line: the Reading vault first, then any others (the Films vault).
+SRCS=()
+while IFS= read -r line; do [ -n "$line" ] && SRCS+=("$line"); done < .source
 [ -s .blocklist ] || { echo "STOP: .blocklist is missing." >&2; exit 1; }
 BLOCKED="$(tr -d '\n' < .blocklist)"
 
 # 1. Export only the public fields (book notes with publish: true, the up-next list, the canon) to data/.
-node export.mjs "$SRC"
+node export.mjs "${SRCS[@]}"
 
 # 2. Private strings in what would be published
 if grep -rIniE "$BLOCKED" data/; then
