@@ -52,6 +52,9 @@ has its own page, and the home page shows a passage of the day (until there are 
 
 ## Films and music
 
+Films live in their own Obsidian vault (the Films Vault). `.source` lists it on a second line, and the export reads
+every vault it names. The Film canon is found at a vault's root or in its `Canons/` folder.
+
 A note with `type: film` or `type: music` and `publish: true` (templates: Film, Music) gets a page and sits on the map
 with the books: films are triangles, music rings. Properties: `director:` or `artist:` (or `by:`), `year:`, `country:`,
 `status:` (`done`, `watching`/`listening`, or anything else for "want to"), `started:`, `finished:`, `changed:`.
@@ -94,7 +97,7 @@ A wrong cover: set `cover:` in the note, or delete its entry in `data/lookups.js
 ```sh
 git clone https://github.com/alirghase/library ~/Workspace/Projects/library
 cd ~/Workspace/Projects/library && npm ci
-echo "<path to the Reading vault>" > .source
+printf '%s\n' "<path to the Reading Vault>" "<path to the Films Vault>" > .source   # one vault per line, Reading first
 cp ../2026-11_alirghase-github-io/.blocklist .   # the same private words as the main site
 ./publish.sh --dry-run
 ```
