@@ -29,7 +29,7 @@
       "kind": "book",
       "title": "Tokyo Express",
       "author": "Seichō Matsumoto",
-      "status": "reading",
+      "status": "done",
       "slug": "tokyo-express"
     },
     {
@@ -92,14 +92,6 @@
       "title": "Poetics",
       "author": "Aristotle",
       "next": false
-    },
-    {
-      "id": "unread:tokyo-story",
-      "kind": "unread",
-      "title": "Tokyo Story",
-      "author": "Yasujirō Ozu",
-      "next": false,
-      "form": "film"
     }
   ],
   "edges": [
@@ -146,14 +138,7 @@
       "source": "film:oshin",
       "target": "book:tokyo-express",
       "notes": [
-        "Same Japan as Tokyo Express and *Tokyo Story*."
-      ]
-    },
-    {
-      "source": "film:oshin",
-      "target": "unread:tokyo-story",
-      "notes": [
-        "Same Japan as Tokyo Express and *Tokyo Story*."
+        "Same Japan as *Tokyo Express* (Reading Vault) and *Tokyo Story*."
       ]
     }
   ]
