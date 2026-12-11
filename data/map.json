@@ -82,9 +82,9 @@
     {
       "id": "unread:odyssey",
       "kind": "unread",
-      "title": "Odyssey",
+      "title": "The Odyssey",
       "author": "Homer",
-      "next": true
+      "next": false
     },
     {
       "id": "unread:poetics",
