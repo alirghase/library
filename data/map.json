@@ -9,6 +9,14 @@
       "slug": "animal-farm"
     },
     {
+      "id": "book:les-miserables",
+      "kind": "book",
+      "title": "Les Misérables",
+      "author": "Victor Hugo",
+      "status": "reading",
+      "slug": "les-miserables"
+    },
+    {
       "id": "book:nineteen-eighty-four",
       "kind": "book",
       "title": "Nineteen Eighty-Four",
@@ -37,7 +45,7 @@
       "kind": "book",
       "title": "Letters from a Stoic",
       "author": "Seneca",
-      "status": "reading",
+      "status": "want",
       "slug": "letters-from-a-stoic"
     },
     {
@@ -45,7 +53,7 @@
       "kind": "book",
       "title": "Republic",
       "author": "Plato",
-      "status": "reading",
+      "status": "want",
       "slug": "republic"
     },
     {

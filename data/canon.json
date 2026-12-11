@@ -154,7 +154,7 @@
         "star": true,
         "sub": "Philosophy",
         "mine": "republic",
-        "status": "reading"
+        "status": "want"
       },
       {
         "title": "Nicomachean Ethics",
@@ -252,7 +252,7 @@
         "star": false,
         "sub": null,
         "mine": "letters-from-a-stoic",
-        "status": "reading"
+        "status": "want"
       },
       {
         "title": "Meditations",
@@ -1476,7 +1476,9 @@
         "author": "Victor Hugo",
         "extra": null,
         "star": true,
-        "sub": "France"
+        "sub": "France",
+        "mine": "les-miserables",
+        "status": "reading"
       },
       {
         "title": "Madame Bovary",
