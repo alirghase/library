@@ -424,7 +424,7 @@ function homePage() {
 
 ${reviewYears.includes(NOW.getFullYear()) && NOW.getMonth() === 11 ? `<p class="review-banner"><a href="${BASE}/year/${NOW.getFullYear()}/">${NOW.getFullYear()} in review →</a></p>` : ''}
 ${dailyCard()}
-<p class="small daily-more"><a href="${BASE}/passages/">All passages</a> · <a href="${BASE}/recall/">Recall today's ideas</a> · <a href="${BASE}/changed/">What changed me</a>${reviewYears.length ? ` · Years: ${reviewYears.map(y => `<a href="${BASE}/year/${y}/">${y}</a>`).join(', ')}` : ''}</p>
+<p class="small daily-more">${[passages.length && `<a href="${BASE}/passages/">All passages</a>`, recallItems().length && `<a href="${BASE}/recall/">Recall today's ideas</a>`, changes.length && `<a href="${BASE}/changed/">What changed me</a>`].filter(Boolean).join(' · ')}${reviewYears.length ? ` · Years: ${reviewYears.map(y => `<a href="${BASE}/year/${y}/">${y}</a>`).join(', ')}` : ''}</p>
 
 <section id="now">
   <div class="sec-head"><h2>Reading now</h2><span class="small">${plural(now.length, 'book')}</span></div>
@@ -629,7 +629,11 @@ function ideaPage(n) {
 </article>`;
 }
 
-const NAV = [['Library', '/'], ['Map', '/map/'], ['Timeline', '/timeline/'], ['Gaps', '/gaps/'], ['Passages', '/passages/'], ['Changed', '/changed/'], ['Recall', '/recall/']];
+// The site's own menu, the same on every page of both. The site's publish script hands over data/nav.json.
+const MENU = fs.existsSync('data/nav.json') ? JSON.parse(fs.readFileSync('data/nav.json', 'utf8')).map(m => [m.title, m.url]) : [['Projects', '/projects/'], ['Library', '/library/'], ['About', '/about/']];
+// The library's own pages, in a quiet row under the menu. A page with nothing on it yet isn't built or listed.
+const NAV = [['Shelf', '/', 1], ['Map', '/map/', 1], ['Timeline', '/timeline/', 1], ['Gaps', '/gaps/', 1], ['Passages', '/passages/', passages.length], ['Changed', '/changed/', changes.length], ['Recall', '/recall/', recallItems().length]]
+  .filter(([, , n]) => n);
 
 function layout({ title, main, description, here, active = '/' }) {
   return `<!doctype html>
@@ -654,13 +658,14 @@ function layout({ title, main, description, here, active = '/' }) {
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="${SITE}/"><img class="avatar tiny" src="${SITE}/avatar.jpg" alt="">${BRAND}</a>
-  <nav>${NAV.map(([t, u]) => `<a href="${BASE}${u}"${active === u ? ' class="active"' : ''}>${t}</a>`).join('')}<a href="${SITE}/">Site</a>
+  <nav>${MENU.map(([t, u]) => `<a href="${SITE}${u}"${u === '/library/' ? ' class="active"' : ''}>${t}</a>`).join('')}
     <button class="theme" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button></nav>
 </div></header>
-<main><div class="wrap">${main}</div></main>
+<main><div class="wrap"><nav class="sub" aria-label="Library">${NAV.map(([t, u]) => `<a href="${BASE}${u}"${active === u ? ' class="active"' : ''}>${t}</a>`).join('')}</nav>
+${main}</div></main>
 <footer><div class="wrap">
-  <span><a href="${BASE}/#free">Where to read free</a></span>
-  <span>Written in Obsidian. Covers from Open Library.</span>
+  <span>© ${new Date().getFullYear()} ${BRAND}</span>
+  <span><a href="${BASE}/#free">Where to read free</a> · Covers from Open Library · Written in Obsidian.</span>
 </div></footer>
 <script>
 document.getElementById('theme').onclick = () => {
@@ -693,10 +698,10 @@ for (const n of map.nodes.filter(n => n.kind === 'idea' || n.kind === 'essay'))
   emit(`${n.kind}/${n.slug}`, layout({ title: n.title, here: `/${n.kind}/${n.slug}/`, active: n.kind === 'essay' ? '/' : '/map/', main: ideaPage(n), description: n.summary || `${n.kind === 'essay' ? 'An essay' : 'A note'} from my reading: ${n.title}.` }));
 emit('timeline', layout({ title: 'Timeline of ideas', here: '/timeline/', active: '/timeline/', main: timelinePage(), description: 'The canon by when it was written, with what I have read marked.' }));
 emit('gaps', layout({ title: 'Gap map', here: '/gaps/', active: '/gaps/', main: gapsPage(), description: 'The canon by culture and field, shaded by how much I have read.' }));
-emit('changed', layout({ title: 'What changed me', here: '/changed/', active: '/changed/', main: changedPage(), description: 'One line for each book that changed how I act.' }));
-emit('recall', layout({ title: 'Recall', here: '/recall/', active: '/recall/', main: recallPage(), description: 'Passages and ideas from my reading, coming back so they stick.' }));
+if (changes.length) emit('changed', layout({ title: 'What changed me', here: '/changed/', active: '/changed/', main: changedPage(), description: 'One line for each book that changed how I act.' }));
+if (recallItems().length) emit('recall', layout({ title: 'Recall', here: '/recall/', active: '/recall/', main: recallPage(), description: 'Passages and ideas from my reading, coming back so they stick.' }));
 for (const y of reviewYears) emit(`year/${y}`, layout({ title: `${y} in review`, here: `/year/${y}/`, main: yearPage(y), description: `What I read, watched, wrote and kept in ${y}.` }));
-emit('passages', layout({ title: 'Commonplace book', here: '/passages/', active: '/passages/', main: passagesPage(), description: 'Passages that stopped me, from the books, films and music I take in.' }));
+if (passages.length) emit('passages', layout({ title: 'Commonplace book', here: '/passages/', active: '/passages/', main: passagesPage(), description: 'Passages that stopped me, from the books, films and music I take in.' }));
 passages.forEach((p, i) => emit(`passage/${p.id}`, layout({ title: `${p.src.title}: a passage`, here: `/passage/${p.id}/`, active: '/passages/', main: passagePage(p, i), description: p.quote.replace(/[*_]/g, '').slice(0, 150) })));
 for (const w of works) emit(`${w.kind}/${w.slug}`, layout({ title: w.title, here: `/${w.kind}/${w.slug}/`, main: workPage(w), description: `${w.title}${w.by ? ` by ${w.by}` : ''}, in my library.` }));
 const seen = new Set();
