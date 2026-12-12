@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "title": "Odyssey",
+    "author": "Homer",
+    "why": "Book X of the *Republic* is Plato's attack on Homer's authority; you're about to meet the defendant.",
+    "cover": "https://covers.openlibrary.org/b/id/12474938-M.jpg",
+    "free": []
+  },
+  {
+    "title": "The Three Musketeers",
+    "author": "Dumas",
+    "why": "the fun one, Dumas in adventure mode.",
+    "cover": "https://covers.openlibrary.org/b/id/15079464-M.jpg",
+    "free": []
+  }
+]
