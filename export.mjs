@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
 
-const [LIB, ...EXTRA] = process.argv.slice(2);
+const [LIB, ...EXTRA] = process.argv.slice(2).filter(a => !a.startsWith('--'));
 if (!LIB || ![LIB, ...EXTRA].every(d => fs.existsSync(d))) { console.error('Usage: node export.mjs <Reading vault> [<Films vault> ...]'); process.exit(1); }
 // The Reading vault comes first (its lists and canon live there). Any further vaults (e.g. the Films vault) add notes.
 const VAULTS = [LIB, ...EXTRA];
@@ -106,6 +106,19 @@ const books = notes.filter(n => n.fm.publish === true).map(n => {
     cover: /^https:\/\//.test(n.fm.cover || '') ? n.fm.cover : null,
   };
 });
+
+// ---------- the word bank ----------
+// Word notes, filed from capture/ by file-captures.mjs (or made by hand from the same frontmatter).
+const words = walkAll().map(f => ({ title: path.basename(f, '.md'), ...readNote(f) }))
+  .filter(n => n.fm.type === 'word' && n.fm.publish === true)
+  .map(n => ({
+    word: clean(n.fm.word || n.title),
+    definition: clean(n.fm.definition) || null,
+    sentence: clean(n.fm.sentence) || null,
+    book: clean(n.fm.book) || null,
+    page: n.fm.page ?? null,
+    added: day(n.fm.added),
+  }));
 
 // ---------- films and music ----------
 // A note with `type: film` or `type: music` and `publish: true`. `director:` or `artist:` says who made it.
@@ -331,7 +344,8 @@ write0('map.json', buildMap(canonGroups));
 const write = (f, v) => fs.writeFileSync(path.join(DATA, f), JSON.stringify(v, null, 2) + '\n');
 write('books.json', books);
 write('works.json', works);
+write('words.json', words);
 write('upnext.json', up);
 write('canon.json', canonGroups);
 write('lookups.json', Object.fromEntries(Object.entries(cache).filter(([k, v]) => used.has(k) && v.cover !== undefined).map(([k, v]) => [k, { cover: v.cover }]).sort()));
-console.log(`Exported ${books.length} books, ${works.length} films and albums, ${up.length} up next, ${canonGroups.reduce((n, g) => n + g.books.length, 0)} canon titles.`);
+console.log(`Exported ${books.length} books, ${words.length} words, ${works.length} films and albums, ${up.length} up next, ${canonGroups.reduce((n, g) => n + g.books.length, 0)} canon titles.`);

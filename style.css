@@ -309,3 +309,46 @@ nav.sub a { font-size: 14.5px; padding: 4px 0; }
 .rc-link { margin-top: 16px; }
 .rc-link a { color: var(--muted); }
 .linkish { background: none; border: 0; font: inherit; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 0; }
+
+/* ---------- word bank ---------- */
+.words { list-style: none; margin-top: 18px; }
+.words .word { padding: 14px 0 12px; border-bottom: 1px solid var(--divider); }
+.words .w { font-family: var(--font-heading); font-size: 23px; font-weight: 600; margin-right: 6px; }
+.words .def { color: var(--text); }
+.words .ctx { font-style: italic; margin: 2px 0 4px; }
+.words .meta a { color: var(--muted); text-decoration: none; }
+.words.compact .word { padding: 10px 0 8px; }
+mark { background: var(--accent-soft); color: inherit; padding: 0 2px; border-radius: 3px; }
+.rc-word { display: block; font-size: 34px; font-weight: 600; }
+.rc-ctx { display: block; font-family: var(--font-body); font-style: italic; font-size: 16px; margin: 6px 0 12px; line-height: 1.6; }
+
+/* ---------- capture ---------- */
+.cap, .cap-card { max-width: 34rem; margin-top: 22px; display: grid; gap: 12px; }
+.cap-card { padding: 22px 24px; border: 1px solid var(--divider); border-radius: 12px; background: var(--raised); }
+.cap-card h2 { margin: 0; font-size: 24px; }
+.cap-steps { padding-left: 20px; display: grid; gap: 4px; }
+.cap input, .cap select, .cap textarea, .cap-card input { width: 100%; font: inherit; font-size: 17px; color: var(--text); background: var(--bg); border: 1px solid var(--divider); border-radius: 10px; padding: 11px 14px; -webkit-appearance: none; appearance: none; }
+.cap textarea { resize: vertical; line-height: 1.5; }
+.cap input:focus, .cap select:focus, .cap textarea:focus, .cap-card input:focus { outline: none; border-color: var(--text); }
+.cap-say { position: relative; }
+.cap-say textarea { font-size: 19px; padding-right: 62px; min-height: 96px; border-color: var(--text); }
+.cap-mic { position: absolute; right: 10px; top: 10px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--divider); background: var(--bg); color: var(--text); cursor: pointer; display: grid; place-items: center; }
+.cap-mic.on { background: var(--text); color: var(--bg); animation: cap-pulse 1.2s ease-in-out infinite; }
+@keyframes cap-pulse { 50% { opacity: .55; } }
+.cap-hint { margin-top: -4px; }
+.cap-row { display: flex; gap: 10px; align-items: stretch; }
+.cap-seg { display: flex; flex: 1; border: 1px solid var(--divider); border-radius: 10px; overflow: hidden; }
+.cap-seg button { flex: 1; font: inherit; font-size: 16px; padding: 10px; border: 0; background: var(--bg); color: var(--muted); cursor: pointer; }
+.cap-seg button[aria-checked="true"] { background: var(--text); color: var(--bg); }
+.cap .cap-page { width: 6.5rem; flex: none; text-align: center; }
+.cap[data-type="word"] .for-quote, .cap[data-type="quote"] .for-word { display: none; }
+.for-word, .for-quote { display: grid; gap: 12px; }
+.cap-senses { display: grid; gap: 6px; }
+.cap-senses button { text-align: left; font: inherit; font-size: 15px; line-height: 1.45; color: var(--muted); background: none; border: 1px solid var(--divider); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+.cap-senses button.on { color: var(--text); border-color: var(--text); }
+.cap-fav { display: flex; gap: 8px; align-items: center; }
+.cap-fav input { width: auto; }
+.cap .btn { cursor: pointer; font-size: 17px; padding: 12px 34px; }
+.cap .btn:disabled { opacity: .5; }
+.cap-recent { margin-top: 34px; max-width: 34rem; }
+.cap-recent ul { padding-left: 18px; margin-top: 6px; }
