@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { readCapture, passageText, slugOf } from './lib/capture.mjs';
 
 const OUT = 'public';
 const BASE = (process.env.BASE ?? '/library').replace(/\/$/, ''); // served at alirghase.github.io/library
@@ -20,6 +21,25 @@ const canonAll = read('canon.json');
 // ...and the rest of it, minus those and what's already in the up-next queue.
 const canon = canonAll.map(g => ({ ...g, books: g.books.filter(b => !b.mine && !queued.has(key(b.title))) })).filter(g => g.books.length);
 const CSS = fs.readFileSync('style.css', 'utf8');
+
+// ---------- captures ----------
+// Words and quotes added from the phone (/add/) or by Claude land in capture/ and show here at once, without the
+// Mac. The next publish files them into the vault (file-captures.mjs), and they come back through data/. A quote
+// joins its book's passages with the same text it will have in the book note, so its page address never changes.
+const readDir = d => fs.existsSync(d) ? fs.readdirSync(d).filter(f => f.endsWith('.md')).sort().map(f => readCapture(fs.readFileSync(path.join(d, f), 'utf8'))).filter(e => e?.publish) : [];
+const capturedQuotes = readDir('capture/quotes').filter(q => q.type === 'quote' && q.quote);
+const looseSources = []; // quotes from a book with no published note: shown, linked to the commonplace book
+for (const q of capturedQuotes) {
+  const b = books.find(x => key(x.title) === key(q.book || ''));
+  if (b) { b.passages = [...(b.passages || []), passageText(q)]; continue; }
+  const title = q.book || 'Unknown book';
+  let s = looseSources.find(x => key(x.title) === key(title));
+  if (!s) looseSources.push(s = { kind: 'book', slug: slugOf(title), title, author: q.author, passages: [] });
+  s.passages.push(passageText(q));
+}
+// The word bank: words filed in the vault (data/words.json) and words captured since, newest first.
+const words = [...read('words.json'), ...readDir('capture/words').filter(w => w.type === 'word' && w.word)]
+  .sort((a, b) => (b.added || '').localeCompare(a.added || '') || a.word.localeCompare(b.word));
 
 // Where I read free: legal sources only.
 const SOURCES = [
@@ -67,7 +87,8 @@ function card(b, { link = true, note = '', href = `${BASE}/book/${b.slug}/` } = 
 // Each gets its own page; the id comes from its text, so it stays put when passages are added around it.
 
 const workHref = w => `${BASE}/${w.kind}/${w.slug}/`;
-const sources = [...books.map(b => ({ ...b, kind: 'book', by: b.author, href: `${BASE}/book/${b.slug}/` })), ...works.map(w => ({ ...w, href: workHref(w) }))];
+const sources = [...books.map(b => ({ ...b, kind: 'book', by: b.author, href: `${BASE}/book/${b.slug}/` })), ...works.map(w => ({ ...w, href: workHref(w) })),
+  ...looseSources.map(s => ({ ...s, by: s.author, href: `${BASE}/passages/` }))];
 const passages = sources.flatMap(s => (s.passages || []).map(text => {
   const [first, ...rest] = text.split('\n');
   return {
@@ -333,7 +354,13 @@ function recallPage() {
   <p class="lede">Reading fades unless it comes back. Each day a few passages, changes and connections from my notes return. Try to recall each before revealing it; the ones I remember come back less often.</p></div>`;
   if (!items.length) return `${intro}<p class="small empty-line">Nothing to recall yet. Passages, <span class="mono">changed:</span> lines and Connections in published notes come here.</p>`;
   return `${intro}
-<p class="small tl-sum" id="rc-status">&nbsp;</p>
+${recallWidget(items, { storeKey: 'library-recall', perDay: 5 })}`;
+}
+
+// One spaced-repetition deck: a card at a time, Show, then Remembered or Forgot. Used by Recall and the word bank,
+// each with its own progress in localStorage.
+function recallWidget(items, { storeKey, perDay, linkText = 'Open the note →' }) {
+  return `<p class="small tl-sum" id="rc-status">&nbsp;</p>
 <div class="recall-card" id="rc" hidden>
   <p class="eyebrow" id="rc-kind"></p>
   <p class="rc-prompt" id="rc-prompt"></p>
@@ -343,14 +370,14 @@ function recallPage() {
     <button class="btn ghost" id="rc-forgot" hidden>Forgot</button>
     <button class="btn" id="rc-knew" hidden>Remembered</button>
   </div>
-  <p class="small rc-link"><a id="rc-href" href="#">Open the note →</a></p>
+  <p class="small rc-link"><a id="rc-href" href="#">${linkText}</a></p>
 </div>
 <div id="rc-done" hidden><p class="big-quote" style="font-size:26px">All caught up for today.</p><p class="small" id="rc-next"></p><p style="margin-top:18px"><button class="btn ghost" id="rc-more">One more anyway</button></p></div>
 <p class="small" style="margin-top:48px">Kept in this browser only. <button class="linkish" id="rc-reset">Start over</button></p>
 <script>
 (() => {
   const ITEMS = ${JSON.stringify(items).replace(/</g, '\\u003c')};
-  const GAPS = [1, 3, 7, 16, 35, 90, 180], PER_DAY = 5, KEY = 'library-recall';
+  const GAPS = [1, 3, 7, 16, 35, 90, 180], PER_DAY = ${perDay}, KEY = '${storeKey}';
   const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
   let st; try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { st = {}; }
   st.cards = st.cards || {}; if (st.day !== today()) { st.day = today(); st.seen = 0; }
@@ -488,6 +515,7 @@ function bookPage(b) {
   </div>
   ${b.changed ? `<div class="changed"><p class="eyebrow">What it changed</p><p>${inline(b.changed)}</p></div>` : ''}
   ${b.passages?.length ? `<h2>Best passages</h2>${passages.filter(p => p.src.kind === 'book' && p.src.slug === b.slug).map(p => `<a class="quote-link" href="${passageHref(p)}"><blockquote>${inline(p.quote)}</blockquote></a>${p.why ? `<p class="small why-line">${inline(p.why)}</p>` : ''}`).join('')}` : ''}
+  ${wordsFrom(b).length ? `<h2>Words met here</h2><ul class="words compact">${wordsFrom(b).map(w => wordItem(w, { book: false })).join('')}</ul>` : ''}
   ${connected(`book:${b.slug}`)}
   <h2>Read it free</h2>${b.free?.length ? freeLinks(b) : ''}<p class="small">More in <a href="${BASE}/#free">where to read free</a>.</p>
 </article>`;
@@ -629,13 +657,270 @@ function ideaPage(n) {
 </article>`;
 }
 
+
+// ---------- word bank ----------
+// Words I didn't know when I met them, with the sentence they came in. Ten come back a day on the words page, in
+// their own deck, until they stick.
+const bookOf = title => title ? books.find(b => key(b.title) === key(title)) : null;
+const wordsFrom = b => words.filter(w => bookOf(w.book) === b);
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// The sentence with the word marked, whatever ending it has there ("sonorously", "lugubrious,").
+const markWord = (sentence, word) => esc(sentence).replace(new RegExp(`\\b(${reEsc(esc(word).slice(0, Math.max(4, word.length - 2)))}[\\w'’-]*)`, 'i'), '<mark>$1</mark>');
+const wordId = w => `w:${slugOf(w.word)}:${slugOf(w.book || '')}`;
+
+function wordItem(w, { book = true } = {}) {
+  const b = bookOf(w.book);
+  const from = book && w.book ? (b ? `<a href="${BASE}/book/${b.slug}/"><em>${esc(w.book)}</em></a>` : `<em>${esc(w.book)}</em>`) : '';
+  return `<li class="word" data-text="${esc([w.word, w.definition, w.sentence, w.book].join(' ').toLowerCase())}">
+    <p><strong class="w">${esc(w.word)}</strong>${w.definition ? ` <span class="def">${esc(w.definition)}</span>` : ''}</p>
+    ${w.sentence ? `<p class="small ctx">“${markWord(w.sentence, w.word)}”</p>` : ''}
+    <p class="meta">${from}${w.page ? `<span>p. ${esc(w.page)}</span>` : ''}${w.added ? `<span>${date(w.added)}</span>` : ''}</p>
+  </li>`;
+}
+
+function wordCards() {
+  return words.map(w => {
+    const b = bookOf(w.book);
+    return { id: wordId(w), kind: w.book ? `Word · ${esc(w.book)}` : 'Word',
+      prompt: `<span class="rc-word">${esc(w.word)}</span>${w.sentence ? `<span class="small rc-ctx">“${markWord(w.sentence, w.word)}”</span>` : ''}What does it mean?`,
+      answer: `<p>${esc(w.definition || 'No definition saved: look it up and add one.')}</p>`,
+      href: b ? `${BASE}/book/${b.slug}/` : `${BASE}/words/` };
+  });
+}
+
+function wordsPage() {
+  return `<div class="intro col-wide"><p class="eyebrow">Library</p><h1>Word bank</h1>
+  <p class="lede">Words I didn't know when I met them in a book, each with the sentence it came in. Ten come back each day; the ones I know come back less often, the ones I miss come back tomorrow.</p></div>
+<section><div class="sec-head"><h2>Today's words</h2><span class="small"><a href="${BASE}/add/">Add a word →</a></span></div>
+${recallWidget(wordCards(), { storeKey: 'library-words', perDay: 10, linkText: 'Open the book →' })}</section>
+<section><div class="sec-head"><h2>All words</h2><span class="small">${plural(words.length, 'word')}</span></div>
+<div class="search-row"><input type="search" id="q" placeholder="Search words, meanings, sentences…" aria-label="Search words"></div>
+<ul class="words" id="words">${words.map(w => wordItem(w)).join('')}</ul>
+<p class="small empty-line" id="none" hidden>Nothing matches.</p></section>
+<script>
+const q = document.getElementById('q'), items = [...document.querySelectorAll('#words .word')];
+q.oninput = () => { const t = q.value.trim().toLowerCase(); let n = 0; items.forEach(li => { li.hidden = !!t && !li.dataset.text.includes(t); n += !li.hidden; }); document.getElementById('none').hidden = n > 0; };
+</script>`;
+}
+
+// ---------- capture (/add/) ----------
+// The phone page for adding a word or a quote while reading: say it (or type it), check what it heard, save.
+// Saving commits one small note to capture/ through the GitHub API, with a token kept only on that phone, so the
+// site shows it in about a minute and the next publish files it into the vault. Not in the menu; I bookmark it.
+const CAPTURE_LIB = fs.readFileSync('lib/capture.mjs', 'utf8').replace(/^export /gm, '');
+
+function addPage() {
+  const order = { reading: 0, done: 1, want: 2 };
+  const list = [...books].sort((a, b) => order[a.status] - order[b.status] || (b.started || '').localeCompare(a.started || ''))
+    .map(b => ({ title: b.title, author: b.author, status: b.status }));
+  return `<div class="intro col-wide"><p class="eyebrow">Library</p><h1>Capture</h1>
+  <p class="lede">Say it, check it, save it. A word goes to the <a href="${BASE}/words/">word bank</a>, a quote to the <a href="${BASE}/passages/">commonplace book</a>.</p></div>
+
+<section id="setup" class="cap-card" hidden>
+  <h2>Set up this phone (once)</h2>
+  <ol class="small cap-steps">
+    <li>Open <a href="https://github.com/settings/personal-access-tokens/new" rel="noopener">a new fine-grained token</a> on GitHub.</li>
+    <li>Repository access: <strong>Only select repositories</strong> → <span class="mono">library</span>. Permissions: <strong>Contents → Read and write</strong>. Nothing else.</li>
+    <li>Generate it, copy it, paste it here.</li>
+  </ol>
+  <input id="tok" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="GitHub token">
+  <p><button class="btn" id="tok-save" type="button">Save token</button> <span class="small" id="tok-msg"></span></p>
+  <p class="small">The token stays in this phone's browser and can only write to this one repository.</p>
+</section>
+
+<form id="cap" class="cap" data-type="word" autocomplete="off">
+  <div class="cap-say">
+    <textarea id="say" rows="3" placeholder="Say “word sonorous page 42” or “quote … page 12, my comment …”" aria-label="Say or type the capture"></textarea>
+    <button type="button" class="cap-mic" id="mic" aria-label="Dictate" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  </div>
+  <p class="small cap-hint" id="hint">Tap the keyboard's mic to dictate. I fill in the fields below; fix anything before saving.</p>
+
+  <div class="cap-row">
+    <div class="cap-seg" role="radiogroup" aria-label="Kind">
+      <button type="button" data-t="word" role="radio">Word</button><button type="button" data-t="quote" role="radio">Quote</button>
+    </div>
+    <input id="page" inputmode="numeric" pattern="[0-9]*" placeholder="Page" aria-label="Page" class="cap-page">
+  </div>
+  <select id="book" aria-label="Book">${list.map(b => `<option>${esc(b.title)}</option>`).join('')}<option value="">Another book…</option></select>
+  <input id="book-other" placeholder="Book title, as in its Obsidian note" aria-label="Other book" hidden>
+
+  <div class="for-word">
+    <input id="word" placeholder="Word" aria-label="Word" autocapitalize="none" spellcheck="false">
+    <div id="senses" class="cap-senses"></div>
+    <textarea id="def" rows="2" placeholder="Meaning (filled in for you)" aria-label="Meaning"></textarea>
+    <textarea id="sentence" rows="2" placeholder="The sentence it came in (optional)" aria-label="Sentence"></textarea>
+  </div>
+  <div class="for-quote">
+    <textarea id="quote" rows="4" placeholder="The quote. Long-press here and choose Scan Text to copy it straight off the page." aria-label="Quote"></textarea>
+    <textarea id="comment" rows="2" placeholder="Why it stopped you (optional)" aria-label="Comment"></textarea>
+    <label class="small cap-fav"><input type="checkbox" id="fav"> ★ Favourite</label>
+  </div>
+
+  <p><button class="btn" id="save" type="submit">Save</button> <span class="small" id="msg" role="status"></span></p>
+</form>
+
+<section class="cap-recent" id="recent-sec" hidden><h2>Saved from this phone</h2><ul class="small" id="recent"></ul></section>
+<p class="small" style="margin-top:40px"><button class="linkish" id="tok-forget" type="button">Forget this phone's token</button></p>
+
+<script>
+${CAPTURE_LIB}
+(() => {
+  const BOOKS = ${JSON.stringify(list).replace(/</g, '\\u003c')};
+  const API = 'https://api.github.com/repos/alirghase/library/contents/', BRANCH = 'main', BASE = ${JSON.stringify(BASE)};
+  const $ = id => document.getElementById(id), form = $('cap');
+  const ls = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  let token = ls.get('cap-token', '');
+
+  // ---- kind, book, fields ----
+  const setType = t => { form.dataset.type = t; document.querySelectorAll('.cap-seg button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.t === t))); ls.set('cap-type', t); };
+  document.querySelectorAll('.cap-seg button').forEach(b => b.onclick = () => setType(b.dataset.t));
+  setType(ls.get('cap-type', 'word'));
+  const lastBook = ls.get('cap-book', null);
+  if (lastBook && BOOKS.some(b => b.title === lastBook)) $('book').value = lastBook;
+  $('book').onchange = () => { $('book-other').hidden = $('book').value !== ''; if ($('book').value) ls.set('cap-book', $('book').value); };
+  const bookTitle = () => ($('book').value || $('book-other').value).trim();
+
+  // ---- say it: parse into the fields ----
+  let lastParsed = {};
+  function fill() {
+    const p = parseCapture($('say').value, BOOKS);
+    if (!$('say').value.trim()) return;
+    setType(p.type);
+    if (p.book) { $('book').value = p.book; $('book-other').hidden = true; }
+    const set = (id, v) => { if (v !== undefined && v !== null && $(id).value !== String(v)) $(id).value = v; };
+    set('page', p.page || ''); set('word', p.word || ''); set('def', p.definition || (p.word && p.word === lastParsed.word ? $('def').value : ''));
+    set('sentence', p.sentence || ''); set('quote', p.quote || ''); set('comment', p.comment || ''); $('fav').checked = !!p.fav;
+    if (p.type === 'word' && p.word !== lastParsed.word) lookupSoon();
+    lastParsed = p;
+  }
+  let t1; $('say').oninput = () => { clearTimeout(t1); t1 = setTimeout(fill, 250); };
+
+  // ---- the mic button, where the browser offers speech recognition; otherwise the keyboard's mic ----
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SR) {
+    $('mic').hidden = false; $('hint').textContent = 'Tap the mic and speak, or type. I fill in the fields below; fix anything before saving.';
+    let rec = null, base = '';
+    $('mic').onclick = () => {
+      if (rec) { rec.stop(); return; }
+      rec = new SR(); rec.lang = 'en-GB'; rec.interimResults = true; rec.continuous = true;
+      base = $('say').value.trim() ? $('say').value.trim() + ' ' : '';
+      rec.onresult = e => { $('say').value = base + [...e.results].map(r => r[0].transcript).join(' ').replace(/\\s+/g, ' '); fill(); };
+      rec.onend = rec.onerror = () => { rec = null; $('mic').classList.remove('on'); };
+      $('mic').classList.add('on'); rec.start();
+    };
+  }
+
+  // ---- meanings: Free Dictionary API, then Wiktionary; tap one to use it ----
+  const POS = { noun: 'n.', verb: 'v.', adjective: 'adj.', adverb: 'adv.', preposition: 'prep.', conjunction: 'conj.', interjection: 'interj.', pronoun: 'pron.' };
+  async function senses(w) {
+    try { const r = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(w));
+      if (r.ok) return (await r.json()).flatMap(e => e.meanings.flatMap(m => m.definitions.map(d => ({ pos: m.partOfSpeech, def: d.definition })))); } catch (e) {}
+    try { const r = await fetch('https://en.wiktionary.org/api/rest_v1/page/definition/' + encodeURIComponent(w));
+      if (r.ok) return ((await r.json()).en || []).flatMap(m => m.definitions.map(d => ({ pos: m.partOfSpeech.toLowerCase(), def: d.definition.replace(/<[^>]+>/g, '').trim() })).filter(d => d.def)); } catch (e) {}
+    return [];
+  }
+  let t2, asked = '';
+  const lookupSoon = () => { clearTimeout(t2); t2 = setTimeout(lookup, 500); };
+  async function lookup() {
+    const w = $('word').value.trim().toLowerCase();
+    if (!w || w === asked || w.split(' ').length > 3) return;
+    asked = w; $('senses').innerHTML = '<span class="small">Looking it up…</span>';
+    const list = (await senses(w)).slice(0, 5);
+    if ($('word').value.trim().toLowerCase() !== w) return;
+    const fmt = s => (POS[s.pos] ? '(' + POS[s.pos] + ') ' : s.pos ? '(' + s.pos + ') ' : '') + s.def;
+    $('senses').innerHTML = list.length ? '' : '<span class="small">No meaning found. Type one, or save without and add it later.</span>';
+    list.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = fmt(s);
+      b.onclick = () => { $('def').value = fmt(s); [...$('senses').children].forEach(x => x.classList.toggle('on', x === b)); };
+      $('senses').append(b); if (i === 0 && !$('def').value.trim()) b.click(); });
+  }
+  $('word').oninput = lookupSoon;
+
+  // ---- saving: one commit per capture; offline ones wait on the phone ----
+  const b64 = s => { const bytes = new TextEncoder().encode(s); let out = ''; for (let i = 0; i < bytes.length; i += 0x8000) out += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(out); };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  async function put(file) {
+    for (let n = 1, tries = 0; n < 10 && tries < 15; tries++) {
+      const path = n === 1 ? file.path : file.path.replace(/\\.md$/, '-' + n + '.md');
+      const r = await fetch(API + path.split('/').map(encodeURIComponent).join('/'), { method: 'PUT',
+        headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' },
+        body: JSON.stringify({ message: file.message, content: b64(file.text), branch: BRANCH }) });
+      if (r.ok) return path;
+      if (r.status === 422) { n++; continue; }           // a note with that name exists: try name-2, name-3…
+      if (r.status === 409) { await sleep(800); continue; } // the branch moved under us: try again
+      const e = new Error(r.status === 401 ? 'GitHub refused the token. Set it up again below.' : r.status === 403 || r.status === 404 ? 'This token can\\'t write to the library. Check it has Contents: Read and write on it.' : 'GitHub said ' + r.status + '.');
+      e.status = r.status; throw e;
+    }
+    throw new Error('Could not find a free file name.');
+  }
+  const remember = label => { const r = ls.get('cap-recent', []); r.unshift({ label, when: Date.now() }); ls.set('cap-recent', r.slice(0, 10)); showRecent(); };
+  function showRecent() {
+    const r = ls.get('cap-recent', []), q = ls.get('cap-queue', []);
+    $('recent-sec').hidden = !r.length && !q.length;
+    $('recent').innerHTML = [...q.map(f => '<li>Waiting to send: ' + f.label.replace(/</g, '&lt;') + '</li>'), ...r.map(x => '<li>' + x.label.replace(/</g, '&lt;') + ' <span class="faint">· ' + new Date(x.when).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + '</span></li>')].join('');
+  }
+  async function flush() {
+    if (!token) return;
+    const q = ls.get('cap-queue', []), left = [];
+    for (const f of q) { try { await put(f); remember(f.label); } catch (e) { left.push(f); if (e.status) break; } }
+    ls.set('cap-queue', left); showRecent();
+  }
+  window.addEventListener('online', flush);
+
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const type = form.dataset.type, book = bookTitle(), info = BOOKS.find(b => b.title === book), page = +$('page').value || null, msg = $('msg');
+    let note, label;
+    if (type === 'word') {
+      const word = $('word').value.trim(); if (!word) { msg.textContent = 'Which word?'; $('word').focus(); return; }
+      note = wordNote({ word, definition: $('def').value.trim(), sentence: $('sentence').value.trim(), book, author: info?.author, page });
+      label = word + (book ? ' · ' + book : '') + (page ? ', p. ' + page : '');
+    } else {
+      const quote = $('quote').value.trim(); if (!quote) { msg.textContent = 'What was the quote?'; $('quote').focus(); return; }
+      note = quoteNote({ quote, comment: $('comment').value.trim(), fav: $('fav').checked, book, author: info?.author, page });
+      label = '“' + (quote.length > 60 ? quote.slice(0, 57) + '…' : quote) + '”' + (book ? ' · ' + book : '') + (page ? ', p. ' + page : '');
+    }
+    const file = { ...note, label, message: (type === 'word' ? 'Capture word: ' : 'Capture quote: ') + label };
+    if (book) ls.set('cap-book', book);
+    $('save').disabled = true; msg.textContent = 'Saving…';
+    try {
+      if (!token) throw Object.assign(new Error('Set up this phone first (above).'), { status: 401 });
+      await put(file); remember(label);
+      msg.innerHTML = 'Saved. On the <a href="' + BASE + (type === 'word' ? '/words/' : '/passages/') + '">site</a> in about a minute.';
+      ['say', 'word', 'def', 'sentence', 'quote', 'comment', 'page'].forEach(id => $(id).value = ''); $('fav').checked = false; $('senses').innerHTML = ''; asked = ''; lastParsed = {};
+      flush();
+    } catch (err) {
+      if (err.status) { msg.textContent = err.message; if (err.status === 401) $('setup').hidden = false; }
+      else { const q = ls.get('cap-queue', []); q.push(file); ls.set('cap-queue', q); showRecent(); msg.textContent = 'No connection: kept on this phone, sent when you are back online.';
+        ['say', 'word', 'def', 'sentence', 'quote', 'comment', 'page'].forEach(id => $(id).value = ''); }
+    } finally { $('save').disabled = false; }
+  };
+
+  // ---- token ----
+  $('setup').hidden = !!token;
+  $('tok-save').onclick = async () => {
+    const t = $('tok').value.trim(); if (!t) return;
+    $('tok-msg').textContent = 'Checking…';
+    try { const r = await fetch('https://api.github.com/repos/alirghase/library', { headers: { Authorization: 'Bearer ' + t } });
+      if (!r.ok) { $('tok-msg').textContent = 'GitHub refused that token (' + r.status + ').'; return; } } catch (e) { $('tok-msg').textContent = 'No connection; saved anyway.'; }
+    token = t; ls.set('cap-token', t); $('tok').value = ''; $('setup').hidden = true; flush();
+  };
+  $('tok-forget').onclick = () => { token = ''; ls.set('cap-token', ''); $('setup').hidden = false; };
+
+  // A Siri Shortcut or a link can hand over what was said: /add/?say=word%20sonorous%20page%2042
+  const said = new URLSearchParams(location.search).get('say');
+  if (said) { $('say').value = said; fill(); }
+  showRecent(); flush();
+})();
+</script>`;
+}
+
 // The site's own menu, the same on every page of both. The site's publish script hands over data/nav.json.
 const MENU = fs.existsSync('data/nav.json') ? JSON.parse(fs.readFileSync('data/nav.json', 'utf8')).map(m => [m.title, m.url]) : [['Projects', '/projects/'], ['Library', '/library/'], ['About', '/about/']];
 // The library's own pages, in a quiet row under the menu. A page with nothing on it yet isn't built or listed.
-const NAV = [['Shelf', '/', 1], ['Map', '/map/', 1], ['Timeline', '/timeline/', 1], ['Gaps', '/gaps/', 1], ['Passages', '/passages/', passages.length], ['Changed', '/changed/', changes.length], ['Recall', '/recall/', recallItems().length]]
+const NAV = [['Shelf', '/', 1], ['Map', '/map/', 1], ['Timeline', '/timeline/', 1], ['Gaps', '/gaps/', 1], ['Passages', '/passages/', passages.length], ['Changed', '/changed/', changes.length], ['Recall', '/recall/', recallItems().length], ['Words', '/words/', words.length]]
   .filter(([, , n]) => n);
 
-function layout({ title, main, description, here, active = '/' }) {
+function layout({ title, main, description, here, active = '/', head = '' }) {
   return `<!doctype html>
 <html lang="en-GB">
 <head>
@@ -647,7 +932,7 @@ function layout({ title, main, description, here, active = '/' }) {
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
 <meta property="og:image" content="${SITE}/avatar.jpg">
-<link rel="canonical" href="${SITE}${BASE}${here}">
+<link rel="canonical" href="${SITE}${BASE}${here}">${head}
 <link rel="icon" href="${SITE}/avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -700,6 +985,9 @@ emit('timeline', layout({ title: 'Timeline of ideas', here: '/timeline/', active
 emit('gaps', layout({ title: 'Gap map', here: '/gaps/', active: '/gaps/', main: gapsPage(), description: 'The canon by culture and field, shaded by how much I have read.' }));
 if (changes.length) emit('changed', layout({ title: 'What changed me', here: '/changed/', active: '/changed/', main: changedPage(), description: 'One line for each book that changed how I act.' }));
 if (recallItems().length) emit('recall', layout({ title: 'Recall', here: '/recall/', active: '/recall/', main: recallPage(), description: 'Passages and ideas from my reading, coming back so they stick.' }));
+if (words.length) emit('words', layout({ title: 'Word bank', here: '/words/', active: '/words/', main: wordsPage(), description: 'Words I met in books and did not know, with the sentence they came in.' }));
+emit('add', layout({ title: 'Capture', here: '/add/', active: '/words/', main: addPage(), description: 'Add a word or a quote while reading.',
+  head: `\n<meta name="robots" content="noindex"><meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="${SITE}/avatar.jpg"><meta name="apple-mobile-web-app-title" content="Capture">` }));
 for (const y of reviewYears) emit(`year/${y}`, layout({ title: `${y} in review`, here: `/year/${y}/`, main: yearPage(y), description: `What I read, watched, wrote and kept in ${y}.` }));
 if (passages.length) emit('passages', layout({ title: 'Commonplace book', here: '/passages/', active: '/passages/', main: passagesPage(), description: 'Passages that stopped me, from the books, films and music I take in.' }));
 passages.forEach((p, i) => emit(`passage/${p.id}`, layout({ title: `${p.src.title}: a passage`, here: `/passage/${p.id}/`, active: '/passages/', main: passagePage(p, i), description: p.quote.replace(/[*_]/g, '').slice(0, 150) })));

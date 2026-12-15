@@ -8,7 +8,8 @@ finished book shows one line on what it changed, and my best passages.
 
 ## How it works
 
-The Obsidian vault is the source of truth. Nothing is edited here by hand.
+The Obsidian vault is the source of truth. Nothing is edited here by hand, except what I capture while reading
+(`capture/`, below), which the next publish files into the vault.
 
 1. `publish.sh` runs `export.mjs` on my Mac. It reads the Reading vault (a vault of its own, not a folder in my main one) and writes **only the public
    fields** to `data/`:
@@ -75,6 +76,29 @@ names where to start (the first ★ book I haven't read). The centuries each can
   first visited. The home page links to the current year's page in December.
 - `/recall/`: spaced repetition in the browser. Passages, `changed:` lines, Connections and essay summaries come back
   after 1, 3, 7, 16, 35, 90 and 180 days, five a day. Progress is kept in the browser's localStorage; nothing is sent.
+
+## Capture: words and quotes while reading
+
+`/add/` is a phone page for the moment I meet a word I don't know or a line worth keeping. Bookmark it to the Home
+Screen. Say it (the page's mic, or the keyboard's) or type it, check the fields it fills in, tap Save:
+
+- "word sonorous page 42 sentence the bell gave a sonorous peal": the meaning is looked up (Free Dictionary API, then
+  Wiktionary); tap another sense if the first is wrong.
+- "quote To love another person is to see the face of God, page 1463, my comment the whole book in a line". Add
+  "favourite" at the end to mark it ★. For a long quote, long-press the quote box and choose Scan Text to copy it off
+  the page with the camera.
+- The book is the one I'm reading unless I say "from <title>" or pick another. Spoken labels: `page`, `sentence` /
+  `as in` / `context` and `meaning` (words), `my comment` / `comment` / `my note` (both).
+
+Save commits one note to `capture/words/` or `capture/quotes/` with a GitHub token kept only on the phone (fine-grained,
+this repo only, Contents read and write). No connection: it waits on the phone and goes when it's back. The site
+shows it in about a minute. `./publish.sh` then files it into the Reading vault (`file-captures.mjs`): a quote becomes a
+bullet under its book's `## Best passages`, keeping its page address; a word becomes a note in `Words/`. Claude can
+do the same from a sentence: `node capture.mjs "word sonorous page 42"` (see CLAUDE.md).
+
+`/words/` is the word bank: every word with its sentence, and a daily review of ten (1, 3, 7, 16, 35, 90, 180 days,
+kept in the browser). Each book page lists the words met in it. A Siri Shortcut can open
+`/add/?say=<dictated text>` to start a capture by voice.
 
 ## Book note properties
 
