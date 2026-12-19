@@ -449,6 +449,24 @@ function homePage() {
   <p class="lede">Books I'm reading, have read and will read next. A book has done its job when I act differently, not when I've finished it.</p>
 </div>
 
+<nav class="library-shortcuts" aria-label="Browse the library">
+  <span class="eyebrow">Browse</span>
+  ${[['now', 'Reading now', now.length], ['next', 'Up next', upnext.length], ['read', 'Finished', done.length],
+    ['films', 'Films & music', works.length], ['essays', 'Essays', writing.length], ['free', 'Free reading', SOURCES.length], ['canon', 'Canon', canonCount]]
+    .filter(([, , count]) => count).map(([id, label, count]) => `<a href="#${id}">${label}<span>${count}</span></a>`).join('')}
+  <span class="library-divider" aria-hidden="true">·</span>
+  <a href="${BASE}/map/">Map</a><a href="${BASE}/timeline/">Timeline</a><a href="${BASE}/gaps/">Explore topics</a>
+  ${passages.length ? `<a href="${BASE}/passages/">Passages</a>` : ''}
+  ${words.length ? `<a href="${BASE}/words/">Word bank</a>` : ''}
+</nav>
+
+${now[0] ? `<a class="continue-card" href="${BASE}/book/${now[0].slug}/">
+  <span class="eyebrow">Pick up where you left off</span>
+  <strong>${esc(now[0].title)}</strong>
+  <span class="by">${esc(now[0].author || '')}${now[0].started ? ` · Since ${date(now[0].started)}` : ''}</span>
+  <span class="continue-action">Open book <span aria-hidden="true">→</span></span>
+</a>` : ''}
+
 ${reviewYears.includes(NOW.getFullYear()) && NOW.getMonth() === 11 ? `<p class="review-banner"><a href="${BASE}/year/${NOW.getFullYear()}/">${NOW.getFullYear()} in review →</a></p>` : ''}
 ${dailyCard()}
 <p class="small daily-more">${[passages.length && `<a href="${BASE}/passages/">All passages</a>`, recallItems().length && `<a href="${BASE}/recall/">Recall today's ideas</a>`, changes.length && `<a href="${BASE}/changed/">What changed me</a>`].filter(Boolean).join(' · ')}${reviewYears.length ? ` · Years: ${reviewYears.map(y => `<a href="${BASE}/year/${y}/">${y}</a>`).join(', ')}` : ''}</p>
