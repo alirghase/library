@@ -352,3 +352,26 @@ mark { background: var(--accent-soft); color: inherit; padding: 0 2px; border-ra
 .cap .btn:disabled { opacity: .5; }
 .cap-recent { margin-top: 34px; max-width: 34rem; }
 .cap-recent ul { padding-left: 18px; margin-top: 6px; }
+
+/* Gentle movement for browsing; content and reading remain still. */
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 1.25rem; }
+.library-shortcuts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 22px 0 6px; padding: 13px 0; border-top: 1px solid var(--divider); border-bottom: 1px solid var(--divider); }
+.library-shortcuts > .eyebrow { margin-right: 4px; }
+.library-shortcuts a { display: inline-flex; align-items: baseline; gap: 6px; color: var(--muted); font-size: 14px; text-decoration: none; transition: color .18s ease, transform .18s ease; }
+.library-shortcuts a:hover, .library-shortcuts a:focus-visible { color: var(--text); transform: translateY(-1px); }
+.library-shortcuts a span { font-family: var(--font-mono); font-size: 10px; color: var(--faint); }
+.library-divider { color: var(--faint); }
+.continue-card { display: grid; gap: 4px; margin-top: 24px; padding: 20px 22px; border: 1px solid var(--divider); border-radius: 8px; text-decoration: none; transition: transform .2s ease, border-color .2s ease, background-color .2s ease; }
+.continue-card:hover, .continue-card:focus-visible { transform: translateY(-2px); border-color: var(--text); background: var(--raised); }
+.continue-card strong { font: 600 clamp(24px, 3vw, 30px)/1.15 var(--font-heading); }
+.continue-card .by { font-size: 14px; }
+.continue-action { margin-top: 6px; color: var(--muted); font-size: 14px; }
+.card a .cover { transition: transform .22s ease, box-shadow .22s ease; }
+.card a:hover .cover, .card a:focus-visible .cover { transform: translateY(-3px); box-shadow: 0 3px 0 var(--divider), 0 13px 28px -14px rgba(0,0,0,.42); }
+.queue > li { transition: background-color .18s ease; }
+.queue > li:hover { background: var(--raised); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
